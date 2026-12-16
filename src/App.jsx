@@ -1,0 +1,87 @@
+import { Suspense, useEffect, useMemo } from 'react';
+import { Canvas } from '@react-three/fiber';
+import Experience from './components/Scene/Experience';
+import Sections from './components/UI/Sections';
+import Header from './components/UI/Header';
+import FloorNavigation from './components/Interactions/FloorNavigation';
+import FloorInformation from './components/UI/FloorInformation';
+import RoomInformation from './components/UI/RoomInformation';
+import ScrollIndicator from './components/UI/ScrollIndicator';
+import Loader from './components/UI/Loader';
+import Fallback from './components/UI/Fallback';
+import { useScrollTimeline } from './hooks/useScrollTimeline';
+import { useExperience } from './store/useExperience';
+import { scrollToFloor } from './lib/scrollTo';
+import './App.css';
+
+function webglAvailable() {
+  try {
+    const canvas = document.createElement('canvas');
+    return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+export default function App() {
+  useScrollTimeline(true);
+  const quality = useExperience((s) => s.quality);
+  const ready = useExperience((s) => s.ready);
+  const setQuality = useExperience((s) => s.setQuality);
+  const webgl = useMemo(() => webglAvailable(), []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('quality');
+    if (q) setQuality(q);
+    else if ((navigator.hardwareConcurrency ?? 8) <= 4) setQuality('fast');
+
+    const floor = params.get('floor');
+    if (floor !== null && floor !== undefined) {
+      const id = Number(floor);
+      const timer = setTimeout(() => scrollToFloor(id, 'auto'), 450);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [setQuality]);
+
+  useEffect(() => {
+    window.__ready = ready;
+  }, [ready]);
+
+  return (
+    <div className="app">
+      <div className="canvas-wrap">
+        {webgl ? (
+          <Canvas
+            shadows
+            dpr={[1, quality === 'high' ? 2 : 1.5]}
+            camera={{ position: [42, 34, 42], fov: 38, near: 0.4, far: 400 }}
+            gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+            onCreated={({ gl }) => {
+              gl.setClearColor(0x000000, 0);
+              gl.toneMappingExposure = 0.8;
+              window.__app = { renderer: gl };
+            }}
+          >
+            <Suspense fallback={null}>
+              <Experience />
+            </Suspense>
+          </Canvas>
+        ) : (
+          <Fallback />
+        )}
+      </div>
+
+      <div className="vignette" aria-hidden />
+
+      <Header />
+      <Sections />
+      <FloorNavigation />
+      <FloorInformation />
+      <RoomInformation />
+      <ScrollIndicator />
+      <Loader />
+    </div>
+  );
+}

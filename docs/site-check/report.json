@@ -1,0 +1,326 @@
+[
+  {
+    "name": "default-chromium-1440",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 2.68,
+    "ms_per_frame": 16.5,
+    "fps": 60.5,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 936,
+      "triangles": 261436,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 21
+    },
+    "heapMB": 97,
+    "file": "docs\\site-check\\default-chromium-1440.png"
+  },
+  {
+    "name": "default-chromium-768",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 768,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 1.93,
+    "ms_per_frame": 16.6,
+    "fps": 60.1,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 936,
+      "triangles": 261436,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 21
+    },
+    "heapMB": 92,
+    "file": "docs\\site-check\\default-chromium-768.png"
+  },
+  {
+    "name": "default-chromium-390",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 390,
+    "reduced": false,
+    "scroll": null,
+    "ready_s": 1.43,
+    "ms_per_frame": 16.6,
+    "fps": 60.1,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 936,
+      "triangles": 261436,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 21
+    },
+    "heapMB": 103,
+    "file": "docs\\site-check\\default-chromium-390.png"
+  },
+  {
+    "name": "default-chromium-1440-scroll000",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": 0.0,
+    "ready_s": 1.47,
+    "ms_per_frame": 16.6,
+    "fps": 60.4,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 936,
+      "triangles": 261436,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 21
+    },
+    "heapMB": 97,
+    "file": "docs\\site-check\\default-chromium-1440-scroll000.png"
+  },
+  {
+    "name": "default-chromium-1440-scroll014",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": 0.14285714285714285,
+    "ready_s": 1.42,
+    "ms_per_frame": 16.5,
+    "fps": 60.7,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 932,
+      "triangles": 260748,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 22
+    },
+    "heapMB": 97,
+    "file": "docs\\site-check\\default-chromium-1440-scroll014.png"
+  },
+  {
+    "name": "default-chromium-1440-scroll029",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": 0.2857142857142857,
+    "ready_s": 1.47,
+    "ms_per_frame": 54.6,
+    "fps": 18.3,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 790,
+      "triangles": 247076,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 22
+    },
+    "heapMB": 97,
+    "file": "docs\\site-check\\default-chromium-1440-scroll029.png"
+  },
+  {
+    "name": "default-chromium-1440-scroll043",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": 0.42857142857142855,
+    "ready_s": 1.45,
+    "ms_per_frame": 48.2,
+    "fps": 20.8,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 874,
+      "triangles": 256160,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 22
+    },
+    "heapMB": 97,
+    "file": "docs\\site-check\\default-chromium-1440-scroll043.png"
+  },
+  {
+    "name": "default-chromium-1440-scroll057",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": 0.5714285714285714,
+    "ready_s": 0.98,
+    "ms_per_frame": 77.1,
+    "fps": 13.0,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 910,
+      "triangles": 259780,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 22
+    },
+    "heapMB": 103,
+    "file": "docs\\site-check\\default-chromium-1440-scroll057.png"
+  },
+  {
+    "name": "default-chromium-1440-scroll071",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": 0.7142857142857143,
+    "ready_s": 1.95,
+    "ms_per_frame": 29.0,
+    "fps": 34.4,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 912,
+      "triangles": 259488,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 22
+    },
+    "heapMB": 97,
+    "file": "docs\\site-check\\default-chromium-1440-scroll071.png"
+  },
+  {
+    "name": "default-chromium-1440-scroll086",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": 0.8571428571428571,
+    "ready_s": 1.97,
+    "ms_per_frame": 16.5,
+    "fps": 60.7,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 876,
+      "triangles": 257452,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 22
+    },
+    "heapMB": 103,
+    "file": "docs\\site-check\\default-chromium-1440-scroll086.png"
+  },
+  {
+    "name": "default-chromium-1440-scroll100",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": false,
+    "scroll": 1.0,
+    "ready_s": 1.92,
+    "ms_per_frame": 23.8,
+    "fps": 41.9,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 946,
+      "triangles": 261556,
+      "geometries": 123,
+      "textures": 16,
+      "programs": 22
+    },
+    "heapMB": 97,
+    "file": "docs\\site-check\\default-chromium-1440-scroll100.png"
+  },
+  {
+    "name": "default-chromium-1440-reduced",
+    "url": "http://127.0.0.1:5173/",
+    "browser": "chromium",
+    "width": 1440,
+    "reduced": true,
+    "scroll": null,
+    "ready_s": 1.96,
+    "ms_per_frame": 16.6,
+    "fps": 60.4,
+    "errors": [],
+    "blank_canvases": 0,
+    "overflow": false,
+    "gl": {
+      "lost": false,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "three": {
+      "calls": 936,
+      "triangles": 261436,
+      "geometries": 118,
+      "textures": 16,
+      "programs": 21
+    },
+    "heapMB": 92,
+    "file": "docs\\site-check\\default-chromium-1440-reduced.png"
+  }
+]
