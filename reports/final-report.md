@@ -51,7 +51,7 @@ No poor-quality reference was ever sent to Modly silently - the QC verdict is st
 | | Bytes | Faces |
 | --- | --- | --- |
 | Raw Modly output (archived in `reports/glb_source/`, git-ignored) | 455.6 MB | ~23 M |
-| Shipped GLBs (`public/models/assets/*.glb`) | **9.06 MB** | **501,900** |
+| Shipped GLBs (`public/models/assets/*.glb`) | **3.81 MB** | **210,400** |
 
 `scripts/assets/sync_catalog.py` flips `shipped` flags in `src/config/assetCatalog.js` only when the optimized file exists, is smaller than the raw archive and passed validation - `hasAsset(id)` can never point at a missing file.
 
@@ -101,6 +101,43 @@ All five floor styles are preserved (cutaway, isometric, blueprint, exploded, do
 - room hover -> info panel with asset chips, click -> inspect mode, "Exit room inspection";
 - camera orbit/zoom;
 - no runtime, shader or asset-loading errors in the console.
+
+## 8. Performance pass (measured)
+
+Bottleneck analysis on the Intel UHD iGPU (RTX 4050 not selected by default) showed the scene is
+**fill-rate / transparent-overdraw bound**, not triangle bound:
+
+| Experiment (floor isolated) | FPS |
+| --- | --- |
+| baseline | 4.9 |
+| all instanced furniture+assets hidden | 5.5 |
+| render resolution halved | 9.9 |
+| very transparent meshes (ghost floors, opacity < 0.2) hidden | 18.4 |
+
+Optimizations applied:
+
+1. **Asset decimation tightened** (quality checked on before/after previews): 9.06 MB / 501,900 faces -> 3.81 MB / 210,400 faces.
+2. **Ghost-floor culling**: when a floor is focused (fade < 0.2), the other floors' GLB interiors are hidden; the 0.14 architecture fade is preserved.
+3. **Distance LOD**: small equipment stops rendering beyond 40 m from a floor.
+4. **Shadow trimming**: only furniture and architecture cast shadows.
+5. **Material split**: presets without sheen/clearcoat compile the cheaper `MeshStandardMaterial` (182 standard vs 82 physical in the scene).
+
+Result (same measurement method):
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Scene triangles (fully exploded) | 11.38 M | 2.45 M |
+| Draw calls (floor isolated) | 476 | 299 |
+| Rendered triangles per frame (floor isolated) | 4.71 M | 0.52 M |
+| GLB payload | 9.06 MB | 3.81 MB |
+| FPS - Intel UHD, overview | 5.8 | 8.2 |
+| FPS - Intel UHD, floor focused | 4.6 | 6.1 |
+| FPS - RTX 4050, exploded / isolated / overview | not measured | 60.0 / 60.1 / 59.4 (vsync cap) |
+
+The RTX 4050 reaches the 60 FPS target; the Intel UHD does not reach 30 FPS - the remaining cost is
+dominated by the ghost floors' transparent overdraw (hiding them entirely triples the frame rate,
+but that would remove the intentional context silhouette) and by the iGPU's fill rate. The
+in-app browser window can only be moved to the RTX 4050 via Windows graphics settings.
 
 ## 9. Testing
 

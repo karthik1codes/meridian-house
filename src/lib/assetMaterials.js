@@ -176,6 +176,24 @@ function applySurface(material, { tone, grain }) {
 }
 
 /**
+ * Physical-only material features. Presets that use none of these compile the
+ * cheaper MeshStandardMaterial shader instead (a real fragment-cost saving on
+ * integrated GPUs and low-end devices).
+ */
+const PHYSICAL_KEYS = [
+  'sheen',
+  'sheenRoughness',
+  'sheenColor',
+  'clearcoat',
+  'clearcoatRoughness',
+  'iridescence',
+  'transmission',
+  'thickness',
+  'specularIntensity',
+  'anisotropy',
+];
+
+/**
  * Build one fresh material instance for an asset preset.
  * Materials are created per floor (not shared) because each storey fades its
  * own materials independently in BuildingFloor's fade registry.
@@ -183,7 +201,9 @@ function applySurface(material, { tone, grain }) {
 export function createAssetMaterial(presetKey, overrides = {}) {
   const preset = ASSET_MATERIALS[presetKey] || ASSET_MATERIALS.plasticWhite;
   const { tone, grain, color, ...props } = preset;
-  const material = new THREE.MeshPhysicalMaterial({
+  const physical = PHYSICAL_KEYS.some((k) => props[k] !== undefined);
+  const Material = physical ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
+  const material = new Material({
     roughness: 0.7,
     metalness: 0,
     envMapIntensity: 1.0,

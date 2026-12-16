@@ -1,8 +1,18 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ASSET_CATALOG } from '../../config/assetCatalog';
 import { loadAsset } from '../../lib/assets';
 import { createAssetMaterial } from '../../lib/assetMaterials';
+
+/** Floors faded below this opacity are ghost shells: skip their interior assets. */
+const GHOST_FADE = 0.2;
+/** Camera distance (m) beyond which small equipment stops being drawn. */
+const LOD_FAR = 40;
+/** Categories that are only meaningful up close. */
+const LOD_HIDE_FAR = new Set(['equipment']);
+/** Categories that cast shadows; small decor and light fixtures do not. */
+const SHADOW_CASTERS = new Set(['furniture', 'architecture']);
 
 /**
  * Renders the Modly GLB placements of one floor.
@@ -105,10 +115,33 @@ export default function AssetInstances({ placements, enabled = false, registry, 
     };
   }, [batches, registry, fadeRef]);
 
+  // Level of detail / floor culling: ghost floors (focused elsewhere) skip their
+  // interior assets entirely, and small equipment is dropped once the camera is
+  // far away. Runs a few times per second, not every frame.
+  const groupRef = useRef();
+  const lodTick = useRef(0);
+  const lodPos = useMemo(() => new THREE.Vector3(), []);
+  useFrame(({ camera }) => {
+    lodTick.current = (lodTick.current + 1) % 12;
+    if (lodTick.current) return;
+    const group = groupRef.current;
+    if (!group) return;
+    if ((fadeRef?.current ?? 1) < GHOST_FADE) {
+      group.visible = false;
+      return;
+    }
+    group.visible = true;
+    group.getWorldPosition(lodPos);
+    const far = camera.position.distanceTo(lodPos) > LOD_FAR;
+    for (const child of group.children) {
+      child.visible = !(far && LOD_HIDE_FAR.has(child.userData.category));
+    }
+  });
+
   if (!batches.length) return null;
 
   return (
-    <group name={`floor-${floorId}-assets`}>
+    <group ref={groupRef} name={`floor-${floorId}-assets`}>
       {batches.map((b) => (
         <AssetBatch key={b.key} batch={b} />
       ))}
@@ -143,12 +176,14 @@ function AssetBatch({ batch }) {
   }, [batch, items]);
 
   const solid = meta.category !== 'lighting';
+  const casts = SHADOW_CASTERS.has(meta.category);
   return (
     <instancedMesh
       ref={ref}
       name={`assets-${asset}`}
       args={[geometry, material, count]}
-      castShadow={solid}
+      userData={{ category: meta.category }}
+      castShadow={casts}
       receiveShadow={solid}
       frustumCulled={false}
       raycast={() => null}

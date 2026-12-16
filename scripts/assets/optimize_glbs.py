@@ -32,18 +32,18 @@ RAW_DIR = ROOT / "reports" / "glb_source"
 DEFAULT_TARGET = 22000
 TARGETS = {
     # hero / large pieces
-    "staircase": 36000, "kitchen-counter": 30000, "bookshelf": 30000, "sofa-3seat": 28000,
-    "elevator-door": 24000, "refrigerator": 20000, "storage-cabinet": 24000,
-    "office-chair": 24000, "executive-chair": 24000, "coffee-machine": 18000,
-    # seating
-    "visitor-chair": 20000, "meeting-chair": 20000, "cafeteria-chair": 18000, "lounge-chair": 20000,
+    "staircase": 16000, "kitchen-counter": 14000, "bookshelf": 12000, "sofa-3seat": 12000,
+    "elevator-door": 10000, "refrigerator": 8000, "storage-cabinet": 9000,
+    "office-chair": 10000, "executive-chair": 10000, "coffee-machine": 7000,
+    # seating (high instance counts - cheaper meshes keep the scene light)
+    "visitor-chair": 8000, "meeting-chair": 8000, "cafeteria-chair": 7000, "lounge-chair": 9000,
     # plants
-    "indoor-plant-large": 18000, "indoor-plant-small": 18000, "planter-box": 12000,
+    "indoor-plant-large": 7000, "indoor-plant-small": 6000, "planter-box": 5000,
     # decor / small
-    "whiteboard": 14000, "laptop": 12000, "monitor": 10000, "floor-lamp": 10000,
-    "pendant-light": 8000, "ceiling-light": 6000, "wall-clock": 8000, "wall-art": 4000,
-    "wall-dustbin": 8000, "outdoor-bench": 14000, "water-dispenser": 10000,
-    "interior-door": 10000, "column": 4000, "projector": 10000, "printer": 14000,
+    "whiteboard": 6000, "laptop": 4500, "monitor": 4500, "floor-lamp": 4500,
+    "pendant-light": 3000, "ceiling-light": 2500, "wall-clock": 3500, "wall-art": 2000,
+    "wall-dustbin": 3500, "outdoor-bench": 6000, "water-dispenser": 5000,
+    "interior-door": 5000, "column": 2500, "projector": 10000, "printer": 14000,
 }
 
 
