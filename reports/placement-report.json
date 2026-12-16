@@ -1,0 +1,917 @@
+{
+  "generated_at": "2026-12-16T16:39:42.437Z",
+  "status": "blocked_no_generated_assets",
+  "coordinate_system": {
+    "units": "metres",
+    "up": "Y",
+    "origin": "centre of ground-floor slab",
+    "building": {
+      "width": 30,
+      "depth": 20,
+      "floors": 5,
+      "floorHeight": 3.6,
+      "slab": 0.3,
+      "wallHeight": 2.9,
+      "wallThickness": 0.12,
+      "bounds": {
+        "minX": -15,
+        "maxX": 15,
+        "minZ": -10,
+        "maxZ": 10
+      },
+      "grid": {
+        "x": 6,
+        "z": 5
+      },
+      "core": {
+        "elevator": {
+          "x": -1.7,
+          "z": -0.8,
+          "w": 3.4,
+          "d": 2.6
+        },
+        "stair": {
+          "x": 2.2,
+          "z": -1.2,
+          "w": 3.4,
+          "d": 3.6
+        }
+      }
+    }
+  },
+  "floor_program_note": "The existing site (src/config/buildingConfig.js) is preserved as the source of truth. Its floor program differs from the pack floor_layout.json (existing: L0 Ground reception/lobby/parking/plant; L1 open office/meeting/manager cabins/pantry; L2 development/collaboration/training/server/focus; L3 cafeteria/kitchen/recreation/seating; L4 executive offices/boardroom/lounge/terrace). Assets will be mapped to existing rooms, not the pack floor codes.",
+  "geometry": [
+    {
+      "floor_id": 0,
+      "floor_code": "00",
+      "name": "Ground Floor",
+      "style": "cutaway",
+      "elevation_m": 0,
+      "slab_thickness_m": 0.3,
+      "wall_height_m": 2.9,
+      "rooms": [
+        {
+          "id": "g-lobby",
+          "name": "Reception & Lobby",
+          "kind": "lobby",
+          "x": -5,
+          "z": 3,
+          "w": 10,
+          "d": 6.7,
+          "bounds": {
+            "minX": -5,
+            "maxX": 5,
+            "minZ": 3,
+            "maxZ": 9.7
+          },
+          "enclosure": "open",
+          "finish": "marble"
+        },
+        {
+          "id": "g-waiting",
+          "name": "Waiting Lounge",
+          "kind": "waiting",
+          "x": -13,
+          "z": 4.2,
+          "w": 7.7,
+          "d": 5.5,
+          "bounds": {
+            "minX": -13,
+            "maxX": -5.3,
+            "minZ": 4.2,
+            "maxZ": 9.7
+          },
+          "enclosure": "open",
+          "finish": "oak"
+        },
+        {
+          "id": "g-security",
+          "name": "Security Office",
+          "kind": "security",
+          "x": 5.3,
+          "z": 5.6,
+          "w": 5.1,
+          "d": 4.1,
+          "bounds": {
+            "minX": 5.3,
+            "maxX": 10.399999999999999,
+            "minZ": 5.6,
+            "maxZ": 9.7
+          },
+          "enclosure": "solid",
+          "finish": "carpet"
+        },
+        {
+          "id": "g-wc",
+          "name": "Restrooms",
+          "kind": "restroom",
+          "x": 10.6,
+          "z": 5.6,
+          "w": 4.1,
+          "d": 4.1,
+          "bounds": {
+            "minX": 10.6,
+            "maxX": 14.7,
+            "minZ": 5.6,
+            "maxZ": 9.7
+          },
+          "enclosure": "solid",
+          "finish": "tile"
+        },
+        {
+          "id": "g-lift",
+          "name": "Lift Core",
+          "kind": "elevator",
+          "x": -1.7,
+          "z": -0.8,
+          "w": 3.4,
+          "d": 2.6,
+          "bounds": {
+            "minX": -1.7,
+            "maxX": 1.7,
+            "minZ": -0.8,
+            "maxZ": 1.8
+          },
+          "enclosure": "solid",
+          "finish": "oak"
+        },
+        {
+          "id": "g-stair",
+          "name": "Main Staircase",
+          "kind": "stair",
+          "x": 2.2,
+          "z": -1.2,
+          "w": 3.4,
+          "d": 3.6,
+          "bounds": {
+            "minX": 2.2,
+            "maxX": 5.6,
+            "minZ": -1.2,
+            "maxZ": 2.4000000000000004
+          },
+          "enclosure": "solid",
+          "finish": "oak"
+        },
+        {
+          "id": "g-parking",
+          "name": "Parking",
+          "kind": "parking",
+          "x": -14.7,
+          "z": -9.7,
+          "w": 14.1,
+          "d": 7.3,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -0.5999999999999996,
+            "minZ": -9.7,
+            "maxZ": -2.3999999999999995
+          },
+          "enclosure": "open",
+          "finish": "concrete"
+        },
+        {
+          "id": "g-loading",
+          "name": "Loading Bay",
+          "kind": "utility",
+          "x": 0.2,
+          "z": -9.7,
+          "w": 5.6,
+          "d": 6.5,
+          "bounds": {
+            "minX": 0.2,
+            "maxX": 5.8,
+            "minZ": -9.7,
+            "maxZ": -3.1999999999999993
+          },
+          "enclosure": "solid",
+          "finish": "concrete"
+        },
+        {
+          "id": "g-plant",
+          "name": "Plant Room",
+          "kind": "utility",
+          "x": 6.2,
+          "z": -9.7,
+          "w": 8.5,
+          "d": 6.3,
+          "bounds": {
+            "minX": 6.2,
+            "maxX": 14.7,
+            "minZ": -9.7,
+            "maxZ": -3.3999999999999995
+          },
+          "enclosure": "solid",
+          "finish": "concrete"
+        }
+      ]
+    },
+    {
+      "floor_id": 1,
+      "floor_code": "01",
+      "name": "First Floor",
+      "style": "isometric",
+      "elevation_m": 3.6,
+      "slab_thickness_m": 0.3,
+      "wall_height_m": 2.9,
+      "rooms": [
+        {
+          "id": "1-open",
+          "name": "Open Office",
+          "kind": "openOffice",
+          "x": -7,
+          "z": -4,
+          "w": 14,
+          "d": 8,
+          "bounds": {
+            "minX": -7,
+            "maxX": 7,
+            "minZ": -4,
+            "maxZ": 4
+          },
+          "enclosure": "open",
+          "finish": "carpet"
+        },
+        {
+          "id": "1-meeting",
+          "name": "Meeting Room A",
+          "kind": "meeting",
+          "x": -14.7,
+          "z": -9.7,
+          "w": 7.3,
+          "d": 5.3,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -7.3999999999999995,
+            "minZ": -9.7,
+            "maxZ": -4.3999999999999995
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        },
+        {
+          "id": "1-conference",
+          "name": "Conference Room",
+          "kind": "conference",
+          "x": 7.4,
+          "z": -9.7,
+          "w": 7.3,
+          "d": 5.3,
+          "bounds": {
+            "minX": 7.4,
+            "maxX": 14.7,
+            "minZ": -9.7,
+            "maxZ": -4.3999999999999995
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        },
+        {
+          "id": "1-manager-w",
+          "name": "Manager Cabin W",
+          "kind": "manager",
+          "x": -14.7,
+          "z": 3.8,
+          "w": 7.3,
+          "d": 5.9,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -7.3999999999999995,
+            "minZ": 3.8,
+            "maxZ": 9.7
+          },
+          "enclosure": "glass",
+          "finish": "oak"
+        },
+        {
+          "id": "1-manager-e",
+          "name": "Manager Cabin E",
+          "kind": "manager",
+          "x": 7.4,
+          "z": 3.8,
+          "w": 7.3,
+          "d": 5.9,
+          "bounds": {
+            "minX": 7.4,
+            "maxX": 14.7,
+            "minZ": 3.8,
+            "maxZ": 9.7
+          },
+          "enclosure": "glass",
+          "finish": "oak"
+        },
+        {
+          "id": "1-pantry",
+          "name": "Pantry",
+          "kind": "pantry",
+          "x": 7.4,
+          "z": -0.6,
+          "w": 7.3,
+          "d": 4,
+          "bounds": {
+            "minX": 7.4,
+            "maxX": 14.7,
+            "minZ": -0.6,
+            "maxZ": 3.4
+          },
+          "enclosure": "glass",
+          "finish": "tile"
+        },
+        {
+          "id": "1-wc",
+          "name": "Restrooms",
+          "kind": "restroom",
+          "x": -14.7,
+          "z": -3.4,
+          "w": 7.3,
+          "d": 6.8,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -7.3999999999999995,
+            "minZ": -3.4,
+            "maxZ": 3.4
+          },
+          "enclosure": "solid",
+          "finish": "tile"
+        },
+        {
+          "id": "1-discussion",
+          "name": "Discussion Area",
+          "kind": "discussion",
+          "x": -7,
+          "z": 4.4,
+          "w": 5,
+          "d": 5.3,
+          "bounds": {
+            "minX": -7,
+            "maxX": -2,
+            "minZ": 4.4,
+            "maxZ": 9.7
+          },
+          "enclosure": "open",
+          "finish": "oak"
+        }
+      ]
+    },
+    {
+      "floor_id": 2,
+      "floor_code": "02",
+      "name": "Second Floor",
+      "style": "blueprint",
+      "elevation_m": 7.2,
+      "slab_thickness_m": 0.3,
+      "wall_height_m": 2.9,
+      "rooms": [
+        {
+          "id": "2-dev",
+          "name": "Development Workspace",
+          "kind": "devWorkspace",
+          "x": -7,
+          "z": -3,
+          "w": 14,
+          "d": 8,
+          "bounds": {
+            "minX": -7,
+            "maxX": 7,
+            "minZ": -3,
+            "maxZ": 5
+          },
+          "enclosure": "open",
+          "finish": "carpet"
+        },
+        {
+          "id": "2-collab",
+          "name": "Collaboration Room",
+          "kind": "meeting",
+          "x": -14.7,
+          "z": 2,
+          "w": 7.3,
+          "d": 6.6,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -7.3999999999999995,
+            "minZ": 2,
+            "maxZ": 8.6
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        },
+        {
+          "id": "2-server",
+          "name": "Server Room",
+          "kind": "server",
+          "x": -14.7,
+          "z": -8,
+          "w": 5.1,
+          "d": 8.6,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -9.6,
+            "minZ": -8,
+            "maxZ": 0.5999999999999996
+          },
+          "enclosure": "solid",
+          "finish": "oak"
+        },
+        {
+          "id": "2-training",
+          "name": "Training Room",
+          "kind": "training",
+          "x": 7.4,
+          "z": 2,
+          "w": 7.3,
+          "d": 7.7,
+          "bounds": {
+            "minX": 7.4,
+            "maxX": 14.7,
+            "minZ": 2,
+            "maxZ": 9.7
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        },
+        {
+          "id": "2-conference",
+          "name": "Conference Room",
+          "kind": "conference",
+          "x": 7.4,
+          "z": -8,
+          "w": 7.3,
+          "d": 8.6,
+          "bounds": {
+            "minX": 7.4,
+            "maxX": 14.7,
+            "minZ": -8,
+            "maxZ": 0.5999999999999996
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        },
+        {
+          "id": "2-wc",
+          "name": "Restrooms",
+          "kind": "restroom",
+          "x": -6.2,
+          "z": -9.7,
+          "w": 6.2,
+          "d": 5.5,
+          "bounds": {
+            "minX": -6.2,
+            "maxX": 0,
+            "minZ": -9.7,
+            "maxZ": -4.199999999999999
+          },
+          "enclosure": "solid",
+          "finish": "tile"
+        },
+        {
+          "id": "2-focus",
+          "name": "Focus Pods",
+          "kind": "focus",
+          "x": 1,
+          "z": -9.7,
+          "w": 5.5,
+          "d": 5.5,
+          "bounds": {
+            "minX": 1,
+            "maxX": 6.5,
+            "minZ": -9.7,
+            "maxZ": -4.199999999999999
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        }
+      ]
+    },
+    {
+      "floor_id": 3,
+      "floor_code": "03",
+      "name": "Third Floor",
+      "style": "exploded",
+      "elevation_m": 10.8,
+      "slab_thickness_m": 0.3,
+      "wall_height_m": 2.9,
+      "rooms": [
+        {
+          "id": "3-cafeteria",
+          "name": "Cafeteria",
+          "kind": "cafeteria",
+          "x": -8,
+          "z": -2,
+          "w": 14,
+          "d": 9,
+          "bounds": {
+            "minX": -8,
+            "maxX": 6,
+            "minZ": -2,
+            "maxZ": 7
+          },
+          "enclosure": "open",
+          "finish": "oak"
+        },
+        {
+          "id": "3-kitchen",
+          "name": "Kitchen",
+          "kind": "kitchen",
+          "x": 6.3,
+          "z": -2,
+          "w": 8.4,
+          "d": 7.6,
+          "bounds": {
+            "minX": 6.3,
+            "maxX": 14.7,
+            "minZ": -2,
+            "maxZ": 5.6
+          },
+          "enclosure": "solid",
+          "finish": "tile"
+        },
+        {
+          "id": "3-rec",
+          "name": "Recreation Area",
+          "kind": "recreation",
+          "x": -14.7,
+          "z": -2,
+          "w": 6.4,
+          "d": 9,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -8.299999999999999,
+            "minZ": -2,
+            "maxZ": 7
+          },
+          "enclosure": "open",
+          "finish": "oak"
+        },
+        {
+          "id": "3-utility",
+          "name": "Utility Room",
+          "kind": "utility",
+          "x": 6.3,
+          "z": 6,
+          "w": 8.4,
+          "d": 3.7,
+          "bounds": {
+            "minX": 6.3,
+            "maxX": 14.7,
+            "minZ": 6,
+            "maxZ": 9.7
+          },
+          "enclosure": "solid",
+          "finish": "concrete"
+        },
+        {
+          "id": "3-wc",
+          "name": "Restrooms",
+          "kind": "restroom",
+          "x": -14.7,
+          "z": 7.4,
+          "w": 6.4,
+          "d": 2.3,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -8.299999999999999,
+            "minZ": 7.4,
+            "maxZ": 9.7
+          },
+          "enclosure": "solid",
+          "finish": "tile"
+        },
+        {
+          "id": "3-seating",
+          "name": "Indoor Seating",
+          "kind": "seating",
+          "x": -8,
+          "z": -9.7,
+          "w": 14,
+          "d": 7.3,
+          "bounds": {
+            "minX": -8,
+            "maxX": 6,
+            "minZ": -9.7,
+            "maxZ": -2.3999999999999995
+          },
+          "enclosure": "open",
+          "finish": "oak"
+        }
+      ]
+    },
+    {
+      "floor_id": 4,
+      "floor_code": "04",
+      "name": "Fourth Floor",
+      "style": "dollhouse",
+      "elevation_m": 14.4,
+      "slab_thickness_m": 0.3,
+      "wall_height_m": 2.9,
+      "rooms": [
+        {
+          "id": "4-exec-w",
+          "name": "Executive Office W",
+          "kind": "executive",
+          "x": -14.7,
+          "z": 2,
+          "w": 7.1,
+          "d": 7.7,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -7.6,
+            "minZ": 2,
+            "maxZ": 9.7
+          },
+          "enclosure": "glass",
+          "finish": "walnut"
+        },
+        {
+          "id": "4-exec-e",
+          "name": "Executive Office E",
+          "kind": "executive",
+          "x": 7.6,
+          "z": 2,
+          "w": 7.1,
+          "d": 3.6,
+          "bounds": {
+            "minX": 7.6,
+            "maxX": 14.7,
+            "minZ": 2,
+            "maxZ": 5.6
+          },
+          "enclosure": "glass",
+          "finish": "walnut"
+        },
+        {
+          "id": "4-meeting",
+          "name": "Private Meeting",
+          "kind": "meeting",
+          "x": -14.7,
+          "z": -9.7,
+          "w": 7.1,
+          "d": 5.5,
+          "bounds": {
+            "minX": -14.7,
+            "maxX": -7.6,
+            "minZ": -9.7,
+            "maxZ": -4.199999999999999
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        },
+        {
+          "id": "4-conference",
+          "name": "Conference Space",
+          "kind": "conference",
+          "x": 7.6,
+          "z": -9.7,
+          "w": 7.1,
+          "d": 4.7,
+          "bounds": {
+            "minX": 7.6,
+            "maxX": 14.7,
+            "minZ": -9.7,
+            "maxZ": -4.999999999999999
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        },
+        {
+          "id": "4-lounge",
+          "name": "Executive Lounge",
+          "kind": "lounge",
+          "x": -6.9,
+          "z": -3,
+          "w": 10.9,
+          "d": 8,
+          "bounds": {
+            "minX": -6.9,
+            "maxX": 4,
+            "minZ": -3,
+            "maxZ": 5
+          },
+          "enclosure": "open",
+          "finish": "oak"
+        },
+        {
+          "id": "4-terrace",
+          "name": "Terrace",
+          "kind": "terrace",
+          "x": 4.4,
+          "z": 6,
+          "w": 10.3,
+          "d": 3.7,
+          "bounds": {
+            "minX": 4.4,
+            "maxX": 14.700000000000001,
+            "minZ": 6,
+            "maxZ": 9.7
+          },
+          "enclosure": "open",
+          "finish": "deck"
+        },
+        {
+          "id": "4-wc",
+          "name": "Restrooms",
+          "kind": "restroom",
+          "x": -6.9,
+          "z": -9.7,
+          "w": 6.9,
+          "d": 5.1,
+          "bounds": {
+            "minX": -6.9,
+            "maxX": 0,
+            "minZ": -9.7,
+            "maxZ": -4.6
+          },
+          "enclosure": "solid",
+          "finish": "tile"
+        },
+        {
+          "id": "4-board",
+          "name": "Boardroom",
+          "kind": "boardroom",
+          "x": 0.5,
+          "z": -9.7,
+          "w": 6.4,
+          "d": 5.1,
+          "bounds": {
+            "minX": 0.5,
+            "maxX": 6.9,
+            "minZ": -9.7,
+            "maxZ": -4.6
+          },
+          "enclosure": "glass",
+          "finish": "carpet"
+        }
+      ]
+    }
+  ],
+  "placements": [],
+  "template_intent": [
+    {
+      "pack_floor": "F1",
+      "asset": "reception-desk",
+      "intended_room": "Reception",
+      "quantity": 1,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F1",
+      "asset": "sofa-3seat",
+      "intended_room": "Visitor lounge",
+      "quantity": 2,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F1",
+      "asset": "dining-table",
+      "intended_room": "Cafeteria",
+      "quantity": 3,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F1",
+      "asset": "kitchen-counter",
+      "intended_room": "Pantry",
+      "quantity": 1,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F1",
+      "asset": "coffee-machine",
+      "intended_room": "Pantry",
+      "quantity": 1,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F1",
+      "asset": "indoor-plant-large",
+      "intended_room": "Lobby",
+      "quantity": 3,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F2",
+      "asset": "workstation-2p",
+      "intended_room": "Open workspace",
+      "quantity": 8,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F2",
+      "asset": "office-chair",
+      "intended_room": "Open workspace",
+      "quantity": 16,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F2",
+      "asset": "storage-cabinet",
+      "intended_room": "Storage",
+      "quantity": 2,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F2",
+      "asset": "indoor-plant-small",
+      "intended_room": "Open workspace",
+      "quantity": 4,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F3",
+      "asset": "conference-table",
+      "intended_room": "Large conference room",
+      "quantity": 1,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F3",
+      "asset": "meeting-chair",
+      "intended_room": "Large conference room",
+      "quantity": 12,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F3",
+      "asset": "whiteboard",
+      "intended_room": "Training room",
+      "quantity": 2,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F3",
+      "asset": "sofa-3seat",
+      "intended_room": "Collaboration lounge",
+      "quantity": 2,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F4",
+      "asset": "workstation-2p",
+      "intended_room": "Engineering workstations",
+      "quantity": 10,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F4",
+      "asset": "office-chair",
+      "intended_room": "Engineering workstations",
+      "quantity": 20,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F4",
+      "asset": "monitor",
+      "intended_room": "Engineering workstations",
+      "quantity": 20,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F4",
+      "asset": "bookshelf",
+      "intended_room": "Tech lab",
+      "quantity": 2,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F5",
+      "asset": "executive-chair",
+      "intended_room": "Executive office",
+      "quantity": 2,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F5",
+      "asset": "office-desk",
+      "intended_room": "Executive office",
+      "quantity": 2,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F5",
+      "asset": "conference-table",
+      "intended_room": "Boardroom",
+      "quantity": 1,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F5",
+      "asset": "meeting-chair",
+      "intended_room": "Boardroom",
+      "quantity": 10,
+      "status": "blocked_asset_not_generated"
+    },
+    {
+      "pack_floor": "F5",
+      "asset": "sofa-3seat",
+      "intended_room": "Executive lounge",
+      "quantity": 2,
+      "status": "blocked_asset_not_generated"
+    }
+  ],
+  "summary": {
+    "glb_assets_available": 0,
+    "placements_resolved": 0,
+    "placements_blocked": 23,
+    "rooms_inspected": 38,
+    "floors_inspected": 5
+  }
+}

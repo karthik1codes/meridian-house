@@ -1,0 +1,776 @@
+{
+  "generated_at": "2026-12-16T22:09:34+05:30",
+  "project": "Meridian House — 5-floor office",
+  "pack_root": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack",
+  "source_manifest": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\manifests\\assets_manifest.json",
+  "pipeline_status": "blocked_preflight",
+  "blockers": [
+    {
+      "id": "reference_images_missing",
+      "severity": "blocking",
+      "detail": "reference_images/ contains only PUT_REFERENCE_IMAGES_HERE.txt; 0 of 40 expected PNG reference images exist on disk or in the ZIP (0 image entries)."
+    },
+    {
+      "id": "local_image_generator_absent",
+      "severity": "blocking",
+      "detail": "No local image-generation tool is installed (no ComfyUI / Automatic1111 / InvokeAI / Fooocus / diffusers; no image-gen model weights on disk; the installed python 'invoke' package is pyinvoke, a task runner, not InvokeAI). Per brief, missing reference images are reported rather than fabricated."
+    },
+    {
+      "id": "modly_not_installed",
+      "severity": "blocking",
+      "detail": "Modly desktop app / repo / CLI are not present on this machine. tools/modly-cli/agent.py does not exist under D:\u0003dtest; 'where modly' fails; no install entry under Programs/Start Menu/Downloads. Modly CLI only works while the official desktop app is running (local API 127.0.0.1:8765)."
+    }
+  ],
+  "tooling": {
+    "modly_installed": false,
+    "modly_version": null,
+    "modly_cli_path": null,
+    "modly_health": "not_run_cli_missing",
+    "modly_model_list": "not_run_cli_missing",
+    "official_repo": "https://github.com/lightningpixel/modly",
+    "official_latest_release": "v0.5.2",
+    "local_image_generator": null,
+    "generated_glb_outputs": 0
+  },
+  "hardware_observed": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "vram_total_mib": 6141,
+    "vram_free_mib": 5819,
+    "driver": "581.86",
+    "note": "Brief states 8GB; nvidia-smi reports 6141 MiB total. Any Modly model variant must fit ~6 GB VRAM."
+  },
+  "policy": {
+    "sequential_only": true,
+    "gpu_jobs_launched": 0,
+    "parallel_gpu_jobs": 0
+  },
+  "summary": {
+    "total": 40,
+    "reference_present": 0,
+    "reference_missing": 40,
+    "generated": 0,
+    "failed": 0,
+    "existing_output": 0,
+    "by_priority": {
+      "essential": {
+        "total": 14,
+        "reference_present": 0,
+        "reference_missing": 14,
+        "generated": 0
+      },
+      "important": {
+        "total": 18,
+        "reference_present": 0,
+        "reference_missing": 18,
+        "generated": 0
+      },
+      "decorative": {
+        "total": 8,
+        "reference_present": 0,
+        "reference_missing": 8,
+        "generated": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "asset_id": "office-chair",
+      "name": "Office chair",
+      "priority": "essential",
+      "category": "furniture",
+      "floors": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\office-chair.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\office-chair.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "executive-chair",
+      "name": "Executive chair",
+      "priority": "essential",
+      "category": "furniture",
+      "floors": [
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\executive-chair.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\executive-chair.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "visitor-chair",
+      "name": "Visitor chair",
+      "priority": "essential",
+      "category": "furniture",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\visitor-chair.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\visitor-chair.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "office-desk",
+      "name": "Office desk",
+      "priority": "essential",
+      "category": "furniture",
+      "floors": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\office-desk.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\office-desk.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "workstation-2p",
+      "name": "Two-person workstation",
+      "priority": "essential",
+      "category": "furniture",
+      "floors": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\workstation-2p.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\workstation-2p.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "conference-table",
+      "name": "Conference table",
+      "priority": "essential",
+      "category": "furniture",
+      "floors": [
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\conference-table.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\conference-table.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "reception-desk",
+      "name": "Reception desk",
+      "priority": "essential",
+      "category": "furniture",
+      "floors": [
+        "F1"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\reception-desk.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\reception-desk.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "sofa-3seat",
+      "name": "Three-seat sofa",
+      "priority": "essential",
+      "category": "furniture",
+      "floors": [
+        "F1",
+        "F3",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\sofa-3seat.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\sofa-3seat.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "elevator-door",
+      "name": "Elevator doors",
+      "priority": "essential",
+      "category": "architecture",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\elevator-door.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\elevator-door.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "staircase",
+      "name": "Staircase flight",
+      "priority": "essential",
+      "category": "architecture",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\staircase.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\staircase.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "glass-partition",
+      "name": "Glass office partition",
+      "priority": "essential",
+      "category": "architecture",
+      "floors": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\glass-partition.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\glass-partition.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "interior-door",
+      "name": "Interior office door",
+      "priority": "essential",
+      "category": "architecture",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\interior-door.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\interior-door.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "window-panel",
+      "name": "Curtain wall window panel",
+      "priority": "essential",
+      "category": "architecture",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\window-panel.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\window-panel.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "column",
+      "name": "Structural column",
+      "priority": "essential",
+      "category": "architecture",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\column.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\column.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "desktop-pc",
+      "name": "Desktop computer",
+      "priority": "important",
+      "category": "equipment",
+      "floors": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\desktop-pc.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\desktop-pc.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "laptop",
+      "name": "Laptop",
+      "priority": "important",
+      "category": "equipment",
+      "floors": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\laptop.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\laptop.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "monitor",
+      "name": "Monitor",
+      "priority": "important",
+      "category": "equipment",
+      "floors": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\monitor.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\monitor.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "bookshelf",
+      "name": "Bookshelf",
+      "priority": "important",
+      "category": "furniture",
+      "floors": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\bookshelf.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\bookshelf.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "indoor-plant-large",
+      "name": "Large indoor plant",
+      "priority": "important",
+      "category": "decor",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\indoor-plant-large.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\indoor-plant-large.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "indoor-plant-small",
+      "name": "Small indoor plant",
+      "priority": "important",
+      "category": "decor",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\indoor-plant-small.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\indoor-plant-small.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "ceiling-light",
+      "name": "Recessed ceiling light",
+      "priority": "important",
+      "category": "lighting",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\ceiling-light.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\ceiling-light.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "floor-lamp",
+      "name": "Floor lamp",
+      "priority": "important",
+      "category": "lighting",
+      "floors": [
+        "F1",
+        "F3",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\floor-lamp.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\floor-lamp.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "meeting-chair",
+      "name": "Meeting chair",
+      "priority": "important",
+      "category": "furniture",
+      "floors": [
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\meeting-chair.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\meeting-chair.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "lounge-chair",
+      "name": "Lounge chair",
+      "priority": "important",
+      "category": "furniture",
+      "floors": [
+        "F1",
+        "F3",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\lounge-chair.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\lounge-chair.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "cafeteria-chair",
+      "name": "Cafeteria chair",
+      "priority": "important",
+      "category": "furniture",
+      "floors": [
+        "F1"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\cafeteria-chair.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\cafeteria-chair.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "dining-table",
+      "name": "Dining table",
+      "priority": "important",
+      "category": "furniture",
+      "floors": [
+        "F1"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\dining-table.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\dining-table.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "kitchen-counter",
+      "name": "Kitchen counter",
+      "priority": "important",
+      "category": "furniture",
+      "floors": [
+        "F1"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\kitchen-counter.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\kitchen-counter.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "refrigerator",
+      "name": "Refrigerator",
+      "priority": "important",
+      "category": "equipment",
+      "floors": [
+        "F1"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\refrigerator.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\refrigerator.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "coffee-machine",
+      "name": "Coffee machine",
+      "priority": "important",
+      "category": "equipment",
+      "floors": [
+        "F1",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\coffee-machine.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\coffee-machine.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "storage-cabinet",
+      "name": "Storage cabinet",
+      "priority": "important",
+      "category": "furniture",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\storage-cabinet.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\storage-cabinet.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "whiteboard",
+      "name": "Whiteboard",
+      "priority": "important",
+      "category": "equipment",
+      "floors": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\whiteboard.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\whiteboard.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "water-dispenser",
+      "name": "Water dispenser",
+      "priority": "important",
+      "category": "equipment",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\water-dispenser.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\water-dispenser.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "wall-art",
+      "name": "Abstract wall art",
+      "priority": "decorative",
+      "category": "decor",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\wall-art.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\wall-art.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "wall-clock",
+      "name": "Wall clock",
+      "priority": "decorative",
+      "category": "decor",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\wall-clock.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\wall-clock.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "pendant-light",
+      "name": "Pendant light",
+      "priority": "decorative",
+      "category": "lighting",
+      "floors": [
+        "F1",
+        "F3",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\pendant-light.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\pendant-light.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "wall-dustbin",
+      "name": "Office waste bin",
+      "priority": "decorative",
+      "category": "utility",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\wall-dustbin.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\wall-dustbin.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "water-bottle-station",
+      "name": "Bottle station",
+      "priority": "decorative",
+      "category": "equipment",
+      "floors": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\water-bottle-station.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\water-bottle-station.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "outdoor-bench",
+      "name": "Outdoor bench",
+      "priority": "decorative",
+      "category": "landscape",
+      "floors": [
+        "F1"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\outdoor-bench.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\outdoor-bench.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "planter-box",
+      "name": "Planter box",
+      "priority": "decorative",
+      "category": "landscape",
+      "floors": [
+        "F1",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\planter-box.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\planter-box.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    },
+    {
+      "asset_id": "landscape-tree",
+      "name": "Small ornamental tree",
+      "priority": "decorative",
+      "category": "landscape",
+      "floors": [
+        "F1",
+        "F5"
+      ],
+      "reference_image": "D:\\3dtest\\5floor_office_modly_asset_pack\\5floor_office_modly_asset_pack\\reference_images\\landscape-tree.png",
+      "reference_present": false,
+      "output_glb": "D:\\3dtest\\public\\models\\assets\\landscape-tree.glb",
+      "output_exists": false,
+      "generated": false,
+      "status": "missing_reference"
+    }
+  ]
+}
