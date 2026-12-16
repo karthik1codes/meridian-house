@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
+import { ContactShadows, Environment } from '@react-three/drei';
 import Building from '../Building/Building';
 import CameraRig from '../Interactions/CameraRig';
 import { useExperience } from '../../store/useExperience';
@@ -19,7 +19,7 @@ function Ready() {
 function EnvironmentIntensity() {
   const scene = useThree((s) => s.scene);
   useEffect(() => {
-    scene.environmentIntensity = 0.25;
+    scene.environmentIntensity = 0.5;
     return () => {
       scene.environmentIntensity = 1;
     };
@@ -59,13 +59,9 @@ export default function Experience() {
       />
       <directionalLight position={[30, 22, -24]} intensity={0.28} color="#dbe8ef" />
 
-      <Environment resolution={128} frames={1}>
-        <color attach="background" args={['#ece8df']} />
-        <Lightformer intensity={1.3} position={[0, 12, -12]} scale={[24, 12, 1]} color="#fff8ec" />
-        <Lightformer intensity={0.8} position={[-14, 7, 6]} scale={[10, 8, 1]} color="#e8f2f6" />
-        <Lightformer intensity={0.7} position={[16, 6, 8]} scale={[8, 6, 1]} color="#f6ede0" />
-        <Lightformer intensity={0.4} position={[0, -8, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} color="#cfc9bd" />
-      </Environment>
+      {/* Poly Haven studio_small_08 (CC0) HDR environment: soft studio reflections
+          and image-based fill for the PBR furniture materials. */}
+      <Environment files="/hdri/studio_small_08_1k.hdr" background={false} resolution={256} frames={1} />
       <EnvironmentIntensity />
 
       <group position={[0, 0, 0]}>

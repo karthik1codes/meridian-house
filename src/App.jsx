@@ -58,10 +58,10 @@ export default function App() {
             dpr={[1, quality === 'high' ? 2 : 1.5]}
             camera={{ position: [42, 34, 42], fov: 38, near: 0.4, far: 400 }}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-            onCreated={({ gl }) => {
+            onCreated={({ gl, scene, camera }) => {
               gl.setClearColor(0x000000, 0);
               gl.toneMappingExposure = 0.8;
-              window.__app = { renderer: gl };
+              window.__app = { renderer: gl, scene, camera };
             }}
           >
             <Suspense fallback={null}>

@@ -12,6 +12,7 @@ import Walls from './Walls';
 import Facade from './Facade';
 import Core from './Core';
 import Furniture from './Furniture';
+import AssetInstances from './AssetInstances';
 import RoomFloor from './RoomFloor';
 import { scrollToFloor } from '../../lib/scrollTo';
 
@@ -51,7 +52,11 @@ export default function BuildingFloor({
     () => buildFacade(floor.id, { entrance: floor.id === 0 }),
     [floor.id],
   );
-  const prims = useMemo(() => buildFurniture(floor.rooms, floor.id), [floor]);
+  const { prims, placements } = useMemo(() => buildFurniture(floor.rooms, floor.id), [floor]);
+  const assetPlacements = useMemo(() => placements.filter((p) => p.layer !== 'light'), [placements]);
+  const lightPlacements = useMemo(() => placements.filter((p) => p.layer === 'light'), [placements]);
+  // Lazy-load GLBs once the visitor scrolls into the building sections.
+  const assetsEnabled = activeSection >= 1 || activeFloor !== null;
   const services = useMemo(
     () =>
       merge([
@@ -149,7 +154,28 @@ export default function BuildingFloor({
         <Core />
       </group>
 
-      <Furniture prims={prims} layerRefs={layers} />
+      <Furniture
+        prims={prims}
+        layerRefs={layers}
+        furnitureChildren={
+          <AssetInstances
+            placements={assetPlacements}
+            enabled={assetsEnabled}
+            registry={registry}
+            fadeRef={fade}
+            floorId={floor.id}
+          />
+        }
+        lightsChildren={
+          <AssetInstances
+            placements={lightPlacements}
+            enabled={assetsEnabled}
+            registry={registry}
+            fadeRef={fade}
+            floorId={floor.id}
+          />
+        }
+      />
 
       <group ref={layers.utilities}>
         {services && <mesh geometry={services} material={serviceMat} />}

@@ -1,12 +1,81 @@
 /**
- * Procedural furniture kit.
+ * Furniture kit + room layouts.
  *
- * Every item is emitted as a primitive (unit box / unit cylinder /
- * icosahedron) tagged with a material. React then builds one
- * InstancedMesh per material+geometry pair, so a fully furnished floor
- * costs a dozen draw calls instead of a thousand.
+ * Two kinds of output are produced for every floor:
+ *   1. prims       - primitive boxes / cylinders / icosahedra tagged with a
+ *                    material. React builds one InstancedMesh per material +
+ *                    geometry pair.
+ *   2. placements  - instances of Modly-generated GLB assets (chairs, sofas,
+ *                    plants, monitors, doors, ...). Each kit function checks
+ *                    `hasAsset(id)` and falls back to its original procedural
+ *                    primitive when the GLB is not shipped, so nothing can
+ *                    silently disappear.
+ *
+ * Placements live in the floor's local frame: x/z in metres, y is the height
+ * above the slab bottom (FLOOR_Y = top of the room floor), rot is a yaw
+ * around +Y (the front of every model faces +Z at rot = 0).
  */
 import { rng } from './textures';
+import { BUILDING } from '../config/buildingConfig';
+import { hasAsset, ASSET_CATALOG } from '../config/assetCatalog';
+import { doorPlacements } from './geometry';
+
+/** Top surface of the room floor planes (slab 0.30 m + render offset). */
+export const FLOOR_Y = BUILDING.slab + 0.008;
+/** Underside of the ceiling plane: hanging fixtures anchor here. */
+export const CEIL_Y = 3.22;
+/**
+ * The kitchen-counter GLB is fitted by width; its worktop sits at 0.34 x the
+ * unit width (measured from the mesh).  It already includes sink, tap and wall
+ * cabinets, so no extra upper cabinets or sink are emitted when it is placed.
+ */
+
+/** Procedural fabric / leather names mapped to GLB material presets. */
+const FABRIC_PRESET = {
+  leather: 'leatherCognac',
+  fabricBlue: 'fabricBlue',
+  fabricGray: 'fabricGrey',
+  fabricRust: 'fabricRust',
+  fabricGreen: 'fabricGreen',
+  fabricSand: 'fabricSand',
+  charcoal: 'fabricCharcoal',
+};
+
+let activePlacements = null;
+let activeRoom = null;
+
+/**
+ * Record one GLB placement. Returns false when the asset is not shipped so
+ * the caller can emit its procedural fallback.
+ *   o.scale      uniform factor (1 = catalog size)
+ *   o.w / o.h    override the fitted width / height in metres
+ *   o.y          base height (default FLOOR_Y); 'top' anchored assets hang
+ *   o.sx/sy/sz   extra per-axis multipliers
+ *   o.material   preset override (else the catalog default)
+ */
+function aplace(asset, T, o = {}) {
+  if (!activePlacements || !hasAsset(asset)) return false;
+  const meta = ASSET_CATALOG[asset];
+  let factor = o.scale ?? 1;
+  if (o.w != null && meta.fit === 'width') factor = o.w / meta.size;
+  else if (o.h != null && meta.fit === 'height') factor = o.h / meta.size;
+  activePlacements.push({
+    asset,
+    x: +(T.x + (o.dx ?? 0)).toFixed(3),
+    y: +(o.y ?? FLOOR_Y).toFixed(3),
+    z: +(T.z + (o.dz ?? 0)).toFixed(3),
+    rot: +((T.rot ?? 0) + (o.rot ?? 0)).toFixed(4),
+    size: +(meta.size * factor).toFixed(4),
+    sx: o.sx ?? 1,
+    sy: o.sy ?? 1,
+    sz: o.sz ?? 1,
+    material: o.material ?? null,
+    layer: o.layer ?? 'furniture',
+    roomId: o.roomId ?? activeRoom?.id ?? null,
+    room: o.room ?? activeRoom?.name ?? null,
+  });
+  return true;
+}
 
 export const MATERIAL_LIB = {
   oak: { color: '#c49a6c', roughness: 0.6 },
@@ -75,7 +144,15 @@ function emitter(list, t) {
 /* Kit                                                                 */
 /* ------------------------------------------------------------------ */
 
-export function chair(list, T, { fabric = 'fabricGray', rot = 0 } = {}) {
+export function chair(list, T, { fabric = 'fabricGray', rot = 0, asset } = {}) {
+  const id =
+    asset ||
+    (fabric === 'leather'
+      ? 'executive-chair'
+      : fabric === 'fabricBlue' || fabric === 'charcoal'
+        ? 'office-chair'
+        : 'visitor-chair');
+  if (aplace(id, tf(T, 0, 0, rot), { material: FABRIC_PRESET[fabric] ?? null })) return;
   const e = emitter(list, tf(T, 0, 0, rot));
   e('metal', 'cyl', [0, 0.16, 0], [0.1, 0.32, 0.1]);
   e('metal', 'box', [0, 0.02, 0], [0.46, 0.04, 0.46]);
@@ -84,7 +161,7 @@ export function chair(list, T, { fabric = 'fabricGray', rot = 0 } = {}) {
   e('metal', 'box', [0, 0.36, -0.21], [0.05, 0.28, 0.04]);
 }
 
-export function desk(list, T, { w = 1.6, d = 0.8, monitor = true, dual = false, drawer = true, h = 0.73 } = {}) {
+export function desk(list, T, { w = 1.6, d = 0.8, monitor = true, dual = false, drawer = true, h = 0.73, laptop = false } = {}) {
   const e = emitter(list, T);
   e('oak', 'box', [0, h, 0], [w, 0.05, d]);
   for (const sx of [-1, 1])
@@ -95,14 +172,16 @@ export function desk(list, T, { w = 1.6, d = 0.8, monitor = true, dual = false, 
     const count = dual ? 2 : 1;
     for (let i = 0; i < count; i++) {
       const ox = dual ? (i === 0 ? -0.32 : 0.32) : 0;
+      if (aplace('monitor', tf(T, ox, -0.17), { y: h + 0.025, scale: 0.95 })) continue;
       e('black', 'box', [ox, h + 0.34, -0.16], [0.54, 0.33, 0.03]);
       e('screen', 'box', [ox, h + 0.34, -0.14], [0.48, 0.27, 0.01]);
       e('metal', 'box', [ox, h + 0.12, -0.18], [0.05, 0.24, 0.05]);
       e('metal', 'box', [ox, h + 0.02, -0.14], [0.2, 0.02, 0.12]);
     }
   }
+  const hasLaptop = laptop && aplace('laptop', tf(T, 0.43, 0.15, -0.18), { y: h + 0.025, scale: 1.08 });
   e('cream', 'box', [0, h + 0.03, 0.18], [0.4, 0.015, 0.13]);
-  e('charcoal', 'box', [0.52, h + 0.04, 0.16], [0.07, 0.035, 0.09]);
+  e('charcoal', 'box', [hasLaptop ? 0.62 : 0.52, h + 0.04, 0.16], [0.07, 0.035, 0.09]);
   if (drawer) e('cream', 'box', [w / 2 - 0.3, 0.48, 0.02], [0.5, 0.42, d - 0.14]);
   e('porcelain', 'cyl', [-0.5, h + 0.06, 0.16], [0.08, 0.09, 0.08]);
 }
@@ -110,12 +189,14 @@ export function desk(list, T, { w = 1.6, d = 0.8, monitor = true, dual = false, 
 export function workstation(list, T, opts = {}) {
   const e = emitter(list, T);
   desk(list, T, opts);
-  chair(list, tf(T, 0, 1.05, Math.PI), { fabric: opts.fabric ?? 'fabricBlue' });
+  // Seated at the desk edge (0.78 m) so chairs of back-to-back rows clear each other.
+  chair(list, tf(T, 0, 0.78, Math.PI), { fabric: opts.fabric ?? 'fabricBlue', asset: 'office-chair' });
   // acoustic divider
   e('fabricGreen', 'box', [0, 0.98, -0.42], [1.4, 0.32, 0.04]);
 }
 
 export function sofa(list, T, { w = 2.2, fabric = 'fabricGray' } = {}) {
+  if (aplace('sofa-3seat', T, { w, material: FABRIC_PRESET[fabric] ?? null })) return;
   const e = emitter(list, T);
   e(fabric, 'box', [0, 0.24, 0], [w, 0.36, 0.85]);
   e(fabric, 'box', [0, 0.58, -0.36], [w, 0.6, 0.18]);
@@ -127,6 +208,7 @@ export function sofa(list, T, { w = 2.2, fabric = 'fabricGray' } = {}) {
 }
 
 export function armchair(list, T, { fabric = 'fabricGray' } = {}) {
+  if (aplace('lounge-chair', T, { scale: 0.88, material: FABRIC_PRESET[fabric] ?? 'leatherCognac' })) return;
   const e = emitter(list, T);
   e(fabric, 'box', [0, 0.24, 0], [0.8, 0.36, 0.78]);
   e(fabric, 'box', [0, 0.56, -0.32], [0.8, 0.55, 0.16]);
@@ -145,7 +227,7 @@ export function coffeeTable(list, T, { w = 1.2, d = 0.6, h = 0.38 } = {}) {
   e('terracotta', 'cyl', [w / 2 - 0.35, h + 0.09, 0], [0.18, 0.16, 0.18]);
 }
 
-export function diningTable(list, T, { w = 2.2, d = 1.0, h = 0.74 } = {}) {
+export function diningTable(list, T, { w = 2.2, d = 1.0, h = 0.74, chairAsset = 'visitor-chair' } = {}) {
   const e = emitter(list, T);
   e('oak', 'box', [0, h, 0], [w, 0.06, d]);
   for (const sx of [-1, 1]) {
@@ -155,25 +237,30 @@ export function diningTable(list, T, { w = 2.2, d = 1.0, h = 0.74 } = {}) {
   const n = Math.max(2, Math.floor(w / 0.75));
   for (let i = 0; i < n; i++) {
     const x = -w / 2 + (i + 0.5) * (w / n);
-    chair(list, tf(T, x, d / 2 + 0.35, Math.PI), { fabric: 'fabricGray' });
-    chair(list, tf(T, x, -d / 2 - 0.35, 0), { fabric: 'fabricGray' });
+    chair(list, tf(T, x, d / 2 + 0.35, Math.PI), { fabric: 'fabricGray', asset: chairAsset });
+    chair(list, tf(T, x, -d / 2 - 0.35, 0), { fabric: 'fabricGray', asset: chairAsset });
   }
 }
 
-export function roundTable(list, T, { r = 0.6, chairs = 4 } = {}) {
+export function roundTable(list, T, { r = 0.6, chairs = 4, chairAsset = 'visitor-chair' } = {}) {
   const e = emitter(list, T);
   e('oak', 'cyl', [0, 0.74, 0], [r * 2, 0.05, r * 2]);
   e('metal', 'cyl', [0, 0.37, 0], [0.09, 0.7, 0.09]);
   e('metal', 'cyl', [0, 0.02, 0], [0.5, 0.04, 0.5]);
   for (let i = 0; i < chairs; i++) {
     const a = (i / chairs) * Math.PI * 2 + 0.4;
-    chair(list, tf(T, Math.sin(a) * (r + 0.42), Math.cos(a) * (r + 0.42), Math.PI - a), {
+    chair(list, tf(T, Math.sin(a) * (r + 0.36), Math.cos(a) * (r + 0.36), Math.PI - a), {
       fabric: i % 2 ? 'fabricRust' : 'fabricBlue',
+      asset: chairAsset,
     });
   }
 }
 
 export function plant(list, T, { scale = 1, tall = false } = {}) {
+  // Sway limited to ~±0.4 rad and base size 0.75 so the rotated footprint
+  // (~1.0 x 1.1 m) stays inside walls when plants sit 0.8 m from a corner.
+  const sway = (((((T.x * 1.7 + T.z * 0.9) % 2.4) + 2.4) % 2.4) - 1.2) * 0.35;
+  if (aplace('indoor-plant-large', T, { scale: tall ? 0.9 : Math.max(0.55, 0.75 * scale), rot: sway })) return;
   const e = emitter(list, T);
   const h = tall ? 1.5 : 0.8;
   e('pot', 'cyl', [0, 0.16 * scale, 0], [0.42 * scale, 0.32 * scale, 0.42 * scale]);
@@ -191,6 +278,15 @@ export function plant(list, T, { scale = 1, tall = false } = {}) {
 }
 
 export function planterBox(list, T, { w = 1.6, d = 0.5 } = {}) {
+  // Tile 1.5 m troughs along the run instead of stretching one model, so the
+  // trough keeps its proportions and the depth never grows into the walkway.
+  const tiles = Math.max(1, Math.round(w / 1.5));
+  const unit = w / tiles;
+  let placed = false;
+  for (let i = 0; i < tiles; i++) {
+    placed = aplace('planter-box', tf(T, -w / 2 + (i + 0.5) * unit, 0), { w: unit }) || placed;
+  }
+  if (placed) return;
   const e = emitter(list, T);
   e('cream', 'box', [0, 0.28, 0], [w, 0.56, d]);
   const n = Math.max(2, Math.round(w / 0.35));
@@ -200,7 +296,8 @@ export function planterBox(list, T, { w = 1.6, d = 0.5 } = {}) {
   }
 }
 
-export function shelf(list, T, { w = 1.8, h = 1.9, d = 0.35 } = {}) {
+export function shelf(list, T, { w = 1.8, h = 1.9, d = 0.35, storage = false } = {}) {
+  if (storage ? aplace('storage-cabinet', T, { h }) : aplace('bookshelf', T, { w })) return;
   const e = emitter(list, T);
   e('walnut', 'box', [0, h / 2, -d / 2 + 0.02], [w, h, 0.04]);
   for (const sx of [-1, 1]) e('walnut', 'box', [sx * (w / 2 - 0.02), h / 2, 0], [0.04, h, d]);
@@ -222,6 +319,14 @@ export function shelf(list, T, { w = 1.8, h = 1.9, d = 0.35 } = {}) {
 
 export function counterRun(list, T, { len = 4, depth = 0.62, upper = true } = {}) {
   const e = emitter(list, T);
+  // Base run: tile 1.8 m kitchen-counter GLBs; fall back to the box run.
+  const n = Math.max(1, Math.round(len / 1.8));
+  const unit = len / n;
+  let placed = false;
+  for (let i = 0; i < n; i++) {
+    placed = aplace('kitchen-counter', tf(T, -len / 2 + (i + 0.5) * unit, 0), { w: unit }) || placed;
+  }
+  if (placed) return; // GLB counter already includes wall cabinets, sink and tap
   e('cream', 'box', [0, 0.44, 0], [len, 0.86, depth]);
   e('marble', 'box', [0, 0.9, 0], [len + 0.04, 0.06, depth + 0.06]);
   for (let i = 1; i < Math.round(len / 0.7); i++) {
@@ -236,6 +341,7 @@ export function counterRun(list, T, { len = 4, depth = 0.62, upper = true } = {}
 }
 
 export function fridge(list, T) {
+  if (aplace('refrigerator', T)) return;
   const e = emitter(list, T);
   e('metal', 'box', [0, 0.95, 0], [0.72, 1.85, 0.68]);
   e('charcoal', 'box', [0, 0.95, 0.35], [0.02, 1.7, 0.02]);
@@ -287,6 +393,7 @@ export function serverRack(list, T) {
 }
 
 export function whiteboard(list, T, { w = 1.8 } = {}) {
+  if (aplace('whiteboard', tf(T, 0, 0.12), { h: 1.85 })) return;
   const e = emitter(list, T);
   e('cream', 'box', [0, 1.5, 0], [w, 1.1, 0.05]);
   e('metal', 'box', [0, 1.5, -0.02], [w + 0.06, 1.16, 0.03]);
@@ -296,8 +403,11 @@ export function whiteboard(list, T, { w = 1.8 } = {}) {
 
 export function tvWall(list, T, { w = 1.8 } = {}) {
   const e = emitter(list, T);
-  e('black', 'box', [0, 1.45, 0], [w, w * 0.56, 0.06]);
-  e('darkScreen', 'box', [0, 1.45, 0.04], [w - 0.08, w * 0.56 - 0.08, 0.01]);
+  // Large display: a scaled monitor GLB standing on the walnut credenza.
+  if (!aplace('monitor', tf(T, 0, 0.02), { y: 0.606, scale: (w * 0.98) / 0.56, material: 'screenDark' })) {
+    e('black', 'box', [0, 1.45, 0], [w, w * 0.56, 0.06]);
+    e('darkScreen', 'box', [0, 1.45, 0.04], [w - 0.08, w * 0.56 - 0.08, 0.01]);
+  }
   e('walnut', 'box', [0, 0.35, 0.02], [w + 0.4, 0.5, 0.35]);
 }
 
@@ -307,6 +417,9 @@ export function rug(list, T, { w = 2.6, d = 1.8, mat = 'rug' } = {}) {
 }
 
 export function pendant(list, T, { y = 2.5, warm = false, drop = 0.4 } = {}) {
+  // Top-anchored pendant hangs from the ceiling plane; the scale sets the drop
+  // so the shade bottom lands around the requested `y`.
+  if (aplace('pendant-light', T, { y: CEIL_Y, scale: Math.max(0.42, CEIL_Y - y + 0.12), material: warm ? 'metalBrass' : 'metalDark', layer: 'light' })) return;
   const e = emitter(list, T);
   e('charcoal', 'cyl', [0, y + drop / 2, 0], [0.02, drop, 0.02], [0, 0, 0], 'light');
   e(warm ? 'lightWarm' : 'lightCool', 'cyl', [0, y, 0], [0.42, 0.1, 0.42], [0, 0, 0], 'light');
@@ -322,12 +435,14 @@ export function ceilingLights(list, room, { warm = false } = {}) {
     for (let j = 0; j < nz; j++) {
       const x = room.x + ((i + 0.5) * room.w) / nx;
       const z = room.z + ((j + 0.5) * room.d) / nz;
+      const rot = (i + j) % 2 ? 0 : Math.PI / 2;
+      if (aplace('ceiling-light', { x, z, rot }, { y: CEIL_Y, scale: 1.3, material: warm ? 'ceilingLightWarm' : 'ceilingLightCool', layer: 'light' })) continue;
       list.push({
         mat,
         geo: 'box',
         p: [x, 3.22, z],
         s: [1.1, 0.03, 0.14],
-        e: [0, (i + j) % 2 ? 0 : Math.PI / 2, 0],
+        e: [0, rot, 0],
         layer: 'light',
       });
     }
@@ -348,6 +463,7 @@ export function car(list, T, color = 'carSilver') {
 }
 
 export function loungeChair(list, T, { fabric = 'fabricRust', rot = 0 } = {}) {
+  if (aplace('lounge-chair', tf(T, 0, 0, rot), { scale: 0.9, material: FABRIC_PRESET[fabric] ?? 'fabricRust' })) return;
   const e = emitter(list, tf(T, 0, 0, rot));
   e('walnut', 'box', [0, 0.1, 0], [0.7, 0.12, 0.72]);
   e(fabric, 'box', [0, 0.4, 0], [0.68, 0.18, 0.66]);
@@ -384,16 +500,32 @@ export function receptionDesk(list, T, { w = 3.4 } = {}) {
   e('marble', 'box', [0, 1.06, 0], [w + 0.1, 0.05, 0.78]);
   e('cream', 'box', [0, 0.52, 0.37], [w - 0.2, 0.9, 0.03]);
   e('walnut', 'box', [0, 0.18, 0.4], [w - 0.4, 0.04, 0.04]);
-  for (const sx of [-1, 1]) chair(list, tf(T, sx * 0.8, -0.8, 0), { fabric: 'fabricBlue' });
-  e('screen', 'box', [0, 1.2, -0.2], [0.5, 0.3, 0.02]);
+  for (const sx of [-1, 1]) chair(list, tf(T, sx * 0.8, -0.8, 0), { fabric: 'fabricBlue', asset: 'visitor-chair' });
+  if (!aplace('monitor', tf(T, 0, -0.2), { y: 1.086, scale: 1.02 })) {
+    e('screen', 'box', [0, 1.2, -0.2], [0.5, 0.3, 0.02]);
+  }
 }
 
 export function lockers(list, T, { w = 2.4 } = {}) {
-  const e = emitter(list, T);
-  const n = Math.max(2, Math.round(w / 0.45));
+  // Tall storage cabinets: one per ~0.85 m of run, sharing the run width.
+  const n = Math.max(1, Math.round(w / 0.85));
+  const unit = w / n;
+  let placed = false;
+  // storage-cabinet is fitted by height; its width is ~0.94 x height, so the
+  // per-axis multiplier tx shrinks each unit to exactly `unit` metres wide.
+  const CABINET_W_PER_H = 1.87 / 1.9951;
   for (let i = 0; i < n; i++) {
-    e('metal', 'box', [-w / 2 + (i + 0.5) * (w / n), 0.95, 0], [w / n - 0.02, 1.9, 0.45]);
-    e('charcoal', 'box', [-w / 2 + (i + 0.5) * (w / n), 1.0, 0.23], [0.03, 0.12, 0.02]);
+    placed = aplace('storage-cabinet', tf(T, -w / 2 + (i + 0.5) * unit, 0), {
+      h: 1.92,
+      sx: unit / (CABINET_W_PER_H * 1.92),
+    }) || placed;
+  }
+  if (placed) return;
+  const e = emitter(list, T);
+  const count = Math.max(2, Math.round(w / 0.45));
+  for (let i = 0; i < count; i++) {
+    e('metal', 'box', [-w / 2 + (i + 0.5) * (w / count), 0.95, 0], [w / count - 0.02, 1.9, 0.45]);
+    e('charcoal', 'box', [-w / 2 + (i + 0.5) * (w / count), 1.0, 0.23], [0.03, 0.12, 0.02]);
   }
 }
 
@@ -426,29 +558,36 @@ function officeDesks(list, room, rand) {
   const startX = room.x + margin + (usableW - (cols - 1) * pitchX) / 2;
   const startZ = room.z + margin + (usableD - (rows - 1) * pitchZ) / 2;
   const core = { x0: -2.6, x1: 6.5, z0: -2.0, z1: 3.2 };
+  // lounge corner (kept free of desks so the sofa, table and plants never
+  // intersect a workstation)
+  const lx = room.x + 2.2;
+  const lz = room.z + room.d - 1.8;
+  const lounge = { x0: lx - 2.1, x1: lx + 2.1, z0: lz - 1.7, z1: lz + 1.2 };
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const x = startX + c * pitchX;
       const z = startZ + r * pitchZ;
       if (x > core.x0 && x < core.x1 && z > core.z0 && z < core.z1) continue;
+      if (x > lounge.x0 && x < lounge.x1 && z > lounge.z0 && z < lounge.z1) continue;
       const flip = r % 2 === 1;
       const T = { x, z, rot: flip ? Math.PI : 0 };
+      const dual = rand() > 0.75;
       workstation(list, T, {
         w: 1.5,
         d: 0.75,
-        dual: rand() > 0.75,
+        dual,
+        laptop: !dual && rand() > 0.5,
         fabric: rand() > 0.5 ? 'fabricBlue' : 'fabricGray',
       });
     }
   }
   // lounge corner
-  const lx = room.x + 2.2;
-  const lz = room.z + room.d - 1.8;
   rug(list, { x: lx, z: lz, rot: 0 }, { w: 3.4, d: 2.2, mat: 'rugBlue' });
   sofa(list, { x: lx, z: lz - 0.8, rot: 0 }, { w: 2.0, fabric: 'fabricBlue' });
   coffeeTable(list, { x: lx, z: lz + 0.5, rot: 0 });
   plant(list, { x: room.x + 0.9, z: room.z + 0.9, rot: 0 });
   plant(list, { x: room.x + room.w - 0.9, z: room.z + room.d - 0.9, rot: 0 });
+  return { lounge };
 }
 
 function meetingLayout(list, room, rand, { boardroom = false } = {}) {
@@ -456,7 +595,7 @@ function meetingLayout(list, room, rand, { boardroom = false } = {}) {
   const cz = room.z + room.d / 2;
   const tw = Math.min(room.w - 3, boardroom ? 5.4 : 4.2);
   const td = Math.min(room.d - 3, 1.4);
-  diningTable(list, { x: cx, z: cz, rot: 0 }, { w: tw, d: td });
+  diningTable(list, { x: cx, z: cz, rot: 0 }, { w: tw, d: td, chairAsset: 'meeting-chair' });
   tvWall(list, { x: cx, z: room.z + 0.35, rot: 0 }, { w: Math.min(2.2, room.w - 3) });
   plant(list, { x: room.x + 0.8, z: room.z + 0.8, rot: 0 });
   plant(list, { x: room.x + room.w - 0.8, z: room.z + room.d - 0.8, rot: 0 });
@@ -465,17 +604,21 @@ function meetingLayout(list, room, rand, { boardroom = false } = {}) {
   e('walnut', 'box', [0, 0.4, 0], [Math.min(3, room.w - 3), 0.8, 0.4]);
   pendant(list, { x: cx, z: cz, rot: 0 }, { y: 2.5 });
   rug(list, { x: cx, z: cz, rot: 0 }, { w: tw + 1.4, d: td + 2.2, mat: 'rug' });
+  // Framed canvas on the glazed back wall, above the credenza.
+  aplace('wall-art', { x: cx, z: room.z + room.d - 0.09, rot: Math.PI }, { y: 1.98, w: Math.min(1.5, room.w - 4) });
 }
 
 function managerLayout(list, room) {
   const cx = room.x + room.w / 2;
   const cz = room.z + room.d / 2;
   rug(list, { x: cx, z: cz, rot: 0 }, { w: Math.min(4, room.w - 1.6), d: Math.min(3.4, room.d - 1.6), mat: 'rug' });
-  desk(list, { x: cx, z: cz - 0.4, rot: Math.PI }, { w: 1.9, d: 0.85, dual: true });
+  desk(list, { x: cx, z: cz - 0.4, rot: Math.PI }, { w: 1.9, d: 0.85, dual: true, laptop: true });
   chair(list, { x: cx, z: cz - 1.5, rot: 0 }, { fabric: 'leather' });
   chair(list, { x: cx - 0.6, z: cz + 0.7, rot: Math.PI }, { fabric: 'fabricGray' });
   chair(list, { x: cx + 0.6, z: cz + 0.7, rot: Math.PI }, { fabric: 'fabricGray' });
-  shelf(list, { x: room.x + 1.0, z: room.z + room.d - 0.4, rot: 0 }, { w: Math.min(2.2, room.w - 2) });
+  const sw = Math.min(2.2, room.w - 2);
+  // GLB bookshelf depth scales with width (~0.315 w); keep its back at the wall face.
+  shelf(list, { x: room.x + sw / 2 + 0.25, z: room.z + room.d - 0.08 - 0.16 * sw, rot: 0 }, { w: sw });
   plant(list, { x: room.x + room.w - 0.8, z: room.z + 0.8, rot: 0 });
   pendant(list, { x: cx, z: cz, rot: 0 }, { y: 2.4, warm: true });
 }
@@ -496,7 +639,8 @@ function restroomLayout(list, room) {
 
 function pantryLayout(list, room) {
   const w = room.w - 1.2;
-  counterRun(list, { x: room.x + room.w / 2, z: room.z + 0.7, rot: 0 }, { len: w });
+  // Counter back sits ~0.02 m in front of the north wall face.
+  counterRun(list, { x: room.x + room.w / 2, z: room.z + 0.45, rot: 0 }, { len: w });
   fridge(list, { x: room.x + room.w - 0.7, z: room.z + 1.5, rot: 0 });
   const islandW = Math.min(3.2, room.w - 2);
   const e = emitter(list, { x: room.x + room.w / 2, z: room.z + room.d - 2.2, rot: 0 });
@@ -511,14 +655,16 @@ function pantryLayout(list, room) {
 
 function cafeteriaLayout(list, room, rand) {
   const margin = 1.6;
-  const pitch = 2.4;
+  // 2.7 m pitch: tables stay clear of each other's chairs with the GLB chairs
+  // (seat ring 0.96 m + chair depth) while keeping the same 4 x 2 table grid.
+  const pitch = 2.7;
   const cols = Math.max(1, Math.floor((room.w - margin * 2) / pitch));
   const rows = Math.max(1, Math.floor((room.d - margin * 2) / pitch));
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const x = room.x + margin + ((room.w - margin * 2 - (cols - 1) * pitch) / 2) + c * pitch;
       const z = room.z + margin + ((room.d - margin * 2 - (rows - 1) * pitch) / 2) + r * pitch;
-      roundTable(list, { x, z, rot: 0 }, { chairs: 3 + (rand() > 0.6 ? 1 : 0) });
+      roundTable(list, { x, z, rot: 0 }, { chairs: 3 + (rand() > 0.6 ? 1 : 0), chairAsset: 'cafeteria-chair' });
       if ((r + c) % 3 === 0) pendant(list, { x, z, rot: 0 }, { y: 2.3, warm: true });
     }
   }
@@ -527,8 +673,9 @@ function cafeteriaLayout(list, room, rand) {
 
 function kitchenLayout(list, room) {
   const len = Math.min(room.w - 1.4, 6);
-  counterRun(list, { x: room.x + 0.9 + len / 2, z: room.z + 0.8, rot: 0 }, { len });
-  stove(list, { x: room.x + 1.5, z: room.z + 1.2, rot: 0 });
+  counterRun(list, { x: room.x + 0.9 + len / 2, z: room.z + 0.45, rot: 0 }, { len });
+  // Range on the east wall, clear of the counter run and the island aisle.
+  stove(list, { x: room.x + room.w - 0.45, z: room.z + 3.4, rot: -Math.PI / 2 });
   fridge(list, { x: room.x + room.w - 0.8, z: room.z + 1.2, rot: 0 });
   const e = emitter(list, { x: room.x + room.w / 2, z: room.z + room.d / 2, rot: 0 });
   e('cream', 'box', [0, 0.45, 0], [Math.min(3.4, room.w - 2), 0.9, 1.0]);
@@ -547,13 +694,13 @@ function recreationLayout(list, room, _rand) {
   beanbag(list, { x: room.x + 1.2, z: room.z + room.d - 1.2, rot: 0.4 });
   beanbag(list, { x: room.x + 2.0, z: room.z + room.d - 0.8, rot: -0.3 });
   shelf(list, { x: room.x + 0.6, z: room.z + 1.0, rot: Math.PI / 2 }, { w: 2 });
-  plant(list, { x: room.x + room.w - 0.7, z: room.z + 0.7, rot: 0 });
+  plant(list, { x: room.x + room.w - 1.0, z: room.z + 1.0, rot: 0 });
 }
 
 function seatingLayout(list, room) {
   const cx = room.x + room.w / 2;
   for (let i = 0; i < 3; i++) {
-    const x = room.x + 2 + i * 2.4;
+    const x = room.x + 2.8 + i * 2.4;
     sofa(list, { x, z: room.z + 1.6, rot: Math.PI }, { w: 1.8, fabric: i % 2 ? 'fabricGray' : 'fabricBlue' });
     coffeeTable(list, { x, z: room.z + 2.8, rot: 0 }, { w: 1.1, d: 0.6 });
   }
@@ -569,14 +716,15 @@ function terraceLayout(list, room) {
   planterBox(list, { x: room.x + room.w / 2, z: room.z + 0.35, rot: 0 }, { w: room.w - 0.8, d: 0.4 });
   planterBox(list, { x: room.x + 0.35, z: room.z + room.d / 2, rot: Math.PI / 2 }, { w: room.d - 0.8, d: 0.4 });
   for (let i = 0; i < 2; i++) {
-    const x = room.x + 1.8 + i * 3.2;
-    const z = room.z + room.d - 2.4;
+    const x = room.x + 2.4 + i * 3.2;
+    const z = room.z + room.d - 2.15;
+    if (aplace('outdoor-bench', { x, z, rot: Math.PI / 2 }, { w: 1.85 })) continue;
     const e = emitter(list, { x, z, rot: 0 });
     e('oak', 'box', [0, 0.3, 0], [0.8, 0.6, 1.9]);
     e('fabricBlue', 'box', [0, 0.42, 0], [0.72, 0.1, 1.8]);
     e('fabricBlue', 'box', [-0.32, 0.62, -0.4], [0.1, 0.5, 0.5], [0, 0, 0.3]);
   }
-  diningTable(list, { x: room.x + room.w - 3.2, z: room.z + room.d - 2.2, rot: 0 }, { w: 1.4, d: 0.8 });
+  diningTable(list, { x: room.x + room.w - 3.0, z: room.z + room.d - 1.75, rot: 0 }, { w: 1.4, d: 0.8 });
   // string lights
   for (let i = 0; i < 10; i++) {
     list.push({
@@ -607,11 +755,18 @@ function executiveLayout(list, room) {
   const cx = room.x + room.w / 2;
   const cz = room.z + room.d / 2;
   rug(list, { x: cx, z: cz, rot: 0 }, { w: Math.min(5, room.w - 1.6), d: Math.min(4, room.d - 1.6), mat: 'rug' });
-  desk(list, { x: cx - 0.4, z: cz - 0.7, rot: Math.PI }, { w: 2.2, d: 0.95, dual: true });
-  chair(list, { x: cx - 0.4, z: cz - 1.9, rot: 0 }, { fabric: 'leather' });
-  chair(list, { x: cx - 1.1, z: cz + 0.5, rot: Math.PI }, { fabric: 'fabricGray' });
-  chair(list, { x: cx + 0.3, z: cz + 0.5, rot: Math.PI }, { fabric: 'fabricGray' });
-  shelf(list, { x: room.x + 1.2, z: room.z + room.d - 0.4, rot: 0 }, { w: Math.min(2.6, room.w - 2) });
+  // Compact rooms (e.g. Executive Office E, 3.6 m deep) pull the desk toward
+  // the north wall and seat the chair at the desk edge instead of behind it.
+  const compact = room.d < 5;
+  const deskZ = compact ? room.z + 1.05 : cz - 0.7;
+  const chairZ = compact ? room.z + 0.48 : cz - 1.9;
+  const guestZ = compact ? room.z + 1.85 : cz + 0.5;
+  desk(list, { x: cx - 0.4, z: deskZ, rot: Math.PI }, { w: 2.2, d: 0.95, dual: true, laptop: true });
+  chair(list, { x: cx - 0.4, z: chairZ, rot: 0 }, { fabric: 'leather' });
+  chair(list, { x: cx - 1.1, z: guestZ, rot: Math.PI }, { fabric: 'fabricGray' });
+  chair(list, { x: cx + 0.3, z: guestZ, rot: Math.PI }, { fabric: 'fabricGray' });
+  const sw = Math.min(2.6, room.w - 2);
+  shelf(list, { x: room.x + sw / 2 + 0.25, z: room.z + room.d - 0.08 - 0.16 * sw, rot: 0 }, { w: sw });
   sofa(list, { x: room.x + room.w - 1.6, z: room.z + room.d - 1.2, rot: -Math.PI / 2 }, { w: 1.8, fabric: 'fabricGreen' });
   plant(list, { x: room.x + 0.8, z: room.z + 0.8, rot: 0 });
   pendant(list, { x: cx, z: cz, rot: 0 }, { y: 2.45, warm: true });
@@ -626,8 +781,8 @@ const LAYOUTS = {
     armchair(list, { x: cx - 2.2, z: cz - 2.6, rot: Math.PI / 2 }, { fabric: 'fabricBlue' });
     armchair(list, { x: cx + 2.2, z: cz - 2.6, rot: -Math.PI / 2 }, { fabric: 'fabricBlue' });
     coffeeTable(list, { x: cx, z: cz - 2.5, rot: 0 }, { w: 1.4, d: 0.8 });
-    planterBox(list, { x: cx - 3.4, z: cz - 4.2, rot: 0 }, { w: 1.6 });
-    planterBox(list, { x: cx + 3.4, z: cz - 4.2, rot: 0 }, { w: 1.6 });
+    planterBox(list, { x: cx - 3.4, z: cz - 3.5, rot: 0 }, { w: 1.6 });
+    planterBox(list, { x: cx + 3.4, z: cz - 3.5, rot: 0 }, { w: 1.6 });
     for (const x of [cx - 2, cx, cx + 2]) pendant(list, { x, z: cz, rot: 0 }, { y: 2.9, warm: true, drop: 0.7 });
   },
   waiting: (list, room) => {
@@ -644,7 +799,7 @@ const LAYOUTS = {
     const cx = room.x + room.w / 2;
     desk(list, { x: cx, z: room.z + 1.2, rot: Math.PI }, { w: 2.2, d: 0.8, dual: true });
     chair(list, { x: cx, z: room.z + 2.2, rot: 0 }, { fabric: 'charcoal' });
-    lockers(list, { x: room.x + 0.8, z: room.z + room.d - 0.6, rot: Math.PI / 2 }, { w: 1.8 });
+    lockers(list, { x: room.x + 0.8, z: room.z + room.d - 1.0, rot: Math.PI / 2 }, { w: 1.8 });
     const e = emitter(list, { x: room.x + room.w - 0.35, z: room.z + 1.4, rot: -Math.PI / 2 });
     for (let i = 0; i < 4; i++) e('darkScreen', 'box', [0, 1.7 - i * 0.42, 0], [0.7, 0.32, 0.03]);
   },
@@ -674,7 +829,7 @@ const LAYOUTS = {
   utility: (list, room, rand) => {
     const rows = Math.max(1, Math.floor(room.d / 2.2));
     for (let i = 0; i < rows; i++) {
-      shelf(list, { x: room.x + 1.2, z: room.z + 1.2 + i * 2.2, rot: Math.PI / 2 }, { w: Math.min(2, room.d - 1), h: 2.1 });
+      shelf(list, { x: room.x + 1.2, z: room.z + 1.2 + i * 2.2, rot: Math.PI / 2 }, { w: Math.min(2, room.d - 1), h: 2.1, storage: true });
     }
     for (let i = 0; i < 5; i++) {
       const e = emitter(list, { x: room.x + room.w - 2 - rand() * 2, z: room.z + 1 + rand() * (room.d - 2), rot: rand() * 3 });
@@ -706,7 +861,7 @@ const LAYOUTS = {
     loungeChair(list, { x: cx - 1.1, z: cz, rot: Math.PI / 2 }, { fabric: 'fabricRust' });
     loungeChair(list, { x: cx + 1.1, z: cz, rot: -Math.PI / 2 }, { fabric: 'fabricBlue' });
     coffeeTable(list, { x: cx, z: cz, rot: 0 }, { w: 0.9, d: 0.9 });
-    whiteboard(list, { x: room.x + room.w / 2, z: room.z + 0.35, rot: 0 }, { w: Math.min(2.4, room.w - 1.5) });
+    whiteboard(list, { x: room.x + room.w / 2, z: room.z + 0.5, rot: 0 }, { w: Math.min(2.4, room.w - 1.5) });
   },
   server: (list, room) => {
     const rows = 2;
@@ -760,15 +915,114 @@ const LAYOUTS = {
 /* Entry point                                                         */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Additive accents that were not part of the original primitive kit but map
+ * to validated GLB assets: floor lamps, coffee machines, water dispensers,
+ * bins, clocks and framed art. Positions are chosen inside each layout's
+ * known free areas (see reports/placement-report.json for the audit).
+ */
+function addAccents(room) {
+  const { x, z, w, d, kind } = room;
+  const rx = x + w;
+  const rz = z + d;
+  const place = (asset, px, pz, rot, o = {}) => aplace(asset, { x: px, z: pz, rot }, o);
+
+  if (kind === 'lounge') {
+    // beside the seating group, right of the sofa
+    place('floor-lamp', x + w / 2 + 2.7, z + d / 2 - 1.35, 0);
+  } else if (kind === 'executive') {
+    place('floor-lamp', rx - 0.85, z + 0.78, 0.4);
+  } else if (kind === 'waiting') {
+    place('floor-lamp', x + w / 2 + 2.0, z + d / 2 - 1.15, 0.3);
+  } else if (kind === 'recreation') {
+    // east wall, north of the TV / sofa group (clear of the sofa's 2 m span)
+    place('floor-lamp', rx - 0.55, z + d / 2 - 1.3, 0.5);
+  } else if (kind === 'seating') {
+    place('floor-lamp', x + w / 2 - 4.3, rz - 0.9, 0);
+  }
+
+  if (kind === 'pantry') {
+    // coffee machine on the island (the counter run carries its own sink),
+    // water dispenser in the far corner
+    const islandW = Math.min(3.2, w - 2);
+    place('coffee-machine', x + w / 2 - islandW / 2 + 0.5, z + d - 2.2, Math.PI / 2, { y: 0.976 });
+    place('water-dispenser', rx - 0.45, rz - 0.45, -0.35);
+  } else if (kind === 'kitchen') {
+    // servery island, east of the hob
+    const islandW = Math.min(3.4, w - 2);
+    place('coffee-machine', x + w / 2 + islandW / 2 - 0.55, z + d / 2, -Math.PI / 2, { y: 0.961 });
+    place('water-dispenser', rx - 0.7, rz - 0.7, 0);
+    place('wall-clock', rx - 0.9, z + 0.11, 0, { y: 2.32 });
+  } else if (kind === 'security') {
+    place('wall-clock', rx - 1.2, z + 0.11, 0, { y: 2.32 });
+  } else if (kind === 'restroom') {
+    place('wall-dustbin', rx - 0.38, z + 0.34, 0);
+  } else if (kind === 'manager') {
+    // small plant on the shelf end is skipped; add a wall clock on the
+    // glazed partition above the desk run
+    place('wall-clock', x + w / 2, rz - 0.08, Math.PI, { y: 2.35 });
+  } else if (kind === 'executive') {
+    place('wall-clock', x + w / 2, rz - 0.08, Math.PI, { y: 2.4 });
+  }
+
+  // Small potted plants on the lounge coffee tables (coffee table top ~0.41).
+  const TABLE_TOP = 0.42;
+  if (kind === 'lounge') {
+    place('indoor-plant-small', x + w / 2, z + d / 2 + 0.5, 0.6, { y: TABLE_TOP, scale: 0.75 });
+  } else if (kind === 'waiting') {
+    place('indoor-plant-small', x + w / 2, z + d / 2, 0.9, { y: TABLE_TOP, scale: 0.75 });
+  } else if (kind === 'discussion') {
+    place('indoor-plant-small', x + w / 2, z + d / 2, -0.5, { y: TABLE_TOP, scale: 0.75 });
+  }
+}
+
 export function buildFurniture(rooms, floorId = 0) {
   const list = [];
-  rooms.forEach((room, index) => {
-    const rand = rng(floorId * 131 + index * 17 + 7);
-    const layout = LAYOUTS[room.kind];
-    if (layout) layout(list, room, rand);
-    ceilingLights(list, room, { warm: floorId === 4 || room.kind === 'lounge' || room.kind === 'cafeteria' });
-  });
-  return list;
+  const placements = [];
+  activePlacements = placements;
+  try {
+    rooms.forEach((room, index) => {
+      activeRoom = room;
+      const rand = rng(floorId * 131 + index * 17 + 7);
+      const layout = LAYOUTS[room.kind];
+      if (layout) layout(list, room, rand);
+      addAccents(room);
+      ceilingLights(list, room, { warm: floorId === 4 || room.kind === 'lounge' || room.kind === 'cafeteria' });
+    });
+    activeRoom = null;
+
+    // --- architectural GLBs -------------------------------------------
+    for (const door of doorPlacements(rooms)) {
+      aplace('interior-door', door, { roomId: door.roomId, room: door.roomName });
+    }
+    const { elevator } = BUILDING.core;
+    // Staircase inside the stair core: replaces the procedural flight in
+    // Core.jsx when shipped. Slimmed in Z (sz 0.9) so the U-stair stays inside
+    // the 3.4 x 3.6 m core, and capped at 3.2 m so it clears the upper slab.
+    aplace(
+      'staircase',
+      { x: BUILDING.core.stair.x + BUILDING.core.stair.w / 2, z: BUILDING.core.stair.z + BUILDING.core.stair.d / 2, rot: 0 },
+      { h: 3.2, sz: 0.9, roomId: `${floorId}-stair`, room: 'Stair core' },
+    );
+    // The elevator-door model is a deep jamb unit: seat it in the south face
+    // of the core, slimmed in Z so it protrudes only ~0.1 m into the hall.
+    aplace(
+      'elevator-door',
+      { x: elevator.x + elevator.w / 2, z: elevator.z + elevator.d - 0.27 + 0.11, rot: 0 },
+      { sz: 0.46, roomId: `${floorId}-lift`, room: 'Lift lobby' },
+    );
+    if (floorId === 0) {
+      // free-standing structural columns flanking the reception, clear of the
+      // desk, rugs, planters and glazing
+      for (const cx of [-4.2, 4.2]) {
+        aplace('column', { x: cx, z: 8.72, rot: 0 }, { roomId: 'g-lobby', room: 'Reception & Lobby' });
+      }
+    }
+  } finally {
+    activeRoom = null;
+    activePlacements = null;
+  }
+  return { prims: list, placements };
 }
 
 export function groupPrimitives(prims) {

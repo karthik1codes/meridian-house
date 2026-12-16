@@ -1,0 +1,1224 @@
+{
+  "pack": "5floor_office_modly_modly_reference_pack",
+  "assets": {
+    "office-chair": {
+      "id": "office-chair",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        160,
+        12,
+        843,
+        1018
+      ],
+      "object_px": [
+        683,
+        1006
+      ],
+      "frame_coverage_pct": 65.5,
+      "object_width_pct": 66.7,
+      "badges": [],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "clean",
+      "note": "native single-object render, no badge, object fills frame"
+    },
+    "executive-chair": {
+      "id": "executive-chair",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        468,
+        436,
+        572,
+        587
+      ],
+      "object_px": [
+        104,
+        151
+      ],
+      "frame_coverage_pct": 1.5,
+      "object_width_pct": 10.2,
+      "badges": [
+        [
+          428,
+          437,
+          468,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~104px wide at native res, upscaled; badge(s) [[428, 437, 468, 460]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/executive-chair.png"
+    },
+    "visitor-chair": {
+      "id": "visitor-chair",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        446,
+        452,
+        572,
+        585
+      ],
+      "object_px": [
+        126,
+        133
+      ],
+      "frame_coverage_pct": 1.6,
+      "object_width_pct": 12.3,
+      "badges": [
+        [
+          424,
+          437,
+          463,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~126px wide at native res, upscaled; badge(s) [[424, 437, 463, 460]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/visitor-chair.png"
+    },
+    "office-desk": {
+      "id": "office-desk",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        456,
+        593,
+        587
+      ],
+      "object_px": [
+        169,
+        131
+      ],
+      "frame_coverage_pct": 2.1,
+      "object_width_pct": 16.5,
+      "badges": [
+        [
+          424,
+          437,
+          463,
+          461
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_multi_object",
+      "note": "desk + laptop + plants + accessories"
+    },
+    "workstation-2p": {
+      "id": "workstation-2p",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        461,
+        599,
+        581
+      ],
+      "object_px": [
+        175,
+        120
+      ],
+      "frame_coverage_pct": 2.0,
+      "object_width_pct": 17.1,
+      "badges": [
+        [
+          424,
+          437,
+          461,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_multi_object",
+      "note": "two desks + chairs + monitors + drawers"
+    },
+    "conference-table": {
+      "id": "conference-table",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        428,
+        459,
+        597,
+        587
+      ],
+      "object_px": [
+        169,
+        128
+      ],
+      "frame_coverage_pct": 2.1,
+      "object_width_pct": 16.5,
+      "badges": [
+        [
+          424,
+          437,
+          461,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_multi_object",
+      "note": "table + 8 chairs + plants in one tile"
+    },
+    "reception-desk": {
+      "id": "reception-desk",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        449,
+        593,
+        584
+      ],
+      "object_px": [
+        169,
+        135
+      ],
+      "frame_coverage_pct": 2.2,
+      "object_width_pct": 16.5,
+      "badges": [
+        [
+          424,
+          437,
+          464,
+          460
+        ],
+        [
+          484,
+          476,
+          525,
+          502
+        ]
+      ],
+      "components": 2,
+      "cluster_components": 2,
+      "verdict": "flagged_multi_object",
+      "note": "reception counter + monitor + plant"
+    },
+    "sofa-3seat": {
+      "id": "sofa-3seat",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        474,
+        592,
+        574
+      ],
+      "object_px": [
+        168,
+        100
+      ],
+      "frame_coverage_pct": 1.6,
+      "object_width_pct": 16.4,
+      "badges": [
+        [
+          424,
+          437,
+          460,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~168px wide at native res, upscaled; badge(s) [[424, 437, 460, 460]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/sofa-3seat.png"
+    },
+    "elevator-door": {
+      "id": "elevator-door",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        435,
+        438,
+        593,
+        587
+      ],
+      "object_px": [
+        158,
+        149
+      ],
+      "frame_coverage_pct": 2.2,
+      "object_width_pct": 15.4,
+      "badges": [
+        [
+          428,
+          437,
+          471,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~158px wide at native res, upscaled; badge(s) [[428, 437, 471, 460]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/elevator-door.png"
+    },
+    "staircase": {
+      "id": "staircase",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        439,
+        599,
+        587
+      ],
+      "object_px": [
+        175,
+        148
+      ],
+      "frame_coverage_pct": 2.5,
+      "object_width_pct": 17.1,
+      "badges": [
+        [
+          427,
+          437,
+          470,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~175px wide at native res, upscaled; badge(s) [[427, 437, 470, 460]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/staircase.png"
+    },
+    "glass-partition": {
+      "id": "glass-partition",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        451,
+        599,
+        587
+      ],
+      "object_px": [
+        175,
+        136
+      ],
+      "frame_coverage_pct": 2.3,
+      "object_width_pct": 17.1,
+      "badges": [
+        [
+          428,
+          437,
+          470,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_multi_object",
+      "note": "full glass meeting room with furniture inside"
+    },
+    "interior-door": {
+      "id": "interior-door",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        474,
+        439,
+        569,
+        587
+      ],
+      "object_px": [
+        95,
+        148
+      ],
+      "frame_coverage_pct": 1.3,
+      "object_width_pct": 9.3,
+      "badges": [
+        [
+          424,
+          437,
+          466,
+          460
+        ]
+      ],
+      "components": 3,
+      "cluster_components": 3,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~95px wide at native res, upscaled; badge(s) [[424, 437, 466, 460]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/interior-door.png"
+    },
+    "window-panel": {
+      "id": "window-panel",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        460,
+        593,
+        584
+      ],
+      "object_px": [
+        169,
+        124
+      ],
+      "frame_coverage_pct": 2.0,
+      "object_width_pct": 16.5,
+      "badges": [
+        [
+          424,
+          437,
+          465,
+          461
+        ]
+      ],
+      "components": 4,
+      "cluster_components": 4,
+      "verdict": "flagged_multi_object",
+      "note": "window frame with embedded cityscape photo"
+    },
+    "column": {
+      "id": "column",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        473,
+        437,
+        552,
+        587
+      ],
+      "object_px": [
+        79,
+        150
+      ],
+      "frame_coverage_pct": 1.1,
+      "object_width_pct": 7.7,
+      "badges": [
+        [
+          424,
+          437,
+          467,
+          460
+        ]
+      ],
+      "components": 2,
+      "cluster_components": 2,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~79px wide at native res, upscaled; badge(s) [[424, 437, 467, 460]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/column.png"
+    },
+    "desktop-pc": {
+      "id": "desktop-pc",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        458,
+        592,
+        577
+      ],
+      "object_px": [
+        168,
+        119
+      ],
+      "frame_coverage_pct": 1.9,
+      "object_width_pct": 16.4,
+      "badges": [
+        [
+          424,
+          437,
+          464,
+          460
+        ]
+      ],
+      "components": 2,
+      "cluster_components": 2,
+      "verdict": "flagged_multi_object",
+      "note": "PC tower + monitor + keyboard + mouse (multi-object set)"
+    },
+    "laptop": {
+      "id": "laptop",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        439,
+        469,
+        585,
+        570
+      ],
+      "object_px": [
+        146,
+        101
+      ],
+      "frame_coverage_pct": 1.4,
+      "object_width_pct": 14.3,
+      "badges": [
+        [
+          424,
+          437,
+          463,
+          460
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~146px wide at native res, upscaled; badge(s) [[424, 437, 463, 460]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/laptop.png"
+    },
+    "monitor": {
+      "id": "monitor",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        438,
+        470,
+        588,
+        576
+      ],
+      "object_px": [
+        150,
+        106
+      ],
+      "frame_coverage_pct": 1.5,
+      "object_width_pct": 14.6,
+      "badges": [
+        [
+          425,
+          443,
+          468,
+          467
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~150px wide at native res, upscaled; badge(s) [[425, 443, 468, 467]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/monitor.png"
+    },
+    "bookshelf": {
+      "id": "bookshelf",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        449,
+        599,
+        581
+      ],
+      "object_px": [
+        175,
+        132
+      ],
+      "frame_coverage_pct": 2.2,
+      "object_width_pct": 17.1,
+      "badges": [
+        [
+          424,
+          443,
+          462,
+          467
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~175px wide at native res, upscaled; badge(s) [[424, 443, 462, 467]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/bookshelf.png"
+    },
+    "indoor-plant-large": {
+      "id": "indoor-plant-large",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        461,
+        445,
+        579,
+        581
+      ],
+      "object_px": [
+        118,
+        136
+      ],
+      "frame_coverage_pct": 1.5,
+      "object_width_pct": 11.5,
+      "badges": [
+        [
+          424,
+          443,
+          464,
+          467
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~118px wide at native res, upscaled; badge(s) [[424, 443, 464, 467]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/indoor-plant-large.png"
+    },
+    "indoor-plant-small": {
+      "id": "indoor-plant-small",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        438,
+        467,
+        577,
+        578
+      ],
+      "object_px": [
+        139,
+        111
+      ],
+      "frame_coverage_pct": 1.5,
+      "object_width_pct": 13.6,
+      "badges": [
+        [
+          424,
+          443,
+          465,
+          467
+        ]
+      ],
+      "components": 2,
+      "cluster_components": 2,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~139px wide at native res, upscaled; badge(s) [[424, 443, 465, 467]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/indoor-plant-small.png"
+    },
+    "ceiling-light": {
+      "id": "ceiling-light",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        430,
+        472,
+        592,
+        531
+      ],
+      "object_px": [
+        162,
+        59
+      ],
+      "frame_coverage_pct": 0.9,
+      "object_width_pct": 15.8,
+      "badges": [
+        [
+          424,
+          443,
+          465,
+          467
+        ]
+      ],
+      "components": 2,
+      "cluster_components": 2,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~162px wide at native res, upscaled; badge(s) [[424, 443, 465, 467]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/ceiling-light.png"
+    },
+    "floor-lamp": {
+      "id": "floor-lamp",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        483,
+        448,
+        546,
+        576
+      ],
+      "object_px": [
+        63,
+        128
+      ],
+      "frame_coverage_pct": 0.8,
+      "object_width_pct": 6.2,
+      "badges": [
+        [
+          424,
+          443,
+          465,
+          467
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~63px wide at native res, upscaled; badge(s) [[424, 443, 465, 467]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/floor-lamp.png"
+    },
+    "meeting-chair": {
+      "id": "meeting-chair",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        456,
+        449,
+        566,
+        578
+      ],
+      "object_px": [
+        110,
+        129
+      ],
+      "frame_coverage_pct": 1.4,
+      "object_width_pct": 10.7,
+      "badges": [
+        [
+          428,
+          446,
+          469,
+          470
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~110px wide at native res, upscaled; badge(s) [[428, 446, 469, 470]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/meeting-chair.png"
+    },
+    "lounge-chair": {
+      "id": "lounge-chair",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        434,
+        458,
+        587,
+        578
+      ],
+      "object_px": [
+        153,
+        120
+      ],
+      "frame_coverage_pct": 1.8,
+      "object_width_pct": 14.9,
+      "badges": [
+        [
+          428,
+          446,
+          473,
+          472
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~153px wide at native res, upscaled; badge(s) [[428, 446, 473, 472]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/lounge-chair.png"
+    },
+    "cafeteria-chair": {
+      "id": "cafeteria-chair",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        453,
+        448,
+        565,
+        578
+      ],
+      "object_px": [
+        112,
+        130
+      ],
+      "frame_coverage_pct": 1.4,
+      "object_width_pct": 10.9,
+      "badges": [
+        [
+          424,
+          446,
+          463,
+          469
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~112px wide at native res, upscaled; badge(s) [[424, 446, 463, 469]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/cafeteria-chair.png"
+    },
+    "dining-table": {
+      "id": "dining-table",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        426,
+        456,
+        597,
+        578
+      ],
+      "object_px": [
+        171,
+        122
+      ],
+      "frame_coverage_pct": 2.0,
+      "object_width_pct": 16.7,
+      "badges": [
+        [
+          424,
+          446,
+          465,
+          469
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_multi_object",
+      "note": "table + 4 chairs + plant"
+    },
+    "kitchen-counter": {
+      "id": "kitchen-counter",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        446,
+        599,
+        578
+      ],
+      "object_px": [
+        175,
+        132
+      ],
+      "frame_coverage_pct": 2.2,
+      "object_width_pct": 17.1,
+      "badges": [
+        [
+          424,
+          446,
+          463,
+          469
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~175px wide at native res, upscaled; badge(s) [[424, 446, 463, 469]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/kitchen-counter.png"
+    },
+    "refrigerator": {
+      "id": "refrigerator",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        467,
+        446,
+        568,
+        578
+      ],
+      "object_px": [
+        101,
+        132
+      ],
+      "frame_coverage_pct": 1.3,
+      "object_width_pct": 9.9,
+      "badges": [
+        [
+          424,
+          446,
+          465,
+          469
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~101px wide at native res, upscaled; badge(s) [[424, 446, 465, 469]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/refrigerator.png"
+    },
+    "coffee-machine": {
+      "id": "coffee-machine",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        453,
+        450,
+        582,
+        578
+      ],
+      "object_px": [
+        129,
+        128
+      ],
+      "frame_coverage_pct": 1.6,
+      "object_width_pct": 12.6,
+      "badges": [
+        [
+          426,
+          446,
+          466,
+          469
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~129px wide at native res, upscaled; badge(s) [[426, 446, 466, 469]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/coffee-machine.png"
+    },
+    "storage-cabinet": {
+      "id": "storage-cabinet",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        452,
+        448,
+        585,
+        575
+      ],
+      "object_px": [
+        133,
+        127
+      ],
+      "frame_coverage_pct": 1.6,
+      "object_width_pct": 13.0,
+      "badges": [
+        [
+          425,
+          446,
+          465,
+          469
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~133px wide at native res, upscaled; badge(s) [[425, 446, 465, 469]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/storage-cabinet.png"
+    },
+    "whiteboard": {
+      "id": "whiteboard",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        435,
+        457,
+        594,
+        574
+      ],
+      "object_px": [
+        159,
+        117
+      ],
+      "frame_coverage_pct": 1.8,
+      "object_width_pct": 15.5,
+      "badges": [
+        [
+          426,
+          453,
+          465,
+          475
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~159px wide at native res, upscaled; badge(s) [[426, 453, 465, 475]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/whiteboard.png"
+    },
+    "water-dispenser": {
+      "id": "water-dispenser",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        480,
+        450,
+        549,
+        574
+      ],
+      "object_px": [
+        69,
+        124
+      ],
+      "frame_coverage_pct": 0.8,
+      "object_width_pct": 6.7,
+      "badges": [
+        [
+          428,
+          453,
+          466,
+          475
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~69px wide at native res, upscaled; badge(s) [[428, 453, 466, 475]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/water-dispenser.png"
+    },
+    "wall-art": {
+      "id": "wall-art",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        441,
+        466,
+        593,
+        574
+      ],
+      "object_px": [
+        152,
+        108
+      ],
+      "frame_coverage_pct": 1.6,
+      "object_width_pct": 14.8,
+      "badges": [
+        [
+          427,
+          453,
+          465,
+          475
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~152px wide at native res, upscaled; badge(s) [[427, 453, 465, 475]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/wall-art.png"
+    },
+    "wall-clock": {
+      "id": "wall-clock",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        457,
+        462,
+        572,
+        574
+      ],
+      "object_px": [
+        115,
+        112
+      ],
+      "frame_coverage_pct": 1.2,
+      "object_width_pct": 11.2,
+      "badges": [
+        [
+          425,
+          452,
+          465,
+          475
+        ]
+      ],
+      "components": 3,
+      "cluster_components": 3,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~115px wide at native res, upscaled; badge(s) [[425, 452, 465, 475]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/wall-clock.png"
+    },
+    "pendant-light": {
+      "id": "pendant-light",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        463,
+        450,
+        560,
+        568
+      ],
+      "object_px": [
+        97,
+        118
+      ],
+      "frame_coverage_pct": 1.1,
+      "object_width_pct": 9.5,
+      "badges": [
+        [
+          424,
+          452,
+          464,
+          475
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~97px wide at native res, upscaled; badge(s) [[424, 452, 464, 475]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/pendant-light.png"
+    },
+    "wall-dustbin": {
+      "id": "wall-dustbin",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        460,
+        470,
+        567,
+        574
+      ],
+      "object_px": [
+        107,
+        104
+      ],
+      "frame_coverage_pct": 1.1,
+      "object_width_pct": 10.4,
+      "badges": [
+        [
+          428,
+          452,
+          468,
+          475
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~107px wide at native res, upscaled; badge(s) [[428, 452, 468, 475]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/wall-dustbin.png"
+    },
+    "water-bottle-station": {
+      "id": "water-bottle-station",
+      "verdict": "missing",
+      "note": "no PNG exists on disk"
+    },
+    "outdoor-bench": {
+      "id": "outdoor-bench",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        482,
+        599,
+        574
+      ],
+      "object_px": [
+        175,
+        92
+      ],
+      "frame_coverage_pct": 1.5,
+      "object_width_pct": 17.1,
+      "badges": [
+        [
+          427,
+          452,
+          467,
+          475
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~175px wide at native res, upscaled; badge(s) [[427, 452, 467, 475]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/outdoor-bench.png"
+    },
+    "planter-box": {
+      "id": "planter-box",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        424,
+        470,
+        599,
+        574
+      ],
+      "object_px": [
+        175,
+        104
+      ],
+      "frame_coverage_pct": 1.7,
+      "object_width_pct": 17.1,
+      "badges": [
+        [
+          427,
+          452,
+          466,
+          475
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~175px wide at native res, upscaled; badge(s) [[427, 452, 466, 475]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/planter-box.png"
+    },
+    "landscape-tree": {
+      "id": "landscape-tree",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        422,
+        442,
+        602,
+        582
+      ],
+      "object_px": [
+        180,
+        140
+      ],
+      "frame_coverage_pct": 2.4,
+      "object_width_pct": 17.6,
+      "badges": [],
+      "components": 5,
+      "cluster_components": 5,
+      "verdict": "flagged_unusable",
+      "note": "wrong tile: shows a pendant light with UI caption '39 pendant-light.png' / 'Ready for Sequin...'"
+    }
+  },
+  "extras": {
+    "printer": {
+      "id": "printer",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        439,
+        466,
+        594,
+        581
+      ],
+      "object_px": [
+        155,
+        115
+      ],
+      "frame_coverage_pct": 1.7,
+      "object_width_pct": 15.1,
+      "badges": [
+        [
+          426,
+          443,
+          468,
+          467
+        ]
+      ],
+      "components": 2,
+      "cluster_components": 2,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~155px wide at native res, upscaled; badge(s) [[426, 443, 468, 467]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/printer.png"
+    },
+    "projector": {
+      "id": "projector",
+      "width": 1024,
+      "height": 1024,
+      "object_bbox": [
+        430,
+        478,
+        592,
+        561
+      ],
+      "object_px": [
+        162,
+        83
+      ],
+      "frame_coverage_pct": 1.3,
+      "object_width_pct": 15.8,
+      "badges": [
+        [
+          424,
+          443,
+          463,
+          467
+        ]
+      ],
+      "components": 1,
+      "cluster_components": 1,
+      "verdict": "flagged_derived",
+      "note": "catalogue tile: object only ~162px wide at native res, upscaled; badge(s) [[424, 443, 463, 467]] removed; tight crop derived",
+      "derived_path": "reports/derived_references/projector.png"
+    }
+  }
+}

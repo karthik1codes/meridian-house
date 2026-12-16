@@ -39,7 +39,7 @@ function InstancedGroup({ group, material }) {
  * Renders furniture + light primitives as instanced meshes, split into
  * layer groups so the exploded view can lift each layer independently.
  */
-export default function Furniture({ prims, layerRefs }) {
+export default function Furniture({ prims, layerRefs, furnitureChildren, lightsChildren }) {
   const groups = useMemo(() => groupPrimitives(prims), [prims]);
   const materials = useMemo(() => {
     const out = {};
@@ -70,8 +70,14 @@ export default function Furniture({ prims, layerRefs }) {
 
   return (
     <>
-      <group ref={layerRefs?.furniture}>{render(byLayer.furniture)}</group>
-      <group ref={layerRefs?.lights}>{render(byLayer.light)}</group>
+      <group ref={layerRefs?.furniture}>
+        {render(byLayer.furniture)}
+        {furnitureChildren}
+      </group>
+      <group ref={layerRefs?.lights}>
+        {render(byLayer.light)}
+        {lightsChildren}
+      </group>
     </>
   );
 }

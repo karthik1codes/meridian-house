@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { stairGeometry, liftGeometry } from '../../lib/geometry';
+import { hasAsset } from '../../config/assetCatalog';
 
 let cache = null;
 function sharedCore() {
@@ -34,12 +35,14 @@ export default function Core() {
 
   return (
     <group>
-      <mesh geometry={stair} material={concrete} castShadow receiveShadow />
+      {!hasAsset('staircase') && <mesh geometry={stair} material={concrete} castShadow receiveShadow />}
       <mesh geometry={lift.shaft} material={concrete} castShadow receiveShadow />
-      <mesh geometry={lift.doors} material={metal} />
-      <mesh position={[0, 1.65, 0]} material={dark}>
-        <boxGeometry args={[0.06, 3.2, 0.12]} />
-      </mesh>
+      {!hasAsset('elevator-door') && <mesh geometry={lift.doors} material={metal} />}
+      {!hasAsset('staircase') && (
+        <mesh position={[0, 1.65, 0]} material={dark}>
+          <boxGeometry args={[0.06, 3.2, 0.12]} />
+        </mesh>
+      )}
     </group>
   );
 }

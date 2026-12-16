@@ -602,6 +602,45 @@ ul {
   margin-bottom: 10px;
 }
 
+.room-info__assets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 11px;
+  padding: 0;
+  list-style: none;
+  max-height: 74px;
+  overflow-y: auto;
+}
+
+.room-info__asset {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 6px;
+  border: 1px solid rgba(20, 20, 22, 0.14);
+  background: rgba(255, 255, 255, 0.42);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.room-info__asset em {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.room-info__asset--lighting {
+  border-color: rgba(176, 141, 87, 0.5);
+}
+
+.room-info__asset--architecture {
+  border-color: rgba(47, 95, 138, 0.4);
+}
+
 .room-info__hint {
   font-family: var(--font-mono);
   font-size: 8px;

@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Raw Modly source archives (large). Web-optimized copies ship in
+# public/models/assets; these are kept locally for re-optimisation.
+reports/glb_source/
+public/models/assets/*.tmp
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

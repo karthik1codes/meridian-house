@@ -143,10 +143,43 @@ function autoDoorSide(room) {
   return best;
 }
 
-function doorsOf(room) {
+export function doorsOf(room) {
   if (room.enclosure === 'open') return [];
   if (room.doors) return room.doors;
   return [{ side: autoDoorSide(room), at: 0.5, width: room.enclosure === 'glass' ? 1.7 : 1.1 }];
+}
+
+/** Clear opening height of doorways in solid partitions (metres). */
+export const DOOR_HEIGHT = 2.2;
+
+/**
+ * World-space placement of every doorway cut into a SOLID partition.
+ * Front of the returned transform (+Z) faces out of the room.
+ * Used to hang the Modly `interior-door` GLB inside the wall gap.
+ */
+export function doorPlacements(rooms) {
+  const out = [];
+  const seen = new Set();
+  for (const room of rooms) {
+    if (room.enclosure !== 'solid') continue;
+    // lift / stair cores have their own Core geometry and elevator-door GLB
+    if (room.kind === 'elevator' || room.kind === 'stair') continue;
+    for (const door of doorsOf(room)) {
+      const [a, b] = edgeOf(room, door.side);
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const dirX = (b[0] - a[0]) / len;
+      const dirZ = (b[1] - a[1]) / len;
+      const t = door.at * len;
+      const x = round2(a[0] + dirX * t);
+      const z = round2(a[1] + dirZ * t);
+      const rot = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }[door.side];
+      const key = `${x}|${z}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ x, z, rot, width: door.width, roomId: room.id, roomName: room.name });
+    }
+  }
+  return out;
 }
 
 /**
@@ -158,6 +191,9 @@ export function buildRoomWalls(rooms, { wallHeight = BUILDING.wallHeight } = {})
 
   for (const room of rooms) {
     if (room.enclosure === 'open') continue;
+    // The lift and stair cores are built by Core.jsx (shaft, stair flight,
+    // doorway for the elevator-door GLB); skip their duplicate room walls.
+    if (room.kind === 'elevator' || room.kind === 'stair') continue;
     const height = room.wallHeight ?? (room.enclosure === 'low' ? 1.15 : wallHeight);
     const doors = doorsOf(room);
     for (const side of ['n', 's', 'w', 'e']) {
@@ -247,6 +283,24 @@ export function buildRoomWalls(rooms, { wallHeight = BUILDING.wallHeight } = {})
         }
       } else {
         solid.push(boxAt([sl, h, BUILDING.wallThickness], [cx, y, cz], [0, angle, 0]));
+      }
+    }
+
+    // Lintels above doorways in solid partitions so the opening is door-sized
+    // (2.2 m clear) instead of a full-height slot.
+    if (entry.style === 'solid' && h > DOOR_HEIGHT + 0.12) {
+      const lintelH = h - DOOR_HEIGHT;
+      for (const [g0, g1] of merged) {
+        const gw = g1 - g0;
+        if (gw < 0.6 || gw > 2.4) continue;
+        const mid = (g0 + g1) / 2;
+        solid.push(
+          boxAt(
+            [gw, lintelH, BUILDING.wallThickness],
+            [a[0] + dirX * mid, BUILDING.slab + DOOR_HEIGHT + lintelH / 2, a[1] + dirZ * mid],
+            [0, angle, 0],
+          ),
+        );
       }
     }
   }
@@ -402,15 +456,26 @@ export function liftGeometry() {
   walls.push(boxAt([w, h, t], [x + w / 2, h / 2, z + d - t / 2]));
   walls.push(boxAt([t, h, d], [x + t / 2, h / 2, z + d / 2]));
   walls.push(boxAt([t, h, d], [x + w - t / 2, h / 2, z + d / 2]));
-  // lift doors on the south face
-  const doorW = 1.1;
-  walls.push(boxAt([t, h, 0.6], [x + w / 2, h / 2, z + d - t / 2]));
+  // South face: a doorway wide enough for the Modly elevator-door model
+  // (1.55 m) flanked by wall piers, with a lintel above the 2.2 m opening.
+  const doorW = 1.55;
+  const openH = 2.2 + BUILDING.slab;
+  const sideW = (w - doorW) / 2;
+  const zS = z + d - t / 2;
+  walls.push(boxAt([sideW, h, t], [x + sideW / 2, h / 2, zS]));
+  walls.push(boxAt([sideW, h, t], [x + w - sideW / 2, h / 2, zS]));
+  walls.push(boxAt([doorW, h - openH, t], [x + w / 2, openH + (h - openH) / 2, zS]));
+  // fallback lift doors on the south face (replaced by the Modly elevator-door
+  // GLB when it is available; see AssetInstances / Core)
+  const leafW = 0.72;
   return {
     shaft: merge(walls),
     doors: merge([
-      boxAt([doorW, 2.2, 0.06], [x + w / 2 - doorW / 2 - 0.01, 1.1 + BUILDING.slab, z + d]),
-      boxAt([doorW, 2.2, 0.06], [x + w / 2 + doorW / 2 + 0.01, 1.1 + BUILDING.slab, z + d]),
+      boxAt([leafW, 2.2, 0.06], [x + w / 2 - leafW / 2 - 0.01, 1.1 + BUILDING.slab, zS]),
+      boxAt([leafW, 2.2, 0.06], [x + w / 2 + leafW / 2 + 0.01, 1.1 + BUILDING.slab, zS]),
     ]),
+    // south face plane, used to seat the elevator-door model
+    face: { x: x + w / 2, z: z + d, width: w, height: h },
   };
 }
 

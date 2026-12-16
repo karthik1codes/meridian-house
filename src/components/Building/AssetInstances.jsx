@@ -1,0 +1,157 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { ASSET_CATALOG } from '../../config/assetCatalog';
+import { loadAsset } from '../../lib/assets';
+import { createAssetMaterial } from '../../lib/assetMaterials';
+
+/**
+ * Renders the Modly GLB placements of one floor.
+ *
+ * - Lazy: nothing is fetched until `enabled` becomes true (the floor has been
+ *   scrolled to / focused at least once).
+ * - Batched: all placements that share asset + material preset become one
+ *   THREE.InstancedMesh, so a floor with 40 chairs is a single draw call.
+ * - Interactive-safe: raycasting is disabled on the instances so room hover /
+ *   click picking on RoomFloor underneath keeps working unchanged.
+ * - Fade-safe: the material of every batch is registered with the floor's
+ *   fade registry (materials are created per floor, never shared).
+ */
+export default function AssetInstances({ placements, enabled = false, registry, fadeRef, floorId }) {
+  const [everEnabled, setEverEnabled] = useState(false);
+  if (enabled && !everEnabled) setEverEnabled(true);
+  const armed = enabled || everEnabled;
+  const [geometries, setGeometries] = useState({});
+
+  const groups = useMemo(() => {
+    const map = new Map();
+    for (const p of placements || []) {
+      const meta = ASSET_CATALOG[p.asset];
+      if (!meta) continue;
+      const preset = p.material || meta.material;
+      const key = `${p.asset}|${preset}`;
+      let g = map.get(key);
+      if (!g) {
+        g = { key, asset: p.asset, preset, meta, items: [] };
+        map.set(key, g);
+      }
+      g.items.push(p);
+    }
+    return [...map.values()];
+  }, [placements]);
+
+  const assetIds = useMemo(() => [...new Set(groups.map((g) => g.asset))], [groups]);
+
+  useEffect(() => {
+    if (!armed || !assetIds.length) return undefined;
+    let cancelled = false;
+    for (const id of assetIds) {
+      if (geometries[id]) continue;
+      loadAsset(id).then((entry) => {
+        if (cancelled || entry.status !== 'ready') return;
+        setGeometries((prev) => (prev[id] ? prev : { ...prev, [id]: entry.geometry }));
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+    // `geometries` is read as "already requested" cache only; new ids drive loads
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [armed, assetIds]);
+
+  // Fresh materials per floor for every resolved batch.
+  const batches = useMemo(() => {
+    const list = [];
+    for (const g of groups) {
+      const geometry = geometries[g.asset];
+      if (!geometry) continue;
+      const material = createAssetMaterial(g.preset, {
+        side: g.meta.doubleSided ? THREE.DoubleSide : THREE.FrontSide,
+      });
+      list.push({ ...g, geometry, material });
+    }
+    return list;
+  }, [groups, geometries]);
+
+  // Register with the floor fade registry and sync the current fade value;
+  // dispose the batch's materials when it is rebuilt or the floor unmounts.
+  useLayoutEffect(() => {
+    const reg = registry?.current;
+    const fade = fadeRef?.current ?? 1;
+    for (const b of batches) {
+      const m = b.material;
+      m.userData.baseOpacity = 1;
+      m.userData.baseTransparent = false;
+      m.userData.baseDepthWrite = true;
+      m.userData.baseColor = m.color?.clone();
+      m.userData.baseEmissive = m.emissive?.clone();
+      m.userData.baseEmissiveIntensity = m.emissiveIntensity ?? 0;
+      m.userData.baseRoughness = m.roughness;
+      m.userData.cutaway = false;
+      m.userData.assetId = b.asset;
+      m.opacity = fade;
+      m.transparent = fade < 0.985;
+      m.depthWrite = fade > 0.55;
+      if (reg && !reg.includes(m)) reg.push(m);
+    }
+    const owned = batches.map((b) => b.material);
+    return () => {
+      for (const m of owned) {
+        if (reg) {
+          const i = reg.indexOf(m);
+          if (i >= 0) reg.splice(i, 1);
+        }
+        m.dispose();
+      }
+    };
+  }, [batches, registry, fadeRef]);
+
+  if (!batches.length) return null;
+
+  return (
+    <group name={`floor-${floorId}-assets`}>
+      {batches.map((b) => (
+        <AssetBatch key={b.key} batch={b} />
+      ))}
+    </group>
+  );
+}
+
+function AssetBatch({ batch }) {
+  const ref = useRef();
+  const { items, geometry, material, meta, asset } = batch;
+  const count = items.length;
+
+  useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const m = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const e = new THREE.Euler();
+    const v = new THREE.Vector3();
+    const s = new THREE.Vector3();
+    items.forEach((it, i) => {
+      q.setFromEuler(e.set(0, it.rot || 0, 0));
+      v.set(it.x, it.y ?? 0, it.z);
+      s.set(it.size * (it.sx ?? 1), it.size * (it.sy ?? 1), it.size * (it.sz ?? 1));
+      m.compose(v, q, s);
+      mesh.setMatrixAt(i, m);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+    // Re-run whenever the batch is rebuilt: a new material / geometry re-creates
+    // the underlying InstancedMesh via its args, which resets instance matrices.
+  }, [batch, items]);
+
+  const solid = meta.category !== 'lighting';
+  return (
+    <instancedMesh
+      ref={ref}
+      name={`assets-${asset}`}
+      args={[geometry, material, count]}
+      castShadow={solid}
+      receiveShadow={solid}
+      frustumCulled={false}
+      raycast={() => null}
+    />
+  );
+}
