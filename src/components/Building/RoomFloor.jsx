@@ -6,14 +6,14 @@ import { floorTexture } from '../../lib/textures';
 import { roomFloorGeometry } from '../../lib/geometry';
 
 const ROUGHNESS = {
-  carpet: 1,
-  marble: 0.28,
-  tile: 0.4,
-  oak: 0.6,
-  walnut: 0.55,
-  concrete: 0.95,
-  deck: 0.8,
-  stone: 0.7,
+  carpet: 0.96,
+  marble: 0.2,
+  tile: 0.32,
+  oak: 0.54,
+  walnut: 0.5,
+  concrete: 0.72,
+  deck: 0.72,
+  stone: 0.6,
 };
 
 export default function RoomFloor({ room, floorId, interactive }) {
@@ -69,6 +69,8 @@ export default function RoomFloor({ room, floorId, interactive }) {
           interactive
             ? (e) => {
                 e.stopPropagation();
+                // A click while orbiting is a drag, not a room pick.
+                if (e.delta > 4) return;
                 setSelected({ ...room, floorId });
               }
             : undefined
@@ -76,12 +78,14 @@ export default function RoomFloor({ room, floorId, interactive }) {
       >
         <meshStandardMaterial
           map={map}
+          color="#e9e5de"
           roughness={ROUGHNESS[room.finish] ?? 0.7}
           metalness={0.02}
+          envMapIntensity={0.55}
           polygonOffset
           polygonOffsetFactor={-2}
           emissive={selected ? '#c0563a' : hovered ? '#d9b18c' : '#000000'}
-          emissiveIntensity={selected ? 0.55 : hovered ? 0.3 : 0}
+          emissiveIntensity={selected ? 0.5 : hovered ? 0.28 : 0}
         />
       </mesh>
       {highlight && (

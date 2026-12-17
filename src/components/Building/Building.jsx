@@ -79,6 +79,13 @@ function useRoof() {
     }
     return merge(s);
   }, []);
+  // Timber deck inlay and stone planter kerbs on the roof terrace.
+  const deck = useMemo(() => {
+    const d = [];
+    d.push(boxAt([8.2, 0.05, 5.0], [5.0, 0.375, 4.2])); // timber terrace deck
+    d.push(boxAt([6.8, 0.36, 0.16], [-4.2, 0.53, -8.05])); // planter kerb
+    return merge(d);
+  }, []);
   useEffect(() => () => {
     geo.dispose();
     parapet?.dispose();
@@ -86,25 +93,29 @@ function useRoof() {
     equip?.dispose();
     green?.dispose();
     solar?.dispose();
-  }, [geo, parapet, metal, equip, green, solar]);
-  return { geo, parapet, metal, equip, green, solar };
+    deck?.dispose();
+  }, [geo, parapet, metal, equip, green, solar, deck]);
+  return { geo, parapet, metal, equip, green, solar, deck };
 }
 
 function Roof() {
-  const { geo, parapet, metal, equip, green, solar } = useRoof();
+  const { geo, parapet, metal, equip, green, solar, deck } = useRoof();
   const groupRef = useRef();
-  const opacity = useRef(1);
+  const presence = useRef(1);
   const matsRef = useRef([]);
 
   useFrame((_, dt) => {
-    const hidden = Math.max(scrollState.explode, scrollState.focusAmount);
-    opacity.current = damp(opacity.current, 1 - hidden, 6, Math.min(dt, 0.1));
-    const o = opacity.current;
+    // The roofscape belongs to the complete building only: it is removed in the
+    // isolated-floor and exploded modes so it never covers an open floor plate.
+    const hidden = scrollState.isolatedFloor !== null || scrollState.explode > 0.03;
+    presence.current = damp(presence.current, hidden ? 0 : 1, 10, Math.min(dt, 0.1));
+    const o = presence.current;
     for (const m of matsRef.current) {
       m.opacity = o;
       m.transparent = o < 0.99;
+      m.depthWrite = o > 0.55;
     }
-    if (groupRef.current) groupRef.current.visible = o > 0.02;
+    if (groupRef.current) groupRef.current.visible = o > 0.04;
   });
 
   const register = (m) => {
@@ -112,39 +123,62 @@ function Roof() {
   };
 
   return (
-    <group ref={groupRef} position={[0, BUILDING.floors * BUILDING.floorHeight, 0]}>
+    <group ref={groupRef} name="roof" position={[0, BUILDING.floors * BUILDING.floorHeight, 0]}>
       <mesh geometry={geo} castShadow receiveShadow>
-        <meshStandardMaterial
-          ref={register}
-          color="#9a958b"
-          roughness={0.95}
-          transparent
-          opacity={1}
-        />
+        <meshStandardMaterial ref={register} color="#a9a296" roughness={0.92} transparent opacity={1} />
       </mesh>
+      {deck && (
+        <mesh geometry={deck} castShadow receiveShadow>
+          <meshStandardMaterial ref={register} color="#8d6b47" roughness={0.72} transparent opacity={1} />
+        </mesh>
+      )}
       {parapet && (
-        <mesh geometry={parapet} castShadow>
-          <meshStandardMaterial ref={register} color="#d6d0c5" roughness={0.85} transparent opacity={0.95} />
+        <mesh geometry={parapet} castShadow receiveShadow>
+          <meshStandardMaterial ref={register} color="#d2cabb" roughness={0.8} transparent opacity={1} />
         </mesh>
       )}
       {metal && (
         <mesh geometry={metal} castShadow>
-          <meshStandardMaterial ref={register} color="#33373a" roughness={0.4} metalness={0.75} transparent opacity={1} />
+          <meshStandardMaterial
+            ref={register}
+            color="#2d3033"
+            roughness={0.36}
+            metalness={0.82}
+            envMapIntensity={1.15}
+            transparent
+            opacity={1}
+          />
         </mesh>
       )}
       {equip && (
         <mesh geometry={equip} castShadow receiveShadow>
-          <meshStandardMaterial ref={register} color="#b9b8b2" roughness={0.55} metalness={0.35} transparent opacity={1} />
+          <meshStandardMaterial
+            ref={register}
+            color="#bcb9b0"
+            roughness={0.5}
+            metalness={0.38}
+            envMapIntensity={1.0}
+            transparent
+            opacity={1}
+          />
         </mesh>
       )}
       {green && (
-        <mesh geometry={green} castShadow>
-          <meshStandardMaterial ref={register} color="#5c6b4a" roughness={0.95} transparent opacity={1} />
+        <mesh geometry={green} castShadow receiveShadow>
+          <meshStandardMaterial ref={register} color="#5d7747" roughness={0.95} transparent opacity={1} />
         </mesh>
       )}
       {solar && (
         <mesh geometry={solar} castShadow>
-          <meshStandardMaterial ref={register} color="#1d2734" roughness={0.22} metalness={0.6} transparent opacity={1} />
+          <meshStandardMaterial
+            ref={register}
+            color="#101c2b"
+            roughness={0.16}
+            metalness={0.55}
+            envMapIntensity={1.5}
+            transparent
+            opacity={1}
+          />
         </mesh>
       )}
     </group>

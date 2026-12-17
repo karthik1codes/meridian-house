@@ -1,19 +1,14 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SECTIONS, SECTION_RANGES } from '../config/experienceConfig';
+import { SECTIONS, SECTION_RANGES, EXPLODE_KEYS as EXPLODE_KEYFRAMES } from '../config/experienceConfig';
 import { scrollState, useExperience } from '../store/useExperience';
 import { clamp, keyframe, smoothstep } from '../lib/math';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EXPLODE_KEYS = [
-  [SECTION_RANGES[0].mid, 0],
-  [SECTION_RANGES[1].start + 0.015, 0.05],
-  [SECTION_RANGES[1].mid, 1],
-  [SECTION_RANGES[7].start + 0.02, 1],
-  [Math.min(1, SECTION_RANGES[7].mid + 0.03), 0],
-];
+/** Explode amount keyed at section midpoints: only the explode section lifts. */
+const EXPLODE_KEYS = EXPLODE_KEYFRAMES.map((k) => [k.p, k.value]);
 
 function sectionIndexAt(p) {
   for (let i = 0; i < SECTION_RANGES.length; i++) {
@@ -24,27 +19,34 @@ function sectionIndexAt(p) {
 
 function focusAmountAt(p, section) {
   const s = SECTIONS[section];
-  if (s.kind !== 'floor' && s.kind !== 'explode') {
-    // a short tail lets the final section finish reassembling before focus drops
-    return 0;
-  }
+  if (s.kind !== 'floor') return 0;
   const r = SECTION_RANGES[section];
   const local = clamp((p - r.start) / (r.end - r.start));
+  // ramps in as the section arrives and out as it leaves, so the camera and
+  // the isolation state settle in the middle of every floor section
   const rampIn = smoothstep(-0.08, 0.1, local);
-  const rampOut = 1 - smoothstep(0.92, 1.08, local);
-  const cap = s.kind === 'explode' ? 0.62 : 1;
-  return clamp(rampIn * rampOut) * cap;
+  const rampOut = 1 - smoothstep(0.9, 1.06, local);
+  return clamp(rampIn * rampOut);
 }
 
 function recompute() {
   const p = clamp(scrollState.p);
   const section = sectionIndexAt(p);
   const range = SECTION_RANGES[section];
+  const s = SECTIONS[section];
   scrollState.section = section;
   scrollState.local = clamp((p - range.start) / (range.end - range.start));
   scrollState.explode = keyframe(EXPLODE_KEYS, p);
-  scrollState.focusAmount = focusAmountAt(p, section);
-  scrollState.focusFloor = SECTIONS[section].floor ?? null;
+  const focus = focusAmountAt(p, section);
+  scrollState.focusAmount = focus;
+  scrollState.focusFloor = s.floor ?? null;
+
+  // Hard floor isolation with hysteresis: a floor section isolates its level
+  // as soon as the scroll enters it and keeps that level until another floor
+  // section (or a non-floor section) takes over. Nothing is ever ghosted by
+  // opacity — BuildingFloor hides whole floor subtrees with `visible = false`.
+  if (s.kind === 'floor' && focus > 0.3) scrollState.isolatedFloor = s.floor;
+  else if (s.kind !== 'floor' || focus < 0.1) scrollState.isolatedFloor = null;
 
   const store = useExperience.getState();
   store.setActiveSection(section, scrollState.focusFloor);

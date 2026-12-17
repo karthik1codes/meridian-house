@@ -1,42 +1,140 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import Building from '../Building/Building';
 import CameraRig from '../Interactions/CameraRig';
 import Site from './Site';
-import { useExperience } from '../../store/useExperience';
-import { groundTexture } from '../../lib/textures';
+import { scrollState, useExperience } from '../../store/useExperience';
+import { clamp, damp } from '../../lib/math';
+import { rng, terrainTexture, SITE_TILE } from '../../lib/textures';
+import { merge } from '../../lib/geometry';
 
 /**
- * Large gradient dome behind the scene: warm haze at the horizon fading to a
- * soft cool zenith, so the building reads against a believable sky instead of
- * the flat page background. One draw call, no texture, fog disabled.
+ * Distant Bengaluru-style skyline + tree belt ringing the site. Low-poly
+ * silhouettes with baked vertex colours; fog turns them into layered
+ * atmospheric perspective behind the building.
  */
-function Sky() {
-  const geo = useMemo(() => {
-    const g = new THREE.SphereGeometry(190, 32, 16);
+function horizonGeometries() {
+  const rand = rng(90210);
+  const color = new THREE.Color();
+
+  const blocks = [];
+  const palette = ['#aeb9c0', '#b8b5ad', '#9fa9b0', '#c1b9ac', '#a8b1b6', '#b5c0c5'];
+  const N = 56;
+  for (let i = 0; i < N; i++) {
+    const ang = (i / N) * Math.PI * 2 + (rand() - 0.5) * 0.1;
+    // keep the road corridor (+z) lower and further back
+    const corridor = Math.abs(Math.sin(ang) - 1) < 0.12;
+    const r = (corridor ? 320 : 250) + rand() * 110;
+    const w = 9 + rand() * 13;
+    const d = 9 + rand() * 12;
+    const tower = !corridor && rand() > 0.66;
+    const h = tower ? 16 + rand() * 20 : 4 + rand() * 7;
+    const g = new THREE.BoxGeometry(w, h, d, 1, 1, 1);
+    g.rotateY(-ang + (rand() - 0.5) * 0.6);
+    g.translate(Math.sin(ang) * r, h / 2 - 0.5, Math.cos(ang) * r);
+    color.set(palette[(rand() * palette.length) | 0]);
     const pos = g.attributes.position;
     const colors = new Float32Array(pos.count * 3);
-    const zenith = new THREE.Color('#b7c9d6');
-    const horizon = new THREE.Color('#efe9dd');
-    const c = new THREE.Color();
-    for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i) / 190;
-      const t = THREE.MathUtils.smoothstep(Math.max(0, y), 0, 0.55);
-      c.copy(horizon).lerp(zenith, t);
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
+    for (let k = 0; k < pos.count; k++) {
+      const f = 0.88 + 0.16 * clamp(pos.getY(k) / 40);
+      colors[k * 3] = color.r * f;
+      colors[k * 3 + 1] = color.g * f;
+      colors[k * 3 + 2] = color.b * f;
     }
     g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    return g;
-  }, []);
-  useEffect(() => () => geo.dispose(), [geo]);
+    blocks.push(g);
+  }
+
+  const trees = [];
+  const tcol = new THREE.Color();
+  for (let i = 0; i < 150; i++) {
+    const ang = (i / 150) * Math.PI * 2 + (rand() - 0.5) * 0.06;
+    const r = 86 + rand() * 56;
+    const s = 3.1 + rand() * 3.4;
+    const g = new THREE.SphereGeometry(s, 10, 7);
+    g.scale(1.25 + rand() * 0.5, 0.78 + rand() * 0.35, 1.25 + rand() * 0.5);
+    g.translate(
+      Math.sin(ang) * r + (rand() - 0.5) * 9,
+      s * 0.62,
+      Math.cos(ang) * r + (rand() - 0.5) * 9,
+    );
+    tcol.set(['#4f6449', '#586d51', '#485c43', '#5f7355', '#52684b'][(rand() * 5) | 0]);
+    const pos = g.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+    for (let k = 0; k < pos.count; k++) {
+      const f = 0.76 + 0.36 * clamp(pos.getY(k) / (s * 1.7));
+      colors[k * 3] = tcol.r * f;
+      colors[k * 3 + 1] = tcol.g * f;
+      colors[k * 3 + 2] = tcol.b * f;
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    trees.push(g);
+  }
+
+  return { city: merge(blocks), treeline: merge(trees) };
+}
+
+function Horizon() {
+  const geo = useMemo(() => horizonGeometries(), []);
+  useEffect(
+    () => () => {
+      geo.city?.dispose();
+      geo.treeline?.dispose();
+    },
+    [geo],
+  );
   return (
-    <mesh geometry={geo} renderOrder={-1}>
-      <meshBasicMaterial vertexColors side={THREE.BackSide} fog={false} depthWrite={false} />
-    </mesh>
+    <group>
+      {geo.city && (
+        <mesh geometry={geo.city}>
+          <meshLambertMaterial vertexColors fog />
+        </mesh>
+      )}
+      {geo.treeline && (
+        <mesh geometry={geo.treeline}>
+          <meshLambertMaterial vertexColors fog />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+/**
+ * Ground-contact shading belongs to the complete-building views. It fades out
+ * for an isolated storey (the plate is at its true elevation, so the ground
+ * shadow and contact occlusion beneath other floors would be misleading).
+ */
+function GroundContact({ high }) {
+  const groupRef = useRef();
+  const matRef = useRef();
+  const presence = useRef(1);
+  useFrame((_, dt) => {
+    const show = scrollState.isolatedFloor === null && scrollState.explode < 0.05;
+    presence.current = damp(presence.current, show ? 1 : 0, 8, Math.min(dt, 0.1));
+    if (matRef.current) matRef.current.opacity = 0.26 * presence.current;
+    if (groupRef.current) groupRef.current.visible = presence.current > 0.03;
+  });
+  return (
+    <group ref={groupRef}>
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.004, 0]} receiveShadow>
+        <planeGeometry args={[130, 130]} />
+        <shadowMaterial ref={matRef} transparent opacity={0.26} color="#423c32" />
+      </mesh>
+      {high && (
+        <ContactShadows
+          position={[0, 0.02, 0]}
+          scale={56}
+          resolution={512}
+          blur={2.6}
+          far={26}
+          opacity={0.34}
+          color="#3a342b"
+          frames={1}
+        />
+      )}
+    </group>
   );
 }
 
@@ -50,83 +148,65 @@ function Ready() {
   return null;
 }
 
-function EnvironmentIntensity() {
-  const scene = useThree((s) => s.scene);
-  useEffect(() => {
-    scene.environmentIntensity = 0.5;
-    return () => {
-      scene.environmentIntensity = 1;
-    };
-  }, [scene]);
-  return null;
-}
-
 export default function Experience() {
   const quality = useExperience((s) => s.quality);
   const high = quality === 'high';
-  const groundMap = useMemo(() => {
-    const t = groundTexture();
-    t.repeat.set(10, 10);
+
+  const terrainMap = useMemo(() => {
+    const t = terrainTexture();
+    const size = 760;
+    t.repeat.set(size / SITE_TILE.terrain, size / SITE_TILE.terrain);
     return t;
   }, []);
 
   return (
     <>
-      <fog attach="fog" args={['#eae4d8', 110, 260]} />
-      <Sky />
+      <fog attach="fog" args={['#d8e1e7', 95, 345]} />
 
-      <hemisphereLight args={['#fdfaf3', '#a9a294', 0.12]} />
-      <ambientLight intensity={0.03} />
+      {/* Natural daylight rig: warm sun from the south-west, cool sky fill
+          and a dynamic Image-Based Lighting environment from the sky HDRI. */}
+      <hemisphereLight args={['#e9f1f7', '#8c8574', 0.36]} />
       <directionalLight
-        position={[-38, 34, 26]}
-        intensity={2.4}
-        color="#fff1dc"
+        position={[-34, 31, 28]}
+        intensity={2.15}
+        color="#ffeed8"
         castShadow
         shadow-mapSize={[high ? 2048 : 1024, high ? 2048 : 1024]}
-        shadow-camera-left={-48}
-        shadow-camera-right={48}
-        shadow-camera-top={52}
-        shadow-camera-bottom={-34}
+        shadow-camera-left={-46}
+        shadow-camera-right={46}
+        shadow-camera-top={46}
+        shadow-camera-bottom={-42}
         shadow-camera-near={1}
-        shadow-camera-far={180}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.035}
+        shadow-camera-far={170}
+        shadow-bias={-0.00035}
+        shadow-normalBias={0.04}
       />
-      <directionalLight position={[30, 22, -24]} intensity={0.28} color="#dbe8ef" />
+      <directionalLight position={[34, 20, -24]} intensity={0.3} color="#d6e5f1" />
 
-      {/* Poly Haven studio_small_08 (CC0) HDR environment: soft studio reflections
-          and image-based fill for the PBR furniture materials. */}
-      <Environment files="/hdri/studio_small_08_1k.hdr" background={false} resolution={256} frames={1} />
-      <EnvironmentIntensity />
+      {/* Poly Haven "Kloofendal 48d Partly Cloudy" pure sky (CC0): renders as
+          the visible sky dome and lights every PBR material. */}
+      <Environment
+        files="/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr"
+        background
+        backgroundIntensity={0.8}
+        environmentIntensity={0.56}
+        resolution={256}
+        frames={1}
+      />
 
       <group position={[0, 0, 0]}>
         <Building />
       </group>
 
-      <mesh rotation-x={-Math.PI / 2} position={[0, -0.03, 0]} receiveShadow>
-        <circleGeometry args={[90, 72]} />
-        <meshStandardMaterial map={groundMap} color="#6f695f" roughness={1} />
+      {/* Landscape terrain disc extending to the horizon */}
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.05, 0]} receiveShadow>
+        <circleGeometry args={[380, 64]} />
+        <meshStandardMaterial map={terrainMap} color="#f2f3ec" roughness={1} metalness={0} />
       </mesh>
 
+      <Horizon />
       <Site />
-
-      <mesh rotation-x={-Math.PI / 2} position={[0, -0.005, 0]} receiveShadow>
-        <planeGeometry args={[120, 120]} />
-        <shadowMaterial transparent opacity={0.22} color="#4b4438" />
-      </mesh>
-
-      {high && (
-        <ContactShadows
-          position={[0, 0.01, 0]}
-          scale={52}
-          resolution={512}
-          blur={2.6}
-          far={28}
-          opacity={0.38}
-          color="#3f3930"
-          frames={1}
-        />
-      )}
+      <GroundContact high={high} />
 
       <CameraRig />
       <Ready />

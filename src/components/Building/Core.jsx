@@ -11,33 +11,45 @@ function sharedCore() {
 
 export default function Core() {
   const { stair, lift } = useMemo(() => sharedCore(), []);
-  const concrete = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#cfcabf', roughness: 0.88 }),
+  const stone = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: '#d2cabd',
+        roughness: 0.88,
+        metalness: 0.02,
+        envMapIntensity: 0.45,
+      }),
     [],
   );
-  const metal = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#8f9296', roughness: 0.3, metalness: 0.85 }),
+  const bronze = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: '#b08f65',
+        roughness: 0.32,
+        metalness: 0.86,
+        envMapIntensity: 1.1,
+      }),
     [],
   );
   const dark = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#43474a', roughness: 0.4, metalness: 0.7 }),
+    () => new THREE.MeshStandardMaterial({ color: '#2f3235', roughness: 0.42, metalness: 0.72 }),
     [],
   );
 
   useEffect(
     () => () => {
-      concrete.dispose();
-      metal.dispose();
+      stone.dispose();
+      bronze.dispose();
       dark.dispose();
     },
-    [concrete, metal, dark],
+    [stone, bronze, dark],
   );
 
   return (
     <group>
-      {!hasAsset('staircase') && <mesh geometry={stair} material={concrete} castShadow receiveShadow />}
-      <mesh geometry={lift.shaft} material={concrete} castShadow receiveShadow />
-      {!hasAsset('elevator-door') && <mesh geometry={lift.doors} material={metal} />}
+      {!hasAsset('staircase') && <mesh geometry={stair} material={stone} castShadow receiveShadow />}
+      <mesh geometry={lift.shaft} material={stone} castShadow receiveShadow />
+      {!hasAsset('elevator-door') && <mesh geometry={lift.doors} material={bronze} />}
       {!hasAsset('staircase') && (
         <mesh position={[0, 1.65, 0]} material={dark}>
           <boxGeometry args={[0.06, 3.2, 0.12]} />

@@ -5,8 +5,6 @@ import { ASSET_CATALOG } from '../../config/assetCatalog';
 import { loadAsset } from '../../lib/assets';
 import { createAssetMaterial } from '../../lib/assetMaterials';
 
-/** Floors faded below this opacity are ghost shells: skip their interior assets. */
-const GHOST_FADE = 0.2;
 /** Camera distance (m) beyond which small equipment stops being drawn. */
 const LOD_FAR = 40;
 /** Categories that are only meaningful up close. */
@@ -23,13 +21,23 @@ const SHADOW_CASTERS = new Set(['furniture', 'architecture']);
  *   THREE.InstancedMesh, so a floor with 40 chairs is a single draw call.
  * - Interactive-safe: raycasting is disabled on the instances so room hover /
  *   click picking on RoomFloor underneath keeps working unchanged.
- * - Fade-safe: the material of every batch is registered with the floor's
- *   fade registry (materials are created per floor, never shared).
+ * - Visibility-safe: the whole batch group lives inside its floor's subtree, so
+ *   isolating another floor hides every instance of this floor completely
+ *   (no opacity fading). Materials stay at their authored opacity.
+ * - Cut-safe: when the floor's plan cut is active, every batch material is
+ *   given the floor's clipping plane (including batches loaded later).
  */
-export default function AssetInstances({ placements, enabled = false, registry, fadeRef, floorId }) {
+export default function AssetInstances({
+  placements,
+  enabled = false,
+  registry,
+  floorId,
+  cutRef,
+  cutOn = false,
+}) {
   const [everEnabled, setEverEnabled] = useState(false);
-  if (enabled && !everEnabled) setEverEnabled(true);
   const armed = enabled || everEnabled;
+  if (enabled && !everEnabled) setEverEnabled(true);
   const [geometries, setGeometries] = useState({});
 
   const groups = useMemo(() => {
@@ -71,22 +79,24 @@ export default function AssetInstances({ placements, enabled = false, registry, 
   // Fresh materials per floor for every resolved batch.
   const batches = useMemo(() => {
     const list = [];
+    const cut = cutRef?.current;
     for (const g of groups) {
       const geometry = geometries[g.asset];
       if (!geometry) continue;
       const material = createAssetMaterial(g.preset, {
         side: g.meta.doubleSided ? THREE.DoubleSide : THREE.FrontSide,
       });
+      // Batches that resolve while the plan cut is on must be clipped as well.
+      if (cut?.active) material.clippingPlanes = [cut.plane];
       list.push({ ...g, geometry, material });
     }
     return list;
-  }, [groups, geometries]);
+  }, [groups, geometries, cutRef]);
 
-  // Register with the floor fade registry and sync the current fade value;
-  // dispose the batch's materials when it is rebuilt or the floor unmounts.
+  // Register with the floor material registry (blueprint tinting reads the
+  // base values) and dispose the batch materials when rebuilt / unmounted.
   useLayoutEffect(() => {
     const reg = registry?.current;
-    const fade = fadeRef?.current ?? 1;
     for (const b of batches) {
       const m = b.material;
       m.userData.baseOpacity = m.opacity;
@@ -96,11 +106,7 @@ export default function AssetInstances({ placements, enabled = false, registry, 
       m.userData.baseEmissive = m.emissive?.clone();
       m.userData.baseEmissiveIntensity = m.emissiveIntensity ?? 0;
       m.userData.baseRoughness = m.roughness;
-      m.userData.cutaway = false;
       m.userData.assetId = b.asset;
-      m.opacity = m.userData.baseOpacity * fade;
-      m.transparent = m.userData.baseTransparent || fade < 0.985;
-      m.depthWrite = m.userData.baseDepthWrite && fade > 0.55;
       if (reg && !reg.includes(m)) reg.push(m);
     }
     const owned = batches.map((b) => b.material);
@@ -113,11 +119,22 @@ export default function AssetInstances({ placements, enabled = false, registry, 
         m.dispose();
       }
     };
-  }, [batches, registry, fadeRef]);
+  }, [batches, registry]);
 
-  // Level of detail / floor culling: ghost floors (focused elsewhere) skip their
-  // interior assets entirely, and small equipment is dropped once the camera is
-  // far away. Runs a few times per second, not every frame.
+  // Toggle the plan-cut clipping plane on already-resolved batches.
+  useEffect(() => {
+    const plane = cutRef?.current?.plane;
+    for (const b of batches) {
+      const m = b.material;
+      const on = cutOn && !!plane;
+      const has = !!(m.clippingPlanes && m.clippingPlanes.length);
+      if (on === has) continue;
+      m.clippingPlanes = on ? [plane] : null;
+      m.needsUpdate = true;
+    }
+  }, [cutOn, batches, cutRef]);
+
+  // Distance-based LOD for small equipment. Runs a few times per second.
   const groupRef = useRef();
   const lodTick = useRef(0);
   const lodPos = useMemo(() => new THREE.Vector3(), []);
@@ -126,15 +143,11 @@ export default function AssetInstances({ placements, enabled = false, registry, 
     if (lodTick.current) return;
     const group = groupRef.current;
     if (!group) return;
-    if ((fadeRef?.current ?? 1) < GHOST_FADE) {
-      group.visible = false;
-      return;
-    }
-    group.visible = true;
     group.getWorldPosition(lodPos);
     const far = camera.position.distanceTo(lodPos) > LOD_FAR;
     for (const child of group.children) {
-      child.visible = !(far && LOD_HIDE_FAR.has(child.userData.category));
+      const hide = far && LOD_HIDE_FAR.has(child.userData.category);
+      if (child.visible === hide) child.visible = !hide;
     }
   });
 

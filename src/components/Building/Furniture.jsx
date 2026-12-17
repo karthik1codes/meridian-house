@@ -70,11 +70,11 @@ export default function Furniture({ prims, layerRefs, furnitureChildren, lightsC
 
   return (
     <>
-      <group ref={layerRefs?.furniture}>
+      <group ref={layerRefs?.furniture} name="furniture">
         {render(byLayer.furniture)}
         {furnitureChildren}
       </group>
-      <group ref={layerRefs?.lights}>
+      <group ref={layerRefs?.lights} name="lights">
         {render(byLayer.light)}
         {lightsChildren}
       </group>

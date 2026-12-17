@@ -77,6 +77,7 @@ ul {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
 }
 
 .canvas-wrap canvas {
@@ -90,6 +91,8 @@ ul {
   z-index: 2;
   pointer-events: none;
   background:
+    linear-gradient(180deg, rgba(247, 244, 238, 0.88) 0%, rgba(247, 244, 238, 0.62) 38px, rgba(247, 244, 238, 0) 92px),
+    linear-gradient(0deg, rgba(247, 244, 238, 0.42) 0%, rgba(247, 244, 238, 0) 22%),
     radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(78, 66, 52, 0.09) 100%);
 }
 
@@ -97,12 +100,31 @@ ul {
   position: relative;
   z-index: 10;
   pointer-events: none;
+  /* `clip` (unlike `hidden`) contains the captions' paper halos and 3D labels
+     horizontally so they cannot widen the mobile layout viewport, without
+     turning the root into a scroll container that would break `sticky`. */
+  overflow-x: clip;
 }
 
 .scroll-section {
   position: relative;
   width: 100%;
   pointer-events: none;
+}
+
+/* Only the section currently in focus shows its overlay copy, so the next
+   section's caption never bleeds into the bottom of the frame. */
+.scroll-section .hero,
+.scroll-section .caption {
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* GSAP scrubs the caption's inline opacity/y per section, so the non-active
+   reset needs !important to win over those inline styles. */
+.scroll-section:not(.is-active) .hero,
+.scroll-section:not(.is-active) .caption {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -226,6 +248,17 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  isolation: isolate;
+}
+
+/* Soft paper halo keeps the headline and copy legible over the render. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -44px -120px -60px -90px;
+  z-index: -1;
+  background: radial-gradient(62% 66% at 38% 56%, rgba(247, 244, 238, 0.9) 0%, rgba(247, 244, 238, 0.62) 44%, rgba(247, 244, 238, 0) 78%);
+  pointer-events: none;
 }
 
 .hero h1 {
@@ -258,6 +291,20 @@ ul {
   flex-direction: column;
   gap: 16px;
   padding: 26px 0;
+  isolation: isolate;
+}
+
+.caption::before {
+  content: "";
+  position: absolute;
+  inset: -72px -120px -72px -104px;
+  z-index: -1;
+  background: radial-gradient(58% 60% at 42% 50%, rgba(247, 244, 238, 0.95) 0%, rgba(247, 244, 238, 0.76) 46%, rgba(247, 244, 238, 0) 80%);
+  pointer-events: none;
+}
+
+.caption--right::before {
+  background: radial-gradient(58% 60% at 58% 50%, rgba(247, 244, 238, 0.95) 0%, rgba(247, 244, 238, 0.76) 46%, rgba(247, 244, 238, 0) 80%);
 }
 
 .caption--right {
@@ -346,6 +393,20 @@ ul {
   align-items: flex-end;
   gap: 18px;
   pointer-events: auto;
+  isolation: isolate;
+}
+
+.floor-nav::before {
+  content: "";
+  position: absolute;
+  inset: -22px -26px -22px -70px;
+  z-index: -1;
+  background: radial-gradient(64% 66% at 68% 50%, rgba(247, 244, 238, 0.86) 0%, rgba(247, 244, 238, 0.5) 50%, rgba(247, 244, 238, 0) 80%);
+  pointer-events: none;
+}
+
+.floor-nav button {
+  text-shadow: 0 1px 10px rgba(247, 244, 238, 0.9);
 }
 
 .floor-nav__top {
@@ -668,6 +729,15 @@ ul {
   align-items: center;
   gap: 10px;
   pointer-events: none;
+  isolation: isolate;
+}
+
+.scroll-indicator::before {
+  content: "";
+  position: absolute;
+  inset: -26px -48px -22px;
+  z-index: -1;
+  background: radial-gradient(58% 62% at 50% 50%, rgba(247, 244, 238, 0.82) 0%, rgba(247, 244, 238, 0) 78%);
 }
 
 .scroll-indicator span {
@@ -675,7 +745,8 @@ ul {
   font-size: 8px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ink);
+  opacity: 0.72;
 }
 
 .scroll-indicator i {
@@ -693,8 +764,212 @@ ul {
 }
 
 /* ------------------------------------------------------------------ */
+/* Viewing modes (Full building / Isolated floor / Exploded view)      */
+/* ------------------------------------------------------------------ */
+
+.view-modes {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 32;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.view-modes__group,
+.view-modes__context {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: rgba(246, 243, 237, 0.84);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px -20px rgba(40, 34, 26, 0.45);
+}
+
+.view-modes__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 7px 8px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s;
+}
+
+.view-modes__mode em {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  font-size: 8px;
+  letter-spacing: 0;
+  opacity: 0.75;
+}
+
+.view-modes__mode:hover {
+  color: var(--ink);
+}
+
+.view-modes__mode.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.view-modes__mode.is-active em {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+  opacity: 1;
+}
+
+.view-modes__context {
+  gap: 6px;
+  padding: 4px 5px;
+  background: rgba(246, 243, 237, 0.9);
+}
+
+.view-modes__floors {
+  display: flex;
+  gap: 2px;
+}
+
+.view-modes__floors button {
+  width: 30px;
+  height: 24px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.view-modes__floors button:hover {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.view-modes__floors button.is-active {
+  border-color: var(--accent);
+  background: rgba(180, 89, 58, 0.1);
+  color: var(--ink);
+}
+
+.view-modes__cut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.view-modes__cut:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.view-modes__cut.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+/* The orbit toggle only appears where the floor-info card is hidden. */
+.view-modes__orbit {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .view-modes__orbit {
+    display: inline-flex;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Blueprint + exploded labels                                        */
 /* ------------------------------------------------------------------ */
+
+.explode-label {
+  pointer-events: none;
+}
+
+.explode-label button {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px 6px 7px;
+  border: 1px solid rgba(25, 24, 22, 0.2);
+  background: rgba(247, 244, 238, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px -16px rgba(40, 34, 26, 0.5);
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ink);
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.explode-label button:hover {
+  border-color: var(--accent);
+  background: rgba(251, 249, 244, 0.97);
+}
+
+.explode-label__code {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.explode-label__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.explode-label__text b {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.explode-label__text i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 7.5px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
 
 .bp-room {
   display: flex;
@@ -750,42 +1025,127 @@ ul {
   opacity: 0;
 }
 
-.layer-label {
-  pointer-events: none;
-}
-
-.layer-label button {
-  pointer-events: auto;
+/* Layer panel: opt-in fourth-storey assembly (Exploded view + Stack 04) */
+.layer-panel {
+  position: fixed;
+  z-index: 31;
+  left: 40px;
+  top: 112px;
+  width: 224px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 158px;
-  padding: 7px 10px;
-  text-align: left;
-  border: 1px solid var(--line);
-  background: rgba(247, 244, 238, 0.94);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-mono);
-  transition: border-color 0.25s, color 0.25s;
+  gap: 8px;
+  padding: 12px 12px 11px;
+  border: 1px solid rgba(25, 24, 22, 0.16);
+  background: rgba(247, 244, 238, 0.92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 44px -28px rgba(40, 34, 26, 0.55);
+  pointer-events: auto;
 }
 
-.layer-label button b {
-  font-size: 8px;
+.layer-panel__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.layer-panel__head h4 {
+  margin: 3px 0 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.layer-panel__list {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-soft);
+}
+
+.layer-panel__row {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  column-gap: 7px;
+  row-gap: 1px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 4px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.layer-panel__bullet {
+  grid-row: 1 / span 2;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(25, 24, 22, 0.24);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.layer-panel__name {
+  font-size: 8.5px;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.layer-label button span {
-  font-size: 7px;
-  letter-spacing: 0.06em;
+.layer-panel__note {
+  grid-column: 2;
+  font-size: 7.5px;
+  letter-spacing: 0.05em;
   color: var(--muted);
 }
 
-.layer-label button:hover,
-.layer-label button.on {
+.layer-panel__row:hover {
+  color: var(--accent);
+}
+
+.layer-panel__row:hover .layer-panel__bullet,
+.layer-panel__row.is-on .layer-panel__bullet {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+.layer-panel__row.is-on {
+  color: var(--accent);
+  background: rgba(180, 89, 58, 0.08);
+}
+
+.layer-panel__reset {
+  align-self: flex-start;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.layer-panel__reset:not(:disabled):hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.layer-panel__reset:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 /* ------------------------------------------------------------------ */
@@ -927,6 +1287,17 @@ ul {
   .site-header {
     padding: 20px 22px;
   }
+  .view-modes {
+    top: 60px;
+  }
+  .view-modes__mode {
+    padding: 6px 9px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+  .view-modes__mode em {
+    display: none;
+  }
   .header-meta span:nth-child(2),
   .header-meta span:nth-child(4),
   .header-meta .sep {
@@ -995,9 +1366,10 @@ ul {
   .bp-room {
     display: none;
   }
-  .layer-label button {
-    min-width: 120px;
-    padding: 6px 7px;
+  .layer-panel {
+    left: 22px;
+    top: 96px;
+    width: 204px;
   }
 }
 
@@ -1011,18 +1383,104 @@ ul {
   .header-meta {
     font-size: 8px;
   }
+  .header-meta {
+    font-size: 8px;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .header-meta > span:not(.live) {
+    display: none;
+  }
+  .site-header {
+    padding: 18px 16px;
+  }
+  .hero {
+    left: 18px;
+    right: 18px;
+    /* The intro section is 110vh tall, so dock the hero a little above the
+       first viewport's bottom edge instead of the section's own bottom. */
+    bottom: calc(10vh + 16px);
+  }
+  .hero::before {
+    inset: -54px -18px -44px -18px;
+    /* Stronger, slightly higher scrim on phones: the eyebrow sits right over
+       the sunlit road in the portrait framing. */
+    background: radial-gradient(74% 76% at 35% 46%, rgba(247, 244, 238, 0.95) 0%, rgba(247, 244, 238, 0.8) 50%, rgba(247, 244, 238, 0) 84%);
+  }
+  /* Mobile layer panel sits clear of the toolbar (top) and the level labels
+     (left column), beside the fourth storey it decomposes. */
+  .layer-panel {
+    left: auto;
+    right: 8px;
+    top: 142px;
+    width: 180px;
+    padding: 9px 9px 8px;
+    gap: 6px;
+  }
+  .layer-panel__head h4 {
+    font-size: 15px;
+  }
+  .layer-panel__row {
+    padding: 5px 3px;
+    column-gap: 6px;
+  }
+  .layer-panel__name {
+    font-size: 7.5px;
+  }
+  .layer-panel__note {
+    font-size: 6.5px;
+  }
   .hero h1 {
     font-size: clamp(42px, 13vw, 64px);
   }
-  .caption {
-    top: 54vh;
+  /* Mobile: captions dock as a compact bottom sheet so the model, its labels
+     and the toolbar stay visible above the copy. */
+  .caption,
+  .caption--right {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    top: auto;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 13px 15px 14px;
+    gap: 7px;
+    border: 1px solid var(--line);
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 22px 44px -26px rgba(40, 34, 26, 0.55);
+    isolation: auto;
+  }
+  .caption::before {
+    display: none;
   }
   .caption h2 {
-    font-size: 30px;
+    font-size: 25px;
+    line-height: 1.05;
   }
   .caption p {
-    font-size: 12.5px;
-    line-height: 1.6;
+    font-size: 11.5px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .caption .note {
+    display: none;
+  }
+  .final-floors {
+    margin-top: 2px;
+    gap: 5px;
+  }
+  .final-floors button {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+  .explode-label__text b {
+    font-size: 8.5px;
   }
   .room-info {
     padding: 12px 14px;
@@ -1032,6 +1490,18 @@ ul {
   }
   .bp-dim,
   .bp-note {
+    display: none;
+  }
+  .explode-label__text i {
+    display: none;
+  }
+  .explode-label button {
+    padding: 4px 8px 4px 5px;
+  }
+  .view-modes__floors button {
+    width: 27px;
+  }
+  .scroll-indicator {
     display: none;
   }
 }

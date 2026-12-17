@@ -1,9 +1,11 @@
 import { Suspense, useEffect, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
+import * as THREE from 'three';
 import Experience from './components/Scene/Experience';
 import Sections from './components/UI/Sections';
 import Header from './components/UI/Header';
 import FloorNavigation from './components/Interactions/FloorNavigation';
+import ViewModes from './components/Interactions/ViewModes';
 import FloorInformation from './components/UI/FloorInformation';
 import RoomInformation from './components/UI/RoomInformation';
 import ScrollIndicator from './components/UI/ScrollIndicator';
@@ -54,13 +56,20 @@ export default function App() {
       <div className="canvas-wrap">
         {webgl ? (
           <Canvas
-            shadows
+            shadows="percentage"
             dpr={[1, quality === 'high' ? 2 : 1.5]}
-            camera={{ position: [42, 34, 42], fov: 38, near: 0.4, far: 400 }}
-            gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+            camera={{ position: [42, 34, 42], fov: 38, near: 0.4, far: 600 }}
+            gl={{
+              antialias: true,
+              alpha: true,
+              powerPreference: 'high-performance',
+              localClippingEnabled: true,
+            }}
             onCreated={({ gl, scene, camera }) => {
               gl.setClearColor(0x000000, 0);
-              gl.toneMappingExposure = 0.8;
+              gl.toneMapping = THREE.ACESFilmicToneMapping;
+              gl.toneMappingExposure = 0.9;
+              gl.shadowMap.type = THREE.PCFShadowMap;
               window.__app = { renderer: gl, scene, camera };
             }}
           >
@@ -76,6 +85,7 @@ export default function App() {
       <div className="vignette" aria-hidden />
 
       <Header />
+      <ViewModes />
       <Sections />
       <FloorNavigation />
       <FloorInformation />

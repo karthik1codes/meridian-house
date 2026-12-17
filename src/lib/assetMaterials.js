@@ -36,11 +36,11 @@ export const ASSET_MATERIALS = {
     grain: { scale: [85, 85, 85], amount: 0.15, rough: 0.1 },
   },
   fabricOrange: {
-    color: '#c2632b', roughness: 0.9, metalness: 0, sheen: 0.6, sheenRoughness: 0.7, sheenColor: '#f0a26b',
+    color: '#b26b4d', roughness: 0.9, metalness: 0, sheen: 0.6, sheenRoughness: 0.7, sheenColor: '#e6ae8a',
     grain: { scale: [80, 80, 80], amount: 0.15, rough: 0.1 },
   },
   fabricGreen: {
-    color: '#6e8a4a', roughness: 0.88, metalness: 0, sheen: 0.5, sheenRoughness: 0.75, sheenColor: '#b9d192',
+    color: '#74866b', roughness: 0.88, metalness: 0, sheen: 0.5, sheenRoughness: 0.75, sheenColor: '#bccaa6',
     grain: { scale: [80, 80, 80], amount: 0.15, rough: 0.1 },
   },
   fabricBlue: {
@@ -48,7 +48,7 @@ export const ASSET_MATERIALS = {
     grain: { scale: [80, 80, 80], amount: 0.15, rough: 0.1 },
   },
   fabricRust: {
-    color: '#b4663f', roughness: 0.93, metalness: 0, sheen: 0.6, sheenRoughness: 0.78, sheenColor: '#e8ad86',
+    color: '#a9624a', roughness: 0.93, metalness: 0, sheen: 0.6, sheenRoughness: 0.78, sheenColor: '#e0a98e',
     grain: { scale: [80, 80, 80], amount: 0.15, rough: 0.1 },
   },
   metalBrass: { color: '#b08d57', roughness: 0.3, metalness: 0.92, envMapIntensity: 1.5 },
@@ -92,22 +92,22 @@ export const ASSET_MATERIALS = {
   wallClock: { color: '#e9e4d8', roughness: 0.4, metalness: 0.1, clearcoat: 0.4, clearcoatRoughness: 0.3 },
   blackRubber: { color: '#17181a', roughness: 0.7, metalness: 0.05 },
   glassClear: {
-    color: '#cfe3e6', roughness: 0.05, metalness: 0.12, envMapIntensity: 1.6,
-    transparent: true, opacity: 0.3, depthWrite: false,
+    color: '#c4d9dd', roughness: 0.05, metalness: 0.1, envMapIntensity: 1.5,
+    transparent: true, opacity: 0.24, depthWrite: false,
     clearcoat: 1, clearcoatRoughness: 0.05, ior: 1.52, specularIntensity: 1,
   },
   plantFoliage: {
-    color: '#4f7f3e', roughness: 0.78, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: '#a6d08a',
-    tone: { split: [0.2, 0.3], bottom: '#d8d3c8', top: '#4f7f3e' },
+    color: '#577a4c', roughness: 0.8, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: '#a3c08e',
+    tone: { split: [0.2, 0.3], bottom: '#d6d1c6', top: '#577a4c' },
     grain: { scale: [24, 24, 24], amount: 0.22, rough: 0.12 },
   },
   plantSmall: {
-    color: '#5a8a45', roughness: 0.8, metalness: 0, sheen: 0.3, sheenRoughness: 0.65, sheenColor: '#b4d99a',
-    tone: { split: [0.3, 0.42], bottom: '#cfc8ba', top: '#5a8a45' },
+    color: '#648557', roughness: 0.82, metalness: 0, sheen: 0.3, sheenRoughness: 0.65, sheenColor: '#b4cfa2',
+    tone: { split: [0.3, 0.42], bottom: '#cfc8ba', top: '#648557' },
   },
   planterGrey: {
-    color: '#6f8757', roughness: 0.86, metalness: 0, sheen: 0.25, sheenRoughness: 0.8, sheenColor: '#a9c68f',
-    tone: { split: [0.46, 0.58], bottom: '#9b978e', top: '#5f8a44' },
+    color: '#72865f', roughness: 0.86, metalness: 0, sheen: 0.25, sheenRoughness: 0.8, sheenColor: '#a9be97',
+    tone: { split: [0.46, 0.58], bottom: '#9b978e', top: '#667f54' },
     grain: { scale: [20, 20, 20], amount: 0.2, rough: 0.1 },
   },
   ceilingLightCool: {

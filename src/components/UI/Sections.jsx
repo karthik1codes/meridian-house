@@ -1,6 +1,7 @@
 import { FLOORS } from '../../config/buildingConfig';
 import { SECTIONS } from '../../config/experienceConfig';
 import { scrollToFloor } from '../../lib/scrollTo';
+import { useExperience } from '../../store/useExperience';
 
 function FloorButtons() {
   return (
@@ -16,17 +17,19 @@ function FloorButtons() {
 }
 
 export default function Sections() {
+  const activeSection = useExperience((s) => s.activeSection);
   return (
     <main id="scroll-root">
       {SECTIONS.map((section, index) => {
         const height = { height: `${section.height}vh` };
+        const live = activeSection === index ? ' is-active' : '';
         if (section.kind === 'intro') {
           return (
             <section
               key={section.id}
               id={`section-${section.id}`}
               data-scroll-section
-              className="scroll-section scroll-section--intro"
+              className={`scroll-section scroll-section--intro${live}`}
               style={height}
             >
               <div className="hero">
@@ -46,7 +49,7 @@ export default function Sections() {
             key={section.id}
             id={`section-${section.id}`}
             data-scroll-section
-            className={`scroll-section ${section.kind === 'final' ? 'scroll-section--final' : ''}`}
+            className={`scroll-section ${section.kind === 'final' ? 'scroll-section--final' : ''}${live}`}
             style={height}
           >
             <div

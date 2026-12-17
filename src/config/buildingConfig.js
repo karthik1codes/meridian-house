@@ -234,10 +234,10 @@ export const FLOORS = [
     short: 'Third',
     code: '03',
     style: 'exploded',
-    styleLabel: 'Component explosion',
-    title: 'Assembled in Layers',
+    styleLabel: 'Open plate · stackable layers',
+    title: 'The Social Floor',
     description:
-      'The social floor: cafeteria, kitchen, recreation and indoor seating. Here the floor is taken apart into its six construction layers, from structural slab to electrical services.',
+      'The social floor: cafeteria, kitchen, recreation and indoor seating. In the Exploded view, switch on Stack 04 layers to fan it out into six construction layers, from structural slab to electrical services.',
     accent: '#8a6a2f',
     rooms: [
       room('3-cafeteria', 'Cafeteria', 'cafeteria', -8, -2, 6, 7, {
@@ -298,6 +298,21 @@ export const FLOORS = [
       }),
     ],
   },
+];
+
+/**
+ * Optional layer assembly for the fourth storey (FLOORS[3]). Offsets are in
+ * metres above the finished floor plate; the slab stays at 0. Used by
+ * ThirdFloor to fan the storey out in the exploded view and by the layer
+ * panel in ViewModes to list / isolate each layer.
+ */
+export const FOURTH_FLOOR_LAYERS = [
+  { key: 'slab', label: 'Structural slab', offset: 0, note: 'Concrete · 300 mm' },
+  { key: 'walls', label: 'Walls & partitions', offset: 1.55, note: 'Gypsum · glass' },
+  { key: 'furniture', label: 'Furniture', offset: 3.1, note: 'Oak · fabric' },
+  { key: 'ceiling', label: 'Ceiling', offset: 4.35, note: 'Acoustic raft' },
+  { key: 'lights', label: 'Lighting fixtures', offset: 5.05, note: 'Linear LED' },
+  { key: 'utilities', label: 'Electrical & services', offset: 5.75, note: 'Duct · conduit' },
 ];
 
 export const FLOOR_STYLES = {

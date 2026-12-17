@@ -12,6 +12,13 @@ export const scrollState = {
   explode: 0,
   focusAmount: 0,
   focusFloor: null,
+  /**
+   * The floor currently isolated by hard visibility control (or null). Driven
+   * with hysteresis by the scroll timeline so transitions between two floor
+   * sections never flash the full building; `BuildingFloor` hides every other
+   * storey's subtree completely and `Roof` hides the roofscape.
+   */
+  isolatedFloor: null,
   reducedMotion: false,
   clock: 0,
 };
@@ -29,6 +36,12 @@ export const useExperience = create((set, get) => ({
   selectedRoom: null,
   orbitMode: false,
   pickedFloor: null,
+  /** Horizontal section cut (plan cut) for the isolated floor. */
+  sectionCut: false,
+  /** Explicit opt-in for the fourth-storey layer assembly in the exploded view. */
+  layerStack: false,
+  /** Layer of the fourth storey isolated from the layer panel (null = all). */
+  layerIsolate: null,
   ready: false,
   quality: 'high',
 
@@ -47,6 +60,9 @@ export const useExperience = create((set, get) => ({
   clearSelectedRoom: () => set({ selectedRoom: null, orbitMode: false }),
   setOrbitMode: (on) => set({ orbitMode: on }),
   setPickedFloor: (id) => set({ pickedFloor: id }),
+  setSectionCut: (on) => set({ sectionCut: !!on }),
+  setLayerStack: (on) => set({ layerStack: !!on }),
+  setLayerIsolate: (key) => set({ layerIsolate: key ?? null }),
   setReady: (ready) => set({ ready }),
   setQuality: (quality) => set({ quality }),
   clearInspection: () =>

@@ -3,13 +3,14 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { BUILDING } from '../../config/buildingConfig';
-import { CAMERA_KEYS, EXPLODE_SPREAD } from '../../config/experienceConfig';
+import { CAMERA_KEYS, EXPLODE_SPREAD, SECTIONS } from '../../config/experienceConfig';
 import { scrollState, useExperience } from '../../store/useExperience';
 import { clamp, damp, lerp, smoothstep, smootherstep } from '../../lib/math';
 
 function keyTarget(k) {
   if (k.floor != null) {
-    return [0, k.floor * BUILDING.floorHeight + k.floor * EXPLODE_SPREAD + 1.7, 0];
+    // Isolated floors sit at their true elevation (no exploded lift).
+    return [k.target[0] ?? 0, k.floor * BUILDING.floorHeight + 1.55, k.target[2] ?? 0];
   }
   return k.target;
 }
@@ -72,7 +73,19 @@ export default function CameraRig() {
   useFrame((state, dt) => {
     const c = controls.current;
     const clampedDt = Math.min(dt, 0.1);
-    const fit = size.width < 720 ? 1.35 : 1;
+    // Portrait viewports need a longer lens distance to fit a 30 m wide floor
+    // plate across the narrow axis; the exploded stack is tall, not wide, so it
+    // uses a gentler factor.
+    const aspect = size.width / Math.max(1, size.height);
+    const kind = SECTIONS[scrollState.section]?.kind;
+    const fit =
+      aspect >= 1.25
+        ? 1
+        : kind === 'floor'
+          ? clamp(1.4 / aspect, 1, 3.05)
+          : kind === 'explode'
+            ? clamp(1.25 / aspect, 1, 1.48)
+            : clamp(0.92 / aspect, 1, 1.96);
     const reduce = scrollState.reducedMotion;
 
     if (inspection) {
@@ -82,24 +95,27 @@ export default function CameraRig() {
       }
       const room = selectedRoom;
       if (room) {
+        const isolated = scrollState.isolatedFloor !== null;
         const floorY =
           room.floorId * BUILDING.floorHeight +
-          scrollState.explode * room.floorId * EXPLODE_SPREAD;
-        desiredTarget.current.set(room.x + room.w / 2, floorY + 1.15, room.z + room.d / 2);
+          (isolated ? 0 : scrollState.explode * room.floorId * EXPLODE_SPREAD);
+        desiredTarget.current.set(room.x + room.w / 2, floorY + 1.05, room.z + room.d / 2);
         const dist = clamp(Math.max(room.w, room.d) * 1.45 + 4.2, 7, 14);
         const az =
           Math.abs(desiredTarget.current.x) + Math.abs(desiredTarget.current.z) > 0.5
             ? Math.atan2(desiredTarget.current.x, desiredTarget.current.z)
             : 0.8;
-        const polar = 1.02;
+        const polar = 1.0;
         desiredPos.current.set(
           desiredTarget.current.x + dist * Math.sin(polar) * Math.sin(az),
           desiredTarget.current.y + dist * Math.cos(polar),
           desiredTarget.current.z + dist * Math.sin(polar) * Math.cos(az),
         );
       } else {
-        const id = activeFloor ?? scrollState.focusFloor ?? 0;
-        desiredTarget.current.set(0, id * BUILDING.floorHeight + id * EXPLODE_SPREAD + 1.7, 0);
+        const id = scrollState.isolatedFloor ?? activeFloor ?? 0;
+        const isolated = scrollState.isolatedFloor !== null;
+        const lift = isolated ? 0 : scrollState.explode * id * EXPLODE_SPREAD;
+        desiredTarget.current.set(0, id * BUILDING.floorHeight + lift + 1.55, 0.2);
         desiredPos.current.copy(camera.position);
       }
       camera.position.x = damp(camera.position.x, desiredPos.current.x, 4, clampedDt);
@@ -153,13 +169,13 @@ export default function CameraRig() {
       ref={controls}
       makeDefault
       enablePan={false}
-      enableZoom={!!selectedRoom}
+      enableZoom
       enableDamping
       dampingFactor={0.08}
       rotateSpeed={0.55}
       zoomSpeed={0.7}
-      minDistance={selectedRoom ? 3.5 : 10}
-      maxDistance={selectedRoom ? 24 : 90}
+      minDistance={selectedRoom ? 3.5 : 12}
+      maxDistance={selectedRoom ? 26 : 130}
       minPolarAngle={0.32}
       maxPolarAngle={Math.PI / 2 - 0.05}
     />

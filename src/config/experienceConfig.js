@@ -3,6 +3,11 @@
  * scroll. Heights are in viewport heights; the camera and building
  * state are keyframed at the middle of each section and interpolated
  * with a smootherstep, so transitions never jump.
+ *
+ * Three viewing modes map onto the scroll sections:
+ *   A  Full building      intro, final
+ *   B  Isolated floor     floor-0 .. floor-4  (hard-visibility isolation)
+ *   C  Exploded view      explode             (five storeys lifted apart)
  */
 export const SECTIONS = [
   {
@@ -14,18 +19,18 @@ export const SECTIONS = [
     title: 'Explore the Architecture',
     body: 'Five floors. One connected space. Explore every detail.',
     note: 'Scroll to enter the building',
-    camera: { azimuth: 0.72, polar: 1.14, distance: 29, target: [0, 8, 0] },
+    camera: { azimuth: 0.66, polar: 1.2, distance: 50, target: [0, 7.2, 0] },
   },
   {
     id: 'explode',
     kind: 'explode',
-    floor: 0,
+    floor: null,
     height: 130,
-    eyebrow: '01 / Assembly',
+    eyebrow: '01 / Exploded Assembly',
     title: 'The Whole, Decomposed',
-    body: 'Five storeys lift apart along a single vertical axis while the ground floor stays in focus. Every floor keeps its exact position in plan.',
-    note: 'Exploded axonometric',
-    camera: { azimuth: 0.86, polar: 0.98, distance: 60, target: [0, 14, 0] },
+    body: 'Five storeys lift apart along a single vertical axis while every floor keeps its exact position in plan. Select a level to inspect it on its own.',
+    note: 'Exploded axonometric · select a level to isolate it',
+    camera: { azimuth: 0.82, polar: 0.96, distance: 66, target: [0, 13.5, 0] },
   },
   {
     id: 'floor-0',
@@ -34,9 +39,9 @@ export const SECTIONS = [
     height: 170,
     eyebrow: '00 / Ground Floor',
     title: 'Arrival & Operations',
-    body: 'A cutaway of the public floor: lobby, waiting lounge, security, parking and the service spine around the lift and stair core.',
-    note: 'Hover a room for its programme',
-    camera: { azimuth: 0.92, polar: 0.94, distance: 31, target: [0, 0, 0] },
+    body: 'Isolated at its true elevation: the public floor with lobby, waiting lounge, security, parking and the service spine around the lift and stair core. Every other storey is hidden.',
+    note: 'Hover a room for its programme · click to inspect',
+    camera: { azimuth: 0.86, polar: 0.93, distance: 38, target: [0, 0, 0.2] },
   },
   {
     id: 'floor-1',
@@ -45,9 +50,9 @@ export const SECTIONS = [
     height: 160,
     eyebrow: '01 / First Floor',
     title: 'Work & Collaboration',
-    body: 'Forty-two workstations, glass meeting rooms, manager cabins, a conference suite and a pantry, all furnished in isometric.',
+    body: 'Forty-two workstations, glass meeting rooms, manager cabins, a conference suite and a pantry — shown alone, with the storeys above and below removed from the render.',
     note: 'Select a room to move closer',
-    camera: { azimuth: 0.72, polar: 0.96, distance: 31, target: [0, 0, 0] },
+    camera: { azimuth: 0.82, polar: 0.93, distance: 38, target: [0, 0, 0.2] },
   },
   {
     id: 'floor-2',
@@ -56,9 +61,9 @@ export const SECTIONS = [
     height: 185,
     eyebrow: '02 / Second Floor',
     title: 'Blueprint to Built',
-    body: 'The development floor begins as a technical drawing: cyan lines, dimensions and grid references. Keep scrolling and the same geometry resolves into a furnished 3D floor.',
+    body: 'The development floor begins as a technical drawing — cyan lines, dimensions and grid references — and resolves into the same geometry fully furnished. Only this level is visible.',
     note: 'Geometry, not images',
-    camera: { azimuth: 0.86, polar: 0.93, distance: 31, target: [0, 0, 0] },
+    camera: { azimuth: 0.88, polar: 0.93, distance: 38, target: [0, 0, 0.2] },
   },
   {
     id: 'floor-3',
@@ -66,10 +71,10 @@ export const SECTIONS = [
     floor: 3,
     height: 170,
     eyebrow: '03 / Third Floor',
-    title: 'Assembled in Layers',
-    body: 'The social floor separated into six construction layers: structural slab, partitions, furniture, ceiling, lighting and electrical services.',
-    note: 'Select a component',
-    camera: { azimuth: 0.78, polar: 0.9, distance: 34, target: [0, 0, 0] },
+    title: 'The Social Floor',
+    body: 'Cafeteria seating, lounges and recreation, shown alone at true elevation. Switch on Stack 04 layers in the Exploded view to fan this storey out into its six construction layers: slab, partitions, furniture, ceiling, lighting and services.',
+    note: 'Drag to orbit · Stack 04 layers in Exploded view',
+    camera: { azimuth: 0.8, polar: 0.93, distance: 38, target: [0, 0, 0.2] },
   },
   {
     id: 'floor-4',
@@ -78,9 +83,9 @@ export const SECTIONS = [
     height: 160,
     eyebrow: '04 / Fourth Floor',
     title: 'The Executive Level',
-    body: 'The dollhouse: walnut floors, warm light, glass partitions and a planted terrace. Rotate the floor to look inside.',
+    body: 'Walnut floors, warm light, glass partitions and a planted terrace open to the sky. The top storey is shown on its own — drag to orbit, zoom in, or switch on the plan cut.',
     note: 'Drag to orbit the floor',
-    camera: { azimuth: 0.95, polar: 0.92, distance: 32, target: [0, 0, 0] },
+    camera: { azimuth: 0.86, polar: 0.93, distance: 38, target: [0, 0, 0.2] },
   },
   {
     id: 'final',
@@ -89,9 +94,9 @@ export const SECTIONS = [
     height: 135,
     eyebrow: 'Complete Building',
     title: 'One Coherent Whole',
-    body: 'Five floors, one structural grid, one design language. Select any floor to explore it again.',
+    body: 'Five floors, one structural grid, one design language. Select any floor — on the model or in the list — to isolate it again.',
     note: 'Select a floor',
-    camera: { azimuth: 0.68, polar: 1.0, distance: 50, target: [0, 8.5, 0] },
+    camera: { azimuth: -0.52, polar: 1.14, distance: 52, target: [0, 7.2, 0] },
   },
 ];
 
@@ -127,9 +132,16 @@ export const CAMERA_KEYS = SECTIONS.map((s, i) => ({
 /** How far each storey lifts when fully exploded, in metres. */
 export const EXPLODE_SPREAD = 3.2;
 
-/** explode amount at each keyframe */
-export const EXPLODE_KEYS = SECTIONS.map((s) => {
-  if (s.kind === 'intro') return 0;
-  if (s.kind === 'final') return 0;
-  return 1;
-});
+/**
+ * Explode amount keyed at section midpoints:
+ *   intro 0 → explode section 1 → floor sections 0 → final 0.
+ * Floor sections must stay at 0 so that an isolated floor always sits at its
+ * true architectural elevation; only the exploded mode lifts the storeys.
+ */
+export const EXPLODE_KEYS = SECTIONS.map((s, i) => ({
+  p: SECTION_RANGES[i].mid,
+  value: s.kind === 'explode' ? 1 : 0,
+}));
+
+/** Section index by id (used by the mode switcher and scroll helpers). */
+export const sectionIndex = (id) => SECTIONS.findIndex((s) => s.id === id);

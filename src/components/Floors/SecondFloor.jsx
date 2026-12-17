@@ -7,8 +7,8 @@ import { BUILDING, FLOORS } from '../../config/buildingConfig';
 import { scrollState, useExperience } from '../../store/useExperience';
 import { damp, smoothstep } from '../../lib/math';
 
-const BLUE = new THREE.Color('#163e5e');
-const CYAN = new THREE.Color('#5ab7e8');
+const BLUE = new THREE.Color('#34506a');
+const CYAN = new THREE.Color('#8fb6cc');
 
 function blueprintGeometry(floor) {
   const pts = [];
@@ -92,7 +92,7 @@ export default function SecondFloor() {
       <lineSegments geometry={bpGeo}>
         <lineBasicMaterial
           ref={lineMat}
-          color="#7fd6ff"
+          color="#a3c6d6"
           transparent
           opacity={0.9}
           depthWrite={false}
