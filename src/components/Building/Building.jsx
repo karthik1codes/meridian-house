@@ -22,43 +22,131 @@ function useRoof() {
       ]),
     [],
   );
+  // Metal roofscape: coping, penthouse cladding, plant frames, vents, drains.
+  const metal = useMemo(() => {
+    const m = [];
+    const P = BUILDING.parapet;
+    const W = BUILDING.width;
+    const D = BUILDING.depth;
+    // parapet coping cap
+    m.push(boxAt([W + 0.1, 0.07, 0.46], [0, P + 0.035, D / 2]));
+    m.push(boxAt([W + 0.1, 0.07, 0.46], [0, P + 0.035, -D / 2]));
+    m.push(boxAt([0.46, 0.07, D + 0.1], [W / 2, P + 0.035, 0]));
+    m.push(boxAt([0.46, 0.07, D + 0.1], [-W / 2, P + 0.035, 0]));
+    // lift / stair overrun cladding bands and door
+    for (const y of [0.35, 2.45]) m.push(boxAt([5.5, 0.1, 3.3], [1.9, y, 0.6]));
+    m.push(boxAt([0.9, 2.1, 0.06], [1.9, 1.15, 2.22]));
+    m.push(boxAt([0.7, 0.05, 0.08], [1.9, 2.1, 2.24]));
+    // AHU frames / vents / drains
+    for (const x of [-8.7, -7.3]) m.push(boxAt([0.08, 1.0, 1.6], [x, 0.6, -5.6]));
+    m.push(boxAt([0.7, 0.05, 0.7], [3.4, 0.62, -6.0]));
+    for (const [x, z] of [[-12.5, -7.5], [12.5, -7.5], [-12.5, 7.5], [12.5, 7.5]]) {
+      m.push(boxAt([0.22, 0.1, 0.22], [x, 0.06, z]));
+    }
+    // solar array frame
+    for (let i = 0; i < 3; i++) {
+      m.push(boxAt([6.0, 0.05, 0.06], [8.6, 0.5, -5.2 + i * 2.1]));
+    }
+    return merge(m);
+  }, []);
+  // HVAC / plant bodies and roof pavilion walls.
+  const equip = useMemo(() => {
+    const e = [];
+    e.push(boxAt([3.4, 0.18, 1.7], [-8, 0.09, -5.6])); // plinth
+    e.push(boxAt([3.2, 1.15, 1.5], [-8, 0.75, -5.6])); // AHU body
+    e.push(boxAt([1.9, 0.8, 1.2], [-4.6, 0.55, -6.4], [0, 0.25, 0])); // second unit
+    e.push(boxAt([5.5, 2.8, 3.3], [1.9, 1.4, 0.6])); // overrun volume
+    e.push(boxAt([0.55, 0.75, 0.55], [5.6, 0.38, -6.2])); // vent stack
+    e.push(boxAt([0.4, 0.5, 0.4], [1.2, 0.25, -7.6]));
+    e.push(boxAt([0.9, 0.25, 0.6], [-11.6, 0.13, 4.4])); // skylight curb
+    return merge(e);
+  }, []);
+  // Roof planting along the north parapet.
+  const green = useMemo(() => {
+    const g = [];
+    g.push(boxAt([7.0, 0.42, 0.8], [-4, 0.21, -8.6]));
+    for (let i = 0; i < 12; i++) {
+      const x = -7.2 + i * 0.6;
+      g.push(boxAt([0.5, 0.4, 0.5], [x, 0.62, -8.6], [0, i * 0.7, 0]));
+    }
+    return merge(g);
+  }, []);
+  // Solar panels (tilted).
+  const solar = useMemo(() => {
+    const s = [];
+    for (let i = 0; i < 3; i++) {
+      s.push(boxAt([5.8, 0.05, 1.8], [8.6, 0.62, -5.2 + i * 2.1], [-0.34, 0, 0]));
+    }
+    return merge(s);
+  }, []);
   useEffect(() => () => {
     geo.dispose();
     parapet?.dispose();
-  }, [geo, parapet]);
-  return { geo, parapet };
+    metal?.dispose();
+    equip?.dispose();
+    green?.dispose();
+    solar?.dispose();
+  }, [geo, parapet, metal, equip, green, solar]);
+  return { geo, parapet, metal, equip, green, solar };
 }
 
 function Roof() {
-  const { geo, parapet } = useRoof();
-  const matRef = useRef();
+  const { geo, parapet, metal, equip, green, solar } = useRoof();
   const groupRef = useRef();
   const opacity = useRef(1);
+  const matsRef = useRef([]);
 
   useFrame((_, dt) => {
     const hidden = Math.max(scrollState.explode, scrollState.focusAmount);
     opacity.current = damp(opacity.current, 1 - hidden, 6, Math.min(dt, 0.1));
-    if (matRef.current) {
-      matRef.current.opacity = opacity.current;
-      matRef.current.transparent = opacity.current < 0.99;
+    const o = opacity.current;
+    for (const m of matsRef.current) {
+      m.opacity = o;
+      m.transparent = o < 0.99;
     }
-    if (groupRef.current) groupRef.current.visible = opacity.current > 0.02;
+    if (groupRef.current) groupRef.current.visible = o > 0.02;
   });
+
+  const register = (m) => {
+    if (m && !matsRef.current.includes(m)) matsRef.current.push(m);
+  };
 
   return (
     <group ref={groupRef} position={[0, BUILDING.floors * BUILDING.floorHeight, 0]}>
       <mesh geometry={geo} castShadow receiveShadow>
-        <meshStandardMaterial ref={matRef} color="#d7d2c8" roughness={0.9} transparent opacity={1} />
+        <meshStandardMaterial
+          ref={register}
+          color="#9a958b"
+          roughness={0.95}
+          transparent
+          opacity={1}
+        />
       </mesh>
       {parapet && (
         <mesh geometry={parapet} castShadow>
-          <meshStandardMaterial color="#ded9d0" roughness={0.9} transparent opacity={0.95} />
+          <meshStandardMaterial ref={register} color="#d6d0c5" roughness={0.85} transparent opacity={0.95} />
         </mesh>
       )}
-      <mesh position={[0, 0.6, 0]}>
-        <boxGeometry args={[4.5, 1.2, 3.2]} />
-        <meshStandardMaterial color="#cfcac0" roughness={0.9} />
-      </mesh>
+      {metal && (
+        <mesh geometry={metal} castShadow>
+          <meshStandardMaterial ref={register} color="#33373a" roughness={0.4} metalness={0.75} transparent opacity={1} />
+        </mesh>
+      )}
+      {equip && (
+        <mesh geometry={equip} castShadow receiveShadow>
+          <meshStandardMaterial ref={register} color="#b9b8b2" roughness={0.55} metalness={0.35} transparent opacity={1} />
+        </mesh>
+      )}
+      {green && (
+        <mesh geometry={green} castShadow>
+          <meshStandardMaterial ref={register} color="#5c6b4a" roughness={0.95} transparent opacity={1} />
+        </mesh>
+      )}
+      {solar && (
+        <mesh geometry={solar} castShadow>
+          <meshStandardMaterial ref={register} color="#1d2734" roughness={0.22} metalness={0.6} transparent opacity={1} />
+        </mesh>
+      )}
     </group>
   );
 }

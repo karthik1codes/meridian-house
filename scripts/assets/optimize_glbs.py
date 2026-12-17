@@ -44,6 +44,11 @@ TARGETS = {
     "pendant-light": 3000, "ceiling-light": 2500, "wall-clock": 3500, "wall-art": 2000,
     "wall-dustbin": 3500, "outdoor-bench": 6000, "water-dispenser": 5000,
     "interior-door": 5000, "column": 2500, "projector": 10000, "printer": 14000,
+    # 2026-12 batch: remaining 10 assets
+    "conference-table": 12000, "reception-desk": 12000, "workstation-2p": 10000,
+    "dining-table": 10000, "office-desk": 8000, "landscape-tree": 8000,
+    "glass-partition": 6000, "window-panel": 5000, "water-bottle-station": 5000,
+    "desktop-pc": 4000,
 }
 
 

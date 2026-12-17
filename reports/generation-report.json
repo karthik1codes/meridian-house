@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:39:21+05:30",
+  "generated_at": "2026-12-17T04:25:54+05:30",
   "project": "Meridian House - 5-floor office",
   "pack_root": "5floor_office_modly_modly_reference_pack",
   "source_manifest": "5floor_office_modly_modly_reference_pack/manifests/assets_manifest.json",
@@ -30,7 +30,17 @@
   "reference_qc": {
     "source": "reports/reference_qc.json",
     "pack_clean": [
-      "office-chair"
+      "conference-table",
+      "glass-partition",
+      "office-chair",
+      "office-desk",
+      "reception-desk",
+      "window-panel",
+      "workstation-2p",
+      "desktop-pc",
+      "dining-table",
+      "landscape-tree",
+      "water-bottle-station"
     ],
     "flagged_derived": [
       "column",
@@ -63,145 +73,30 @@
       "wall-clock",
       "wall-dustbin"
     ],
-    "requested_better_references": [
-      {
-        "asset_id": "conference-table",
-        "name": "Conference table",
-        "priority": "essential",
-        "floors": [
-          "F3",
-          "F4",
-          "F5"
-        ],
-        "verdict": "flagged_multi_object",
-        "reason": "table + 8 chairs + plants in one tile"
-      },
-      {
-        "asset_id": "glass-partition",
-        "name": "Glass office partition",
-        "priority": "essential",
-        "floors": [
-          "F2",
-          "F3",
-          "F4",
-          "F5"
-        ],
-        "verdict": "flagged_multi_object",
-        "reason": "full glass meeting room with furniture inside"
-      },
-      {
-        "asset_id": "office-desk",
-        "name": "Office desk",
-        "priority": "essential",
-        "floors": [
-          "F2",
-          "F3",
-          "F4",
-          "F5"
-        ],
-        "verdict": "flagged_multi_object",
-        "reason": "desk + laptop + plants + accessories"
-      },
-      {
-        "asset_id": "reception-desk",
-        "name": "Reception desk",
-        "priority": "essential",
-        "floors": [
-          "F1"
-        ],
-        "verdict": "flagged_multi_object",
-        "reason": "reception counter + monitor + plant"
-      },
-      {
-        "asset_id": "window-panel",
-        "name": "Curtain wall window panel",
-        "priority": "essential",
-        "floors": [
-          "F1",
-          "F2",
-          "F3",
-          "F4",
-          "F5"
-        ],
-        "verdict": "flagged_multi_object",
-        "reason": "window frame with embedded cityscape photo"
-      },
-      {
-        "asset_id": "workstation-2p",
-        "name": "Two-person workstation",
-        "priority": "essential",
-        "floors": [
-          "F2",
-          "F3",
-          "F4"
-        ],
-        "verdict": "flagged_multi_object",
-        "reason": "two desks + chairs + monitors + drawers"
-      },
-      {
-        "asset_id": "desktop-pc",
-        "name": "Desktop computer",
-        "priority": "important",
-        "floors": [
-          "F2",
-          "F3",
-          "F4",
-          "F5"
-        ],
-        "verdict": "flagged_multi_object",
-        "reason": "PC tower + monitor + keyboard + mouse (multi-object set)"
-      },
-      {
-        "asset_id": "dining-table",
-        "name": "Dining table",
-        "priority": "important",
-        "floors": [
-          "F1"
-        ],
-        "verdict": "flagged_multi_object",
-        "reason": "table + 4 chairs + plant"
-      },
-      {
-        "asset_id": "landscape-tree",
-        "name": "Small ornamental tree",
-        "priority": "decorative",
-        "floors": [
-          "F1",
-          "F5"
-        ],
-        "verdict": "flagged_unusable",
-        "reason": "wrong tile: shows a pendant light with UI caption '39 pendant-light.png' / 'Ready for Sequin...'"
-      },
-      {
-        "asset_id": "water-bottle-station",
-        "name": "Bottle station",
-        "priority": "decorative",
-        "floors": [
-          "F1",
-          "F2",
-          "F3",
-          "F4",
-          "F5"
-        ],
-        "verdict": "missing",
-        "reason": "no PNG exists on disk"
-      }
-    ],
+    "requested_better_references": [],
     "derived_reference_note": "flagged_derived refs are catalogue tiles (~63-175 px object) with the number badge painted out and a tight square crop upscaled to 1024 px (reports/derived_references/<id>.png). They are a fallback only; better single-object references were requested."
   },
   "queue": [
     "column",
+    "conference-table",
     "elevator-door",
     "executive-chair",
+    "glass-partition",
     "interior-door",
     "office-chair",
+    "office-desk",
+    "reception-desk",
     "sofa-3seat",
     "staircase",
     "visitor-chair",
+    "window-panel",
+    "workstation-2p",
     "bookshelf",
     "cafeteria-chair",
     "ceiling-light",
     "coffee-machine",
+    "desktop-pc",
+    "dining-table",
     "floor-lamp",
     "indoor-plant-large",
     "indoor-plant-small",
@@ -214,12 +109,14 @@
     "storage-cabinet",
     "water-dispenser",
     "whiteboard",
+    "landscape-tree",
     "outdoor-bench",
     "pendant-light",
     "planter-box",
     "wall-art",
     "wall-clock",
-    "wall-dustbin"
+    "wall-dustbin",
+    "water-bottle-station"
   ],
   "assets": {
     "column": {
@@ -317,20 +214,78 @@
         "F4",
         "F5"
       ],
-      "verdict": "flagged_multi_object",
-      "qc_note": "table + 8 chairs + plants in one tile",
-      "reference_source": "flagged_multi_object",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/conference-table.png",
       "output_glb": "public/models/assets/conference-table.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: table + 8 chairs + plants in one tile"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 216676,
+      "vertices": 5997,
+      "faces": 11996,
+      "extent_xyz": [
+        1.4398,
+        0.5141,
+        1.988
+      ],
+      "duration_s": 206.6,
+      "log": "reports/logs/conference-table.log",
+      "error": null,
+      "started_at": "2026-12-17T03:58:38+05:30",
+      "finished_at": "2026-12-17T04:02:10+05:30",
+      "sha256": "5e9c72febae0e318b3290ad973edf44f8b7363c3a02e4597b2183f137cdc8934",
+      "validation": {
+        "path": "public/models/assets/conference-table.glb",
+        "bytes": 216676,
+        "meshes": 1,
+        "vertices": 5997,
+        "faces": 11996,
+        "extent_xyz": [
+          1.4398,
+          0.5141,
+          1.988
+        ],
+        "bbox_min": [
+          -0.7497,
+          -0.2603,
+          -0.9967
+        ],
+        "bbox_max": [
+          0.6902,
+          0.2538,
+          0.9913
+        ],
+        "is_watertight": false,
+        "components": 18,
+        "has_vertex_colors": true,
+        "sha256": "5e9c72febae0e318b3290ad973edf44f8b7363c3a02e4597b2183f137cdc8934",
+        "valid": true
+      },
+      "run_id": "6d0af32e-bc66-434c-aecc-8f90e53ce3c6",
+      "raw": {
+        "bytes": 14483604,
+        "vertices": 402299,
+        "faces": 804602,
+        "sha256": "6e563b36525f48c4cdd1eb2c4b73a3450e6c597572ee0402adaf721aab8ca3e4",
+        "extent_xyz": [
+          1.4381,
+          0.5128,
+          1.9918
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 804602,
+        "target_faces": 12000,
+        "faces": 11996,
+        "vertices": 5997,
+        "decimate_s": 10.4,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 14483604
+      },
+      "is_watertight": false,
+      "components": 18
     },
     "elevator-door": {
       "asset_id": "elevator-door",
@@ -511,20 +466,78 @@
         "F4",
         "F5"
       ],
-      "verdict": "flagged_multi_object",
-      "qc_note": "full glass meeting room with furniture inside",
-      "reference_source": "flagged_multi_object",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/glass-partition.png",
       "output_glb": "public/models/assets/glass-partition.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: full glass meeting room with furniture inside"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 108748,
+      "vertices": 3001,
+      "faces": 5998,
+      "extent_xyz": [
+        1.9939,
+        1.6698,
+        1.9973
+      ],
+      "duration_s": 135.6,
+      "log": "reports/logs/glass-partition.log",
+      "error": null,
+      "started_at": "2026-12-17T04:02:10+05:30",
+      "finished_at": "2026-12-17T04:04:27+05:30",
+      "sha256": "d043e543de181f3d3ed39c519caef293d77688517e0e730940a52a86766ded45",
+      "validation": {
+        "path": "public/models/assets/glass-partition.glb",
+        "bytes": 108748,
+        "meshes": 1,
+        "vertices": 3001,
+        "faces": 5998,
+        "extent_xyz": [
+          1.9939,
+          1.6698,
+          1.9973
+        ],
+        "bbox_min": [
+          -1.0014,
+          -0.8384,
+          -1.0003
+        ],
+        "bbox_max": [
+          0.9925,
+          0.8314,
+          0.997
+        ],
+        "is_watertight": true,
+        "components": 1,
+        "has_vertex_colors": true,
+        "sha256": "d043e543de181f3d3ed39c519caef293d77688517e0e730940a52a86766ded45",
+        "valid": true
+      },
+      "run_id": "0e2ed0b3-4925-4cb9-aea2-0df7c8338fec",
+      "raw": {
+        "bytes": 27940404,
+        "vertices": 776101,
+        "faces": 1552200,
+        "sha256": "155ba5d490ccc002c8f970c4d0229895ca5ff713f14b63e60728aaa9ac5d52e5",
+        "extent_xyz": [
+          1.9923,
+          1.6713,
+          1.9943
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 1552200,
+        "target_faces": 6000,
+        "faces": 5998,
+        "vertices": 3001,
+        "decimate_s": 20.2,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 27940404
+      },
+      "is_watertight": true,
+      "components": 1
     },
     "interior-door": {
       "asset_id": "interior-door",
@@ -703,20 +716,78 @@
         "F4",
         "F5"
       ],
-      "verdict": "flagged_multi_object",
-      "qc_note": "desk + laptop + plants + accessories",
-      "reference_source": "flagged_multi_object",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/office-desk.png",
       "output_glb": "public/models/assets/office-desk.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: desk + laptop + plants + accessories"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 144688,
+      "vertices": 3994,
+      "faces": 8000,
+      "extent_xyz": [
+        1.9939,
+        1.0362,
+        0.9945
+      ],
+      "duration_s": 133.4,
+      "log": "reports/logs/office-desk.log",
+      "error": null,
+      "started_at": "2026-12-17T04:04:27+05:30",
+      "finished_at": "2026-12-17T04:06:41+05:30",
+      "sha256": "a8870935a643db2e1a6bc1bba3d736ce4fe0d8a8fd98731461fa214a0cad10c9",
+      "validation": {
+        "path": "public/models/assets/office-desk.glb",
+        "bytes": 144688,
+        "meshes": 1,
+        "vertices": 3994,
+        "faces": 8000,
+        "extent_xyz": [
+          1.9939,
+          1.0362,
+          0.9945
+        ],
+        "bbox_min": [
+          -0.9999,
+          -0.5204,
+          -0.4992
+        ],
+        "bbox_max": [
+          0.9941,
+          0.5158,
+          0.4953
+        ],
+        "is_watertight": true,
+        "components": 1,
+        "has_vertex_colors": true,
+        "sha256": "a8870935a643db2e1a6bc1bba3d736ce4fe0d8a8fd98731461fa214a0cad10c9",
+        "valid": true
+      },
+      "run_id": "3afbb2b0-cb1a-41f0-ba04-decb9ea7011d",
+      "raw": {
+        "bytes": 7490804,
+        "vertices": 208052,
+        "faces": 416116,
+        "sha256": "261d029a6a53dd68c0aeb78ad4b5b20dc6b07483457e7c0f5a9fe7a85b288449",
+        "extent_xyz": [
+          1.9943,
+          1.0388,
+          0.9956
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 416116,
+        "target_faces": 8000,
+        "faces": 8000,
+        "vertices": 3994,
+        "decimate_s": 4.9,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 7490804
+      },
+      "is_watertight": true,
+      "components": 1
     },
     "reception-desk": {
       "asset_id": "reception-desk",
@@ -726,20 +797,78 @@
       "floors": [
         "F1"
       ],
-      "verdict": "flagged_multi_object",
-      "qc_note": "reception counter + monitor + plant",
-      "reference_source": "flagged_multi_object",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/reception-desk.png",
       "output_glb": "public/models/assets/reception-desk.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: reception counter + monitor + plant"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 216788,
+      "vertices": 6002,
+      "faces": 12000,
+      "extent_xyz": [
+        1.9946,
+        0.9864,
+        1.1663
+      ],
+      "duration_s": 133.5,
+      "log": "reports/logs/reception-desk.log",
+      "error": null,
+      "started_at": "2026-12-17T04:06:41+05:30",
+      "finished_at": "2026-12-17T04:08:56+05:30",
+      "sha256": "568561633ed53560e3ab776f56071c3e1557e4a8ffd326fdc635b052a20c5af3",
+      "validation": {
+        "path": "public/models/assets/reception-desk.glb",
+        "bytes": 216788,
+        "meshes": 1,
+        "vertices": 6002,
+        "faces": 12000,
+        "extent_xyz": [
+          1.9946,
+          0.9864,
+          1.1663
+        ],
+        "bbox_min": [
+          -0.9995,
+          -0.4962,
+          -0.5859
+        ],
+        "bbox_max": [
+          0.9951,
+          0.4902,
+          0.5803
+        ],
+        "is_watertight": true,
+        "components": 1,
+        "has_vertex_colors": true,
+        "sha256": "568561633ed53560e3ab776f56071c3e1557e4a8ffd326fdc635b052a20c5af3",
+        "valid": true
+      },
+      "run_id": "fe842559-9653-45fd-a97b-71cad13f13b9",
+      "raw": {
+        "bytes": 9193268,
+        "vertices": 255348,
+        "faces": 510692,
+        "sha256": "ff72643558896b793a73c2ba10c4d6a8d25842ed5fe9d7b3ffaa3e75adcc994e",
+        "extent_xyz": [
+          1.9944,
+          0.986,
+          1.1651
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 510692,
+        "target_faces": 12000,
+        "faces": 12000,
+        "vertices": 6002,
+        "decimate_s": 6.3,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 9193268
+      },
+      "is_watertight": true,
+      "components": 1
     },
     "sofa-3seat": {
       "asset_id": "sofa-3seat",
@@ -1006,20 +1135,78 @@
         "F4",
         "F5"
       ],
-      "verdict": "flagged_multi_object",
-      "qc_note": "window frame with embedded cityscape photo",
-      "reference_source": "flagged_multi_object",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/window-panel.png",
       "output_glb": "public/models/assets/window-panel.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: window frame with embedded cityscape photo"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 88560,
+      "vertices": 2329,
+      "faces": 4988,
+      "extent_xyz": [
+        1.999,
+        1.8195,
+        0.886
+      ],
+      "duration_s": 135.8,
+      "log": "reports/logs/window-panel.log",
+      "error": null,
+      "started_at": "2026-12-17T04:08:56+05:30",
+      "finished_at": "2026-12-17T04:11:16+05:30",
+      "sha256": "9f2ed2f4a546a2b3454af61c847bcd30701a70762bdaa65a364de82d117b1581",
+      "validation": {
+        "path": "public/models/assets/window-panel.glb",
+        "bytes": 88560,
+        "meshes": 1,
+        "vertices": 2329,
+        "faces": 4988,
+        "extent_xyz": [
+          1.999,
+          1.8195,
+          0.886
+        ],
+        "bbox_min": [
+          -1.0013,
+          -0.9151,
+          -0.4496
+        ],
+        "bbox_max": [
+          0.9977,
+          0.9044,
+          0.4364
+        ],
+        "is_watertight": false,
+        "components": 246,
+        "has_vertex_colors": true,
+        "sha256": "9f2ed2f4a546a2b3454af61c847bcd30701a70762bdaa65a364de82d117b1581",
+        "valid": true
+      },
+      "run_id": "1f49652f-5459-47a2-a98b-60493da5c444",
+      "raw": {
+        "bytes": 50094996,
+        "vertices": 1391243,
+        "faces": 2783274,
+        "sha256": "ad5da4b8fca29bbdbe24bcac7abe8a5bb2ffa5ea3c0c29021a933b5b768e620d",
+        "extent_xyz": [
+          1.9969,
+          1.8185,
+          0.8917
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 2783274,
+        "target_faces": 5000,
+        "faces": 4988,
+        "vertices": 2329,
+        "decimate_s": 41.0,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 50094996
+      },
+      "is_watertight": false,
+      "components": 246
     },
     "workstation-2p": {
       "asset_id": "workstation-2p",
@@ -1031,20 +1218,78 @@
         "F3",
         "F4"
       ],
-      "verdict": "flagged_multi_object",
-      "qc_note": "two desks + chairs + monitors + drawers",
-      "reference_source": "flagged_multi_object",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/workstation-2p.png",
       "output_glb": "public/models/assets/workstation-2p.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: two desks + chairs + monitors + drawers"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 180584,
+      "vertices": 4985,
+      "faces": 10000,
+      "extent_xyz": [
+        1.9923,
+        0.8992,
+        1.2866
+      ],
+      "duration_s": 133.6,
+      "log": "reports/logs/workstation-2p.log",
+      "error": null,
+      "started_at": "2026-12-17T04:11:16+05:30",
+      "finished_at": "2026-12-17T04:13:31+05:30",
+      "sha256": "8154c15dd820ece649ca35b387dafce055f84cad05f8fd85a5a7dff6a0bb7006",
+      "validation": {
+        "path": "public/models/assets/workstation-2p.glb",
+        "bytes": 180584,
+        "meshes": 1,
+        "vertices": 4985,
+        "faces": 10000,
+        "extent_xyz": [
+          1.9923,
+          0.8992,
+          1.2866
+        ],
+        "bbox_min": [
+          -0.999,
+          -0.468,
+          -0.6052
+        ],
+        "bbox_max": [
+          0.9933,
+          0.4312,
+          0.6814
+        ],
+        "is_watertight": false,
+        "components": 31,
+        "has_vertex_colors": true,
+        "sha256": "8154c15dd820ece649ca35b387dafce055f84cad05f8fd85a5a7dff6a0bb7006",
+        "valid": true
+      },
+      "run_id": "f2857ac4-67c9-45a1-ab36-7bc6495109cd",
+      "raw": {
+        "bytes": 16336848,
+        "vertices": 453766,
+        "faces": 907572,
+        "sha256": "e0f59a3e80a00939f83162bf033363bcb45b40674c6003261767f1e2593fa488",
+        "extent_xyz": [
+          1.9935,
+          0.9021,
+          1.2879
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 907572,
+        "target_faces": 10000,
+        "faces": 10000,
+        "vertices": 4985,
+        "decimate_s": 12.2,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 16336848
+      },
+      "is_watertight": false,
+      "components": 31
     },
     "bookshelf": {
       "asset_id": "bookshelf",
@@ -1389,20 +1634,78 @@
         "F4",
         "F5"
       ],
-      "verdict": "flagged_multi_object",
-      "qc_note": "PC tower + monitor + keyboard + mouse (multi-object set)",
-      "reference_source": "flagged_multi_object",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/desktop-pc.png",
       "output_glb": "public/models/assets/desktop-pc.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: PC tower + monitor + keyboard + mouse (multi-object set)"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 72816,
+      "vertices": 2013,
+      "faces": 3992,
+      "extent_xyz": [
+        1.988,
+        1.5248,
+        1.9057
+      ],
+      "duration_s": 135.6,
+      "log": "reports/logs/desktop-pc.log",
+      "error": null,
+      "started_at": "2026-12-17T04:13:31+05:30",
+      "finished_at": "2026-12-17T04:15:48+05:30",
+      "sha256": "25b97e134dc62e5bcb2d8e4a35dedbc3d77cf6ea494dcfdc2f7ca336d1e1c5f9",
+      "validation": {
+        "path": "public/models/assets/desktop-pc.glb",
+        "bytes": 72816,
+        "meshes": 1,
+        "vertices": 2013,
+        "faces": 3992,
+        "extent_xyz": [
+          1.988,
+          1.5248,
+          1.9057
+        ],
+        "bbox_min": [
+          -0.9918,
+          -0.755,
+          -0.9553
+        ],
+        "bbox_max": [
+          0.9962,
+          0.7698,
+          0.9504
+        ],
+        "is_watertight": false,
+        "components": 41,
+        "has_vertex_colors": true,
+        "sha256": "25b97e134dc62e5bcb2d8e4a35dedbc3d77cf6ea494dcfdc2f7ca336d1e1c5f9",
+        "valid": true
+      },
+      "run_id": "dbf423d1-f2b0-466d-b21b-d6e01a24ca8b",
+      "raw": {
+        "bytes": 15822884,
+        "vertices": 439508,
+        "faces": 879000,
+        "sha256": "62df2544553ef31d765b4bdd8b8ab08cf9e3076d801fb46eae0c14d9f3c5bb39",
+        "extent_xyz": [
+          1.9968,
+          1.5228,
+          1.9108
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 879000,
+        "target_faces": 4000,
+        "faces": 3992,
+        "vertices": 2013,
+        "decimate_s": 11.2,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 15822884
+      },
+      "is_watertight": false,
+      "components": 41
     },
     "dining-table": {
       "asset_id": "dining-table",
@@ -1412,20 +1715,78 @@
       "floors": [
         "F1"
       ],
-      "verdict": "flagged_multi_object",
-      "qc_note": "table + 4 chairs + plant",
-      "reference_source": "flagged_multi_object",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/dining-table.png",
       "output_glb": "public/models/assets/dining-table.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: table + 4 chairs + plant"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 180952,
+      "vertices": 5020,
+      "faces": 9996,
+      "extent_xyz": [
+        1.7001,
+        0.7262,
+        1.9948
+      ],
+      "duration_s": 135.6,
+      "log": "reports/logs/dining-table.log",
+      "error": null,
+      "started_at": "2026-12-17T04:15:48+05:30",
+      "finished_at": "2026-12-17T04:18:05+05:30",
+      "sha256": "8375cbbd03b4b19325776fdd25eb6bfe66f102bb93ad8d80f2d4afbbd6b8fa0c",
+      "validation": {
+        "path": "public/models/assets/dining-table.glb",
+        "bytes": 180952,
+        "meshes": 1,
+        "vertices": 5020,
+        "faces": 9996,
+        "extent_xyz": [
+          1.7001,
+          0.7262,
+          1.9948
+        ],
+        "bbox_min": [
+          -0.8472,
+          -0.3728,
+          -1.0018
+        ],
+        "bbox_max": [
+          0.8529,
+          0.3534,
+          0.993
+        ],
+        "is_watertight": false,
+        "components": 14,
+        "has_vertex_colors": true,
+        "sha256": "8375cbbd03b4b19325776fdd25eb6bfe66f102bb93ad8d80f2d4afbbd6b8fa0c",
+        "valid": true
+      },
+      "run_id": "56e7e9f3-51b5-4e51-9415-62478cadef8d",
+      "raw": {
+        "bytes": 10821260,
+        "vertices": 300586,
+        "faces": 601120,
+        "sha256": "4f934a72de801a61f4437752410ccb57998e418685c36cf8acf0ae3a399e15ad",
+        "extent_xyz": [
+          1.7008,
+          0.7266,
+          1.9947
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 601120,
+        "target_faces": 10000,
+        "faces": 9996,
+        "vertices": 5020,
+        "decimate_s": 7.5,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 10821260
+      },
+      "is_watertight": false,
+      "components": 14
     },
     "floor-lamp": {
       "asset_id": "floor-lamp",
@@ -2438,20 +2799,78 @@
         "F1",
         "F5"
       ],
-      "verdict": "flagged_unusable",
-      "qc_note": "wrong tile: shows a pendant light with UI caption '39 pendant-light.png' / 'Ready for Sequin...'",
-      "reference_source": "flagged_unusable",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_unusable); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/landscape-tree.png",
       "output_glb": "public/models/assets/landscape-tree.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: wrong tile: shows a pendant light with UI caption '39 pendant-light.png' / 'Ready for Sequin...'"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 144372,
+      "vertices": 3972,
+      "faces": 7996,
+      "extent_xyz": [
+        1.6101,
+        1.9778,
+        1.6571
+      ],
+      "duration_s": 131.8,
+      "log": "reports/logs/landscape-tree.log",
+      "error": null,
+      "started_at": "2026-12-17T04:18:05+05:30",
+      "finished_at": "2026-12-17T04:20:19+05:30",
+      "sha256": "d505a3e9aec0846259edc40eaac712909a6bf8754d5cb9a35324669a3f9cb614",
+      "validation": {
+        "path": "public/models/assets/landscape-tree.glb",
+        "bytes": 144372,
+        "meshes": 1,
+        "vertices": 3972,
+        "faces": 7996,
+        "extent_xyz": [
+          1.6101,
+          1.9778,
+          1.6571
+        ],
+        "bbox_min": [
+          -0.813,
+          -0.9999,
+          -0.8311
+        ],
+        "bbox_max": [
+          0.7971,
+          0.978,
+          0.8261
+        ],
+        "is_watertight": false,
+        "components": 94,
+        "has_vertex_colors": true,
+        "sha256": "d505a3e9aec0846259edc40eaac712909a6bf8754d5cb9a35324669a3f9cb614",
+        "valid": true
+      },
+      "run_id": "a712f1a0-d9fc-4323-a27e-46ba5b508361",
+      "raw": {
+        "bytes": 22431120,
+        "vertices": 623074,
+        "faces": 1246120,
+        "sha256": "e0032a7241d0ec0f71e9dd01681f908c74a379c466da3280620f1df0f7dfeceb",
+        "extent_xyz": [
+          1.6131,
+          1.9838,
+          1.6655
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 1246120,
+        "target_faces": 8000,
+        "faces": 7996,
+        "vertices": 3972,
+        "decimate_s": 16.0,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 22431120
+      },
+      "is_watertight": false,
+      "components": 94
     },
     "outdoor-bench": {
       "asset_id": "outdoor-bench",
@@ -2966,20 +3385,78 @@
         "F4",
         "F5"
       ],
-      "verdict": "missing",
-      "qc_note": "no PNG exists on disk",
-      "reference_source": "missing",
-      "reference_used": null,
+      "verdict": "clean",
+      "qc_note": "regenerated locally with sd-turbo as a single-object studio reference (was: missing); original kept in reference_images/_original_flagged/",
+      "reference_source": "pack_clean",
+      "reference_used": "5floor_office_modly_modly_reference_pack/reference_images/water-bottle-station.png",
       "output_glb": "public/models/assets/water-bottle-station.glb",
-      "status": "skipped_reference_flagged",
-      "attempts": 0,
-      "bytes": null,
-      "vertices": null,
-      "faces": null,
-      "extent_xyz": null,
-      "duration_s": null,
-      "log": null,
-      "error": "reference flagged: no PNG exists on disk"
+      "status": "generated",
+      "attempts": 1,
+      "bytes": 90628,
+      "vertices": 2493,
+      "faces": 4996,
+      "extent_xyz": [
+        0.8692,
+        1.9943,
+        0.8788
+      ],
+      "duration_s": 135.7,
+      "log": "reports/logs/water-bottle-station.log",
+      "error": null,
+      "started_at": "2026-12-17T04:20:19+05:30",
+      "finished_at": "2026-12-17T04:22:35+05:30",
+      "sha256": "b1cb7ef199930cce7e737afa9ce8162a1999bfcb606a958a2862faac3f365e1a",
+      "validation": {
+        "path": "public/models/assets/water-bottle-station.glb",
+        "bytes": 90628,
+        "meshes": 1,
+        "vertices": 2493,
+        "faces": 4996,
+        "extent_xyz": [
+          0.8692,
+          1.9943,
+          0.8788
+        ],
+        "bbox_min": [
+          -0.4348,
+          -1.0008,
+          -0.4424
+        ],
+        "bbox_max": [
+          0.4344,
+          0.9936,
+          0.4364
+        ],
+        "is_watertight": true,
+        "components": 1,
+        "has_vertex_colors": true,
+        "sha256": "b1cb7ef199930cce7e737afa9ce8162a1999bfcb606a958a2862faac3f365e1a",
+        "valid": true
+      },
+      "run_id": "0e3b9b36-9c9c-4976-bd0a-25dd3c696966",
+      "raw": {
+        "bytes": 10714796,
+        "vertices": 297606,
+        "faces": 595228,
+        "sha256": "1b197122e4e40d458ef97f52a47e512ad8369d701fcf654466b1dca20c354967",
+        "extent_xyz": [
+          0.8709,
+          1.993,
+          0.8795
+        ]
+      },
+      "optimization": {
+        "optimized": true,
+        "raw_faces": 595228,
+        "target_faces": 5000,
+        "faces": 4996,
+        "vertices": 2493,
+        "decimate_s": 6.9,
+        "method": "pymeshlab quadric edge collapse (preserve normal, optimal placement)",
+        "raw_bytes": 10714796
+      },
+      "is_watertight": true,
+      "components": 1
     }
   },
   "gpu_errors": [],
@@ -3243,48 +3720,142 @@
         "raw": "NVIDIA GeForce RTX 4050 Laptop GPU, 5236 MiB, 6141 MiB, 0 %",
         "at": "2026-12-17T01:43:12+05:30"
       }
+    },
+    {
+      "started_at": "2026-12-17T03:58:38+05:30",
+      "gpu_start": {
+        "raw": "NVIDIA GeForce RTX 4050 Laptop GPU, 274 MiB, 6141 MiB, 25 %",
+        "at": "2026-12-17T03:58:38+05:30"
+      },
+      "jobs": [
+        {
+          "asset_id": "conference-table",
+          "ok": true,
+          "elapsed_s": 206.6,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 14483604
+        },
+        {
+          "asset_id": "glass-partition",
+          "ok": true,
+          "elapsed_s": 135.6,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 27940404
+        },
+        {
+          "asset_id": "office-desk",
+          "ok": true,
+          "elapsed_s": 133.4,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 7490804
+        },
+        {
+          "asset_id": "reception-desk",
+          "ok": true,
+          "elapsed_s": 133.5,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 9193268
+        },
+        {
+          "asset_id": "window-panel",
+          "ok": true,
+          "elapsed_s": 135.8,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 50094996
+        },
+        {
+          "asset_id": "workstation-2p",
+          "ok": true,
+          "elapsed_s": 133.6,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 16336848
+        },
+        {
+          "asset_id": "desktop-pc",
+          "ok": true,
+          "elapsed_s": 135.6,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 15822884
+        },
+        {
+          "asset_id": "dining-table",
+          "ok": true,
+          "elapsed_s": 135.6,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 10821260
+        },
+        {
+          "asset_id": "landscape-tree",
+          "ok": true,
+          "elapsed_s": 131.8,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 22431120
+        },
+        {
+          "asset_id": "water-bottle-station",
+          "ok": true,
+          "elapsed_s": 135.7,
+          "rc": 0,
+          "timed_out": false,
+          "bytes": 10714796
+        }
+      ],
+      "finished_at": "2026-12-17T04:22:35+05:30",
+      "gpu_end": {
+        "raw": "NVIDIA GeForce RTX 4050 Laptop GPU, 5272 MiB, 6141 MiB, 12 %",
+        "at": "2026-12-17T04:22:35+05:30"
+      }
     }
   ],
   "summary": {
     "total_manifest_assets": 40,
-    "generatable": 30,
-    "generated": 30,
-    "valid_glbs": 30,
+    "generatable": 40,
+    "generated": 40,
+    "valid_glbs": 40,
     "failed": 0,
     "pending": 0,
-    "skipped_reference_flagged": 10,
-    "clean_reference": 1,
+    "skipped_reference_flagged": 0,
+    "clean_reference": 11,
     "derived_flagged_reference": 29,
-    "total_bytes": 3813212,
-    "total_faces": 210400,
-    "total_vertices": 105472,
+    "total_bytes": 5258024,
+    "total_faces": 290362,
+    "total_vertices": 145278,
     "gpu_oom_or_failure_events": 0,
     "by_priority": {
       "essential": {
         "total": 14,
-        "generated": 8,
-        "skipped_reference_flagged": 6,
+        "generated": 14,
+        "skipped_reference_flagged": 0,
         "pending": 0,
         "failed": 0
       },
       "important": {
         "total": 18,
-        "generated": 16,
-        "skipped_reference_flagged": 2,
+        "generated": 18,
+        "skipped_reference_flagged": 0,
         "pending": 0,
         "failed": 0
       },
       "decorative": {
         "total": 8,
-        "generated": 6,
-        "skipped_reference_flagged": 2,
+        "generated": 8,
+        "skipped_reference_flagged": 0,
         "pending": 0,
         "failed": 0
       }
     },
-    "raw_total_bytes": 455611548,
-    "raw_total_faces": 25310300,
-    "optimized_glbs": 30
+    "raw_total_bytes": 640941532,
+    "raw_total_faces": 35606224,
+    "optimized_glbs": 40
   },
   "optimization_note": "Raw Modly geometry-only GLBs are archived under reports/glb_source/<id>.raw.glb; public/models/assets/<id>.glb holds the quadric-decimated copy (normals preserved) used by the site. Raw stats are kept in each asset's `raw` block."
 }

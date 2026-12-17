@@ -318,15 +318,24 @@ export function buildRoomWalls(rooms, { wallHeight = BUILDING.wallHeight } = {})
 /* ------------------------------------------------------------------ */
 
 /**
- * One storey of curtain wall. Returns merged concrete (piers,
- * spandrels) and one glass geometry per side so the cutaway can fade
- * the facade facing the camera.
+ * One storey of curtain wall. Returns merged concrete (piers, spandrels),
+ * metal framing (mullions, fins, slab lips) and one glass geometry per side
+ * so the cutaway can fade the facade facing the camera.
+ *
+ * Design language (contemporary commercial office):
+ *  - warm light-grey stone piers at the structural bays, slim dark metal
+ *    mullions splitting each bay into two panes,
+ *  - a stone spandrel with a shadow reveal and a projecting slab-edge lip,
+ *  - a charcoal head beam with a thin metal fascia,
+ *  - glass recessed behind the fin plane so the facade reads with depth.
+ * The ground storey gets a taller, more generous lobby glazing.
  */
 export function buildFacade(floorIndex, { entrance = false } = {}) {
   const { width, depth, floorHeight } = BUILDING;
   const concrete = [];
   const glassSides = [[], [], [], []]; // s, n, e, w
   const frame = [];
+  const lobby = floorIndex === 0;
 
   const sides = [
     { id: 0, len: width, axis: 'x', fixed: depth / 2, normal: 1 },
@@ -335,65 +344,86 @@ export function buildFacade(floorIndex, { entrance = false } = {}) {
     { id: 3, len: depth, axis: 'z', fixed: -width / 2, normal: -1 },
   ];
 
+  // Storey band heights
+  const baseH = lobby ? 0.45 : 0.62; // stone spandrel at the storey base
+  const headH = 0.34; // concrete head beam
+  const glassH = floorHeight - baseH - headH - 0.1;
+
   for (const side of sides) {
     const bays = Math.round(side.len / BUILDING.grid[side.axis === 'x' ? 'x' : 'z']);
     const bayW = side.len / bays;
+    const along = (t, y, w, h, d) =>
+      side.axis === 'x' ? boxAt([w, h, d], [t, y, side.fixed]) : boxAt([d, h, w], [side.fixed, y, t]);
+
+    // Structural piers at bay lines
     for (let i = 0; i <= bays; i++) {
       const t = -side.len / 2 + i * bayW;
-      const pos =
-        side.axis === 'x' ? [t, floorHeight / 2, side.fixed] : [side.fixed, floorHeight / 2, t];
-      concrete.push(boxAt([0.5, floorHeight, 0.5], pos));
+      concrete.push(along(t, floorHeight / 2, 0.44, floorHeight, 0.62));
+      // dark metal reveal strips either side of each pier
+      for (const s of [-1, 1]) {
+        frame.push(along(t + s * 0.27, floorHeight / 2, 0.05, floorHeight - 0.2, 0.68));
+      }
     }
-    // spandrel + head beam
-    const mid =
-      side.axis === 'x' ? [0, 0.3, side.fixed] : [side.fixed, 0.3, 0];
-    const midTop =
-      side.axis === 'x' ? [0, floorHeight - 0.22, side.fixed] : [side.fixed, floorHeight - 0.22, 0];
-    concrete.push(
-      boxAt(side.axis === 'x' ? [side.len, 0.6, 0.32] : [0.32, 0.6, side.len], mid),
-    );
-    concrete.push(
-      boxAt(side.axis === 'x' ? [side.len, 0.44, 0.4] : [0.4, 0.44, side.len], midTop),
-    );
+
+    // Base spandrel (stone) + shadow reveal + projecting slab lip
+    concrete.push(along(0, baseH / 2, side.len, baseH, 0.34));
+    frame.push(along(0, baseH + 0.045, side.len, 0.09, 0.05)); // shadow gap
+    frame.push(along(0, baseH - 0.02, side.len, 0.1, 0.54)); // slab-edge lip
+    // Head beam + fascia
+    concrete.push(along(0, floorHeight - headH / 2, side.len, headH, 0.42));
+    frame.push(along(0, floorHeight - headH - 0.05, side.len, 0.1, 0.48));
 
     for (let i = 0; i < bays; i++) {
-      const t = -side.len / 2 + (i + 0.5) * bayW;
-      const isEntrance = entrance && side.id === 0 && Math.abs(t) < 4;
+      const t = -side.len / 2 + i * bayW;
+      const isEntrance = entrance && side.id === 0 && Math.abs(t) < 4.5;
       if (isEntrance) continue;
-      const glassH = floorHeight - 1.15;
-      const pos =
-        side.axis === 'x'
-          ? [t, 0.6 + glassH / 2, side.fixed]
-          : [side.fixed, 0.6 + glassH / 2, t];
-      glassSides[side.id].push(
-        boxAt(
-          side.axis === 'x' ? [bayW - 0.55, glassH, 0.05] : [0.05, glassH, bayW - 0.55],
-          pos,
-        ),
-      );
-      // horizontal transom
-      frame.push(
-        boxAt(
-          side.axis === 'x' ? [bayW - 0.55, 0.05, 0.09] : [0.09, 0.05, bayW - 0.55],
-          side.axis === 'x'
-            ? [t, floorHeight * 0.62, side.fixed]
-            : [side.fixed, floorHeight * 0.62, t],
-        ),
-      );
+      // central mullion + per-pane glass (recessed 0.12 behind the fin plane)
+      frame.push(along(t, baseH + glassH / 2 + 0.05, 0.07, glassH, 0.2));
+      const paneW = (bayW - 0.44 - 0.07) / 2 - 0.03;
+      for (const s of [-1, 1]) {
+        const cx = t + s * (paneW / 2 + 0.05);
+        glassSides[side.id].push(along(cx, baseH + glassH / 2 + 0.05, paneW, glassH, 0.05));
+      }
+      // horizontal transom on upper storeys only
+      if (!lobby) {
+        frame.push(along(t + bayW / 2 - 0.2, baseH + glassH * 0.64, bayW - 0.5, 0.05, 0.12));
+      }
     }
   }
 
   if (entrance) {
-    concrete.push(boxAt([7.4, 0.2, 2.6], [0, 3.05, depth / 2 + 1.1]));
-    concrete.push(boxAt([0.25, 3.1, 0.3], [-3.5, 1.55, depth / 2]));
-    concrete.push(boxAt([0.25, 3.1, 0.3], [3.5, 1.55, depth / 2]));
-    frame.push(boxAt([7.2, 0.1, 0.12], [0, 2.9, depth / 2]));
-    glassSides[0].push(boxAt([6.8, 2.8, 0.04], [0, 1.7, depth / 2]));
-    frame.push(boxAt([0.08, 2.9, 0.1], [0, 1.75, depth / 2]));
-    for (const x of [-2.2, 2.2]) {
-      frame.push(boxAt([0.09, 2.9, 0.11], [x, 1.75, depth / 2]));
+    // Entrance composition: deep canopy with fascia and soffit, two piers,
+    // a tall lobby glazing plane and an entrance portal with doors.
+    const zF = depth / 2;
+    // canopy
+    concrete.push(boxAt([9.4, 0.16, 3.1], [0, 3.62, zF + 1.45]));
+    frame.push(boxAt([9.4, 0.34, 0.1], [0, 3.5, zF + 3.0]));
+    frame.push(boxAt([0.1, 0.34, 3.1], [-4.65, 3.5, zF + 1.45]));
+    frame.push(boxAt([0.1, 0.34, 3.1], [4.65, 3.5, zF + 1.45]));
+    // canopy soffit light coves (metal strips)
+    for (const x of [-3.2, -1.6, 0, 1.6, 3.2]) {
+      frame.push(boxAt([0.7, 0.04, 0.16], [x, 3.52, zF + 2.4]));
     }
-    concrete.push(boxAt([9.5, 0.12, 3.4], [0, 4.1, depth / 2 + 1.5]));
+    // entrance piers
+    concrete.push(boxAt([0.42, 3.6, 0.62], [-4.45, 1.8, zF]));
+    concrete.push(boxAt([0.42, 3.6, 0.62], [4.45, 1.8, zF]));
+    // lobby glazing (tall)
+    glassSides[0].push(boxAt([8.4, 3.0, 0.04], [0, 1.75, zF]));
+    // portal frame
+    frame.push(boxAt([5.6, 0.1, 0.14], [0, 3.2, zF]));
+    frame.push(boxAt([0.1, 3.2, 0.14], [-2.8, 1.6, zF]));
+    frame.push(boxAt([0.1, 3.2, 0.14], [2.8, 1.6, zF]));
+    // door mullions
+    for (const x of [-1.4, 0, 1.4]) {
+      frame.push(boxAt([0.07, 2.5, 0.12], [x, 1.25, zF]));
+    }
+    // canopy support columns
+    for (const x of [-4.2, 4.2]) {
+      frame.push(boxAt([0.16, 3.45, 0.16], [x, 1.72, zF + 2.75]));
+    }
+    // signage band over the doors (charcoal plate + brass inlay line)
+    frame.push(boxAt([3.2, 0.46, 0.06], [0, 3.0, zF + 0.02]));
+    concrete.push(boxAt([2.9, 0.03, 0.02], [0, 2.94, zF + 0.06]));
   }
 
   return {

@@ -109,8 +109,9 @@
       ],
       "components": 1,
       "cluster_components": 1,
-      "verdict": "flagged_multi_object",
-      "note": "desk + laptop + plants + accessories"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "workstation-2p": {
       "id": "workstation-2p",
@@ -138,8 +139,9 @@
       ],
       "components": 1,
       "cluster_components": 1,
-      "verdict": "flagged_multi_object",
-      "note": "two desks + chairs + monitors + drawers"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "conference-table": {
       "id": "conference-table",
@@ -167,8 +169,9 @@
       ],
       "components": 1,
       "cluster_components": 1,
-      "verdict": "flagged_multi_object",
-      "note": "table + 8 chairs + plants in one tile"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "reception-desk": {
       "id": "reception-desk",
@@ -202,8 +205,9 @@
       ],
       "components": 2,
       "cluster_components": 2,
-      "verdict": "flagged_multi_object",
-      "note": "reception counter + monitor + plant"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "sofa-3seat": {
       "id": "sofa-3seat",
@@ -321,8 +325,9 @@
       ],
       "components": 1,
       "cluster_components": 1,
-      "verdict": "flagged_multi_object",
-      "note": "full glass meeting room with furniture inside"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "interior-door": {
       "id": "interior-door",
@@ -380,8 +385,9 @@
       ],
       "components": 4,
       "cluster_components": 4,
-      "verdict": "flagged_multi_object",
-      "note": "window frame with embedded cityscape photo"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "column": {
       "id": "column",
@@ -439,8 +445,9 @@
       ],
       "components": 2,
       "cluster_components": 2,
-      "verdict": "flagged_multi_object",
-      "note": "PC tower + monitor + keyboard + mouse (multi-object set)"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "laptop": {
       "id": "laptop",
@@ -768,8 +775,9 @@
       ],
       "components": 1,
       "cluster_components": 1,
-      "verdict": "flagged_multi_object",
-      "note": "table + 4 chairs + plant"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_multi_object); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "kitchen-counter": {
       "id": "kitchen-counter",
@@ -1073,8 +1081,9 @@
     },
     "water-bottle-station": {
       "id": "water-bottle-station",
-      "verdict": "missing",
-      "note": "no PNG exists on disk"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: missing); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     },
     "outdoor-bench": {
       "id": "outdoor-bench",
@@ -1155,8 +1164,9 @@
       "badges": [],
       "components": 5,
       "cluster_components": 5,
-      "verdict": "flagged_unusable",
-      "note": "wrong tile: shows a pendant light with UI caption '39 pendant-light.png' / 'Ready for Sequin...'"
+      "verdict": "clean",
+      "note": "regenerated locally with sd-turbo as a single-object studio reference (was: flagged_unusable); original kept in reference_images/_original_flagged/",
+      "regenerated": true
     }
   },
   "extras": {

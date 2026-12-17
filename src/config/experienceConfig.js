@@ -14,7 +14,7 @@ export const SECTIONS = [
     title: 'Explore the Architecture',
     body: 'Five floors. One connected space. Explore every detail.',
     note: 'Scroll to enter the building',
-    camera: { azimuth: 0.72, polar: 1.06, distance: 42, target: [0, 8.5, 0] },
+    camera: { azimuth: 0.72, polar: 1.14, distance: 29, target: [0, 8, 0] },
   },
   {
     id: 'explode',

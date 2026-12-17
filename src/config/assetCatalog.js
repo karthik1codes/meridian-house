@@ -175,6 +175,58 @@ export const ASSET_CATALOG = {
     file: '/models/assets/staircase.glb', fit: 'height', anchor: 'bottom', size: 3.3,
     material: 'woodOak', label: 'Staircase', category: 'architecture',
 },
+
+  /* --- 2026-12 batch: final 10 assets ----------------------------------- */
+  'conference-table': {
+    shipped: true,
+    file: '/models/assets/conference-table.glb', fit: 'width', anchor: 'bottom', size: 1.9,
+    material: 'woodOak', label: 'Conference table', category: 'furniture',
+},
+  'dining-table': {
+    shipped: true,
+    file: '/models/assets/dining-table.glb', fit: 'width', anchor: 'bottom', size: 1.6,
+    material: 'woodOak', label: 'Dining table', category: 'furniture',
+},
+  'office-desk': {
+    shipped: true,
+    file: '/models/assets/office-desk.glb', fit: 'width', anchor: 'bottom', size: 1.4,
+    material: 'woodOak', label: 'Office desk', category: 'furniture',
+},
+  'reception-desk': {
+    shipped: true,
+    file: '/models/assets/reception-desk.glb', fit: 'width', anchor: 'bottom', size: 2.6,
+    material: 'woodWalnut', label: 'Reception desk', category: 'furniture',
+},
+  'workstation-2p': {
+    shipped: true,
+    file: '/models/assets/workstation-2p.glb', fit: 'width', anchor: 'bottom', size: 2.0,
+    material: 'woodOak', label: 'Two-person workstation', category: 'furniture',
+},
+  'desktop-pc': {
+    shipped: true,
+    file: '/models/assets/desktop-pc.glb', fit: 'height', anchor: 'bottom', size: 0.42,
+    material: 'metalDark', label: 'Desktop PC', category: 'equipment',
+},
+  'water-bottle-station': {
+    shipped: true,
+    file: '/models/assets/water-bottle-station.glb', fit: 'height', anchor: 'bottom', size: 1.05,
+    material: 'plasticWhite', label: 'Water bottle station', category: 'equipment',
+},
+  'glass-partition': {
+    shipped: true,
+    file: '/models/assets/glass-partition.glb', fit: 'height', anchor: 'bottom', size: 1.9,
+    material: 'glassClear', label: 'Glass partition', category: 'decor', doubleSided: true,
+},
+  'window-panel': {
+    shipped: true,
+    file: '/models/assets/window-panel.glb', fit: 'height', anchor: 'bottom', size: 2.2,
+    material: 'glassClear', label: 'Window panel', category: 'decor', doubleSided: true,
+},
+  'landscape-tree': {
+    shipped: true,
+    file: '/models/assets/landscape-tree.glb', fit: 'height', anchor: 'bottom', size: 2.0,
+    material: 'plantFoliage', label: 'Landscape tree', category: 'decor',
+},
 };
 
 export function hasAsset(id) {

@@ -89,18 +89,18 @@ export default function AssetInstances({ placements, enabled = false, registry, 
     const fade = fadeRef?.current ?? 1;
     for (const b of batches) {
       const m = b.material;
-      m.userData.baseOpacity = 1;
-      m.userData.baseTransparent = false;
-      m.userData.baseDepthWrite = true;
+      m.userData.baseOpacity = m.opacity;
+      m.userData.baseTransparent = m.transparent;
+      m.userData.baseDepthWrite = m.depthWrite;
       m.userData.baseColor = m.color?.clone();
       m.userData.baseEmissive = m.emissive?.clone();
       m.userData.baseEmissiveIntensity = m.emissiveIntensity ?? 0;
       m.userData.baseRoughness = m.roughness;
       m.userData.cutaway = false;
       m.userData.assetId = b.asset;
-      m.opacity = fade;
-      m.transparent = fade < 0.985;
-      m.depthWrite = fade > 0.55;
+      m.opacity = m.userData.baseOpacity * fade;
+      m.transparent = m.userData.baseTransparent || fade < 0.985;
+      m.depthWrite = m.userData.baseDepthWrite && fade > 0.55;
       if (reg && !reg.includes(m)) reg.push(m);
     }
     const owned = batches.map((b) => b.material);

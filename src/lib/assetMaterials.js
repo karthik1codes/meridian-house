@@ -91,6 +91,11 @@ export const ASSET_MATERIALS = {
   },
   wallClock: { color: '#e9e4d8', roughness: 0.4, metalness: 0.1, clearcoat: 0.4, clearcoatRoughness: 0.3 },
   blackRubber: { color: '#17181a', roughness: 0.7, metalness: 0.05 },
+  glassClear: {
+    color: '#cfe3e6', roughness: 0.05, metalness: 0.12, envMapIntensity: 1.6,
+    transparent: true, opacity: 0.3, depthWrite: false,
+    clearcoat: 1, clearcoatRoughness: 0.05, ior: 1.52, specularIntensity: 1,
+  },
   plantFoliage: {
     color: '#4f7f3e', roughness: 0.78, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: '#a6d08a',
     tone: { split: [0.2, 0.3], bottom: '#d8d3c8', top: '#4f7f3e' },

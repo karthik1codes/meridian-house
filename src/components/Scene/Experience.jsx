@@ -1,10 +1,44 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment } from '@react-three/drei';
+import * as THREE from 'three';
 import Building from '../Building/Building';
 import CameraRig from '../Interactions/CameraRig';
+import Site from './Site';
 import { useExperience } from '../../store/useExperience';
 import { groundTexture } from '../../lib/textures';
+
+/**
+ * Large gradient dome behind the scene: warm haze at the horizon fading to a
+ * soft cool zenith, so the building reads against a believable sky instead of
+ * the flat page background. One draw call, no texture, fog disabled.
+ */
+function Sky() {
+  const geo = useMemo(() => {
+    const g = new THREE.SphereGeometry(190, 32, 16);
+    const pos = g.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+    const zenith = new THREE.Color('#b7c9d6');
+    const horizon = new THREE.Color('#efe9dd');
+    const c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i) / 190;
+      const t = THREE.MathUtils.smoothstep(Math.max(0, y), 0, 0.55);
+      c.copy(horizon).lerp(zenith, t);
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    return g;
+  }, []);
+  useEffect(() => () => geo.dispose(), [geo]);
+  return (
+    <mesh geometry={geo} renderOrder={-1}>
+      <meshBasicMaterial vertexColors side={THREE.BackSide} fog={false} depthWrite={false} />
+    </mesh>
+  );
+}
 
 function Ready() {
   const count = useRef(0);
@@ -38,7 +72,8 @@ export default function Experience() {
 
   return (
     <>
-      <fog attach="fog" args={['#f0ede6', 110, 260]} />
+      <fog attach="fog" args={['#eae4d8', 110, 260]} />
+      <Sky />
 
       <hemisphereLight args={['#fdfaf3', '#a9a294', 0.12]} />
       <ambientLight intensity={0.03} />
@@ -73,10 +108,7 @@ export default function Experience() {
         <meshStandardMaterial map={groundMap} color="#6f695f" roughness={1} />
       </mesh>
 
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0.002, 0]} receiveShadow>
-        <planeGeometry args={[36, 26]} />
-        <meshStandardMaterial color="#8d8578" roughness={0.95} />
-      </mesh>
+      <Site />
 
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.005, 0]} receiveShadow>
         <planeGeometry args={[120, 120]} />
