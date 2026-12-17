@@ -64,19 +64,35 @@ export default function SecondFloor() {
 
   useFrame((_, dt) => {
     const inSection = activeSection === 4;
+    // When inside the "Blueprint to Built" section, r scrolls from 0 to 1;
+    // otherwise target 1 so materials snap to their base colors immediately.
     const target = inSection ? smoothstep(0.28, 0.8, scrollState.local) : 1;
     reveal.current = damp(reveal.current, target, 4.5, Math.min(dt, 0.1));
     const r = reveal.current;
 
     for (const m of registryRef.current) {
       if (!m.userData.baseColor || m.userData.baseOpacity === 0) continue;
-      m.color.copy(BLUE).lerp(m.userData.baseColor, r);
-      if (m.userData.baseEmissive) {
-        m.emissive.copy(CYAN).lerp(m.userData.baseEmissive, r);
-        m.emissiveIntensity = (1 - r) * 0.22 + m.userData.baseEmissiveIntensity * r;
-      }
-      if (m.roughness !== undefined && m.userData.baseRoughness !== undefined) {
-        m.roughness = 0.5 * (1 - r) + m.userData.baseRoughness * r;
+      if (inSection) {
+        // Blueprint phase: blend from base color toward the ink-blue palette.
+        m.color.copy(BLUE).lerp(m.userData.baseColor, r);
+        if (m.userData.baseEmissive) {
+          m.emissive.copy(CYAN).lerp(m.userData.baseEmissive, r);
+          m.emissiveIntensity = (1 - r) * 0.22 + m.userData.baseEmissiveIntensity * r;
+        }
+        if (m.roughness !== undefined && m.userData.baseRoughness !== undefined) {
+          m.roughness = 0.5 * (1 - r) + m.userData.baseRoughness * r;
+        }
+      } else {
+        // Outside the blueprint section: force materials back to their base colors
+        // so the second floor displays in its normal palette, not blue.
+        m.color.copy(m.userData.baseColor);
+        if (m.userData.baseEmissive) {
+          m.emissive.copy(m.userData.baseEmissive);
+          m.emissiveIntensity = m.userData.baseEmissiveIntensity;
+        }
+        if (m.roughness !== undefined && m.userData.baseRoughness !== undefined) {
+          m.roughness = m.userData.baseRoughness;
+        }
       }
     }
     if (lineMat.current) lineMat.current.opacity = (1 - r) * 0.9;
